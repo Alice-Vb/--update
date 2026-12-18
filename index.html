@@ -1,0 +1,3415 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#667eea">
+<title>日本語 Vocabulary Quiz</title>
+<style>
+    :root {
+        --primary: #667eea;
+        --primary-dark: #5568d3;
+        --primary-2: #764ba2;
+        --danger: #e21b3c;
+        --success: #26890c;
+        --grad: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --grad-success: linear-gradient(135deg, #26890c 0%, #1c6b09 100%);
+        --grad-danger: linear-gradient(135deg, #e21b3c 0%, #b51530 100%);
+        --bg-soft: #f5f7fa;
+        --bg-softer: #f9fafc;
+        --border: #e0e0e0;
+        --text: #222;
+        --muted: #666;
+        --radius-lg: 16px;
+        --radius: 12px;
+        --radius-sm: 8px;
+        --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+        --shadow: 0 4px 16px rgba(102,126,234,0.18);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', Roboto, sans-serif;
+        background: var(--grad) fixed;
+        color: var(--text);
+        min-height: 100vh;
+        min-height: 100dvh;
+        line-height: 1.5;
+    }
+
+    .container {
+        background: white;
+        width: 100%;
+        max-width: 640px;
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    @media (min-width: 720px) {
+        body { display: flex; align-items: center; justify-content: center; padding: 24px; }
+        .container {
+            border-radius: var(--radius-lg);
+            min-height: auto;
+            max-height: 92vh;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+    }
+
+    .header {
+        background: var(--grad);
+        color: white;
+        padding: 12px 16px 12px 60px;
+        text-align: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        flex-shrink: 0;
+    }
+    .header h1 { font-size: 1.05em; font-weight: 700; letter-spacing: 0.2px; margin-bottom: 1px; }
+    .header p { font-size: 0.72em; opacity: 0.85; }
+
+    .menu-btn {
+        position: absolute;
+        top: 50%;
+        left: 10px;
+        transform: translateY(-50%);
+        background: rgba(255,255,255,0.18);
+        border: none;
+        color: white;
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 1.1em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+    }
+    .menu-btn:active { background: rgba(255,255,255,0.3); }
+
+    .content {
+        padding: 14px;
+        flex: 1;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    ruby.jp-word { ruby-align: center; }
+    ruby.jp-word rt {
+        font-size: 0.48em; color: #999; font-weight: 400;
+        letter-spacing: 0.03em; user-select: none; line-height: 1;
+    }
+    .hide-furigana ruby.jp-word rt { display: none; }
+    .romaji-text {
+        display: block; font-size: 0.5em; color: #999;
+        font-weight: 400; font-style: italic; margin-top: 2px;
+    }
+
+    /* ============ Main menu ============ */
+    .main-menu { display: block; }
+    .profile-section {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        border-radius: var(--radius-lg);
+        padding: 14px;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .profile-pic {
+        width: 56px; height: 56px; border-radius: 50%;
+        background: var(--grad);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.5em; color: white; border: 3px solid white;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        overflow: hidden; flex-shrink: 0;
+    }
+    .profile-pic img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-name { font-size: 1.05em; color: var(--primary); font-weight: 700; line-height: 1.2; }
+    .profile-info { color: var(--muted); font-size: 0.78em; margin-top: 2px; }
+
+    .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    @media (min-width: 520px) { .menu-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .menu-card {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        padding: 18px 12px 14px;
+        border-radius: var(--radius);
+        cursor: pointer;
+        transition: all 0.2s;
+        border: 2px solid transparent;
+        text-align: center;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        min-height: 118px;
+        user-select: none;
+    }
+    .menu-card:active { transform: scale(0.97); border-color: var(--primary); }
+    .menu-card-icon { font-size: 1.9em; margin-bottom: 8px; line-height: 1; }
+    .menu-card-title { font-size: 0.88em; font-weight: 700; color: var(--primary); line-height: 1.25; }
+    .menu-card-desc { color: var(--muted); font-size: 0.7em; margin-top: 4px; line-height: 1.3; }
+
+    /* ============ Side menu ============ */
+    .side-menu {
+        position: fixed; top: 0; left: -300px;
+        width: 290px; max-width: 85vw;
+        height: 100vh; height: 100dvh;
+        background: white;
+        box-shadow: 5px 0 24px rgba(0,0,0,0.2);
+        transition: left 0.25s ease;
+        z-index: 1000;
+        overflow-y: auto;
+        display: flex; flex-direction: column;
+    }
+    .side-menu.active { left: 0; }
+    .side-menu-header {
+        background: var(--grad);
+        color: white;
+        padding: 24px 16px 18px;
+        text-align: center;
+    }
+    .side-menu-profile-pic {
+        width: 64px; height: 64px; border-radius: 50%;
+        background: rgba(255,255,255,0.25);
+        margin: 0 auto 10px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.6em; overflow: hidden;
+    }
+    .side-menu-profile-pic img { width: 100%; height: 100%; object-fit: cover; }
+    .side-menu-name { font-size: 1.05em; font-weight: 700; }
+    .side-menu-class { opacity: 0.9; margin-top: 2px; font-size: 0.82em; }
+    .side-menu-items { padding: 8px 0; flex: 1; }
+    .side-menu-item {
+        padding: 13px 18px; cursor: pointer;
+        transition: background 0.2s;
+        display: flex; align-items: center;
+        color: var(--text); gap: 14px;
+    }
+    .side-menu-item:active { background: var(--bg-soft); }
+    .side-menu-item-icon { font-size: 1.2em; width: 26px; text-align: center; }
+    .side-menu-item-text { font-size: 0.95em; }
+
+    .overlay {
+        position: fixed; top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0,0,0,0.45);
+        display: none; z-index: 999;
+        -webkit-backdrop-filter: blur(2px);
+        backdrop-filter: blur(2px);
+    }
+    .overlay.active { display: block; }
+
+    /* ============ Deck selection ============ */
+    .deck-selection, .category-selection { display: none; }
+    .deck-selection h2, .category-selection h2 { font-size: 1.15em; color: var(--primary); text-align: center; margin-bottom: 4px; }
+    .deck-selection > p, .category-selection > p { text-align: center; color: var(--muted); font-size: 0.85em; margin: 8px 0 14px; }
+
+    .deck-grid, .category-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    @media (min-width: 520px) { 
+        .deck-grid, .category-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); } 
+    }
+
+    .deck-card, .category-card {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        padding: 16px 12px; border-radius: var(--radius);
+        cursor: pointer; transition: all 0.2s;
+        border: 2px solid transparent;
+        text-align: center; user-select: none;
+    }
+    .deck-card:active, .category-card:active { transform: scale(0.97); }
+    .deck-card.selected, .category-card.selected { background: var(--grad); color: white; border-color: var(--primary-dark); }
+    .deck-card-name, .category-card-name {
+        font-size: 0.88em; font-weight: 700; margin-bottom: 6px;
+        color: var(--primary); line-height: 1.3; word-break: break-word;
+    }
+    .deck-card.selected .deck-card-name, .category-card.selected .category-card-name { color: white; }
+    .deck-card-count, .category-card-count { font-size: 1.5em; font-weight: 800; color: var(--primary); line-height: 1.1; }
+    .deck-card.selected .deck-card-count, .category-card.selected .category-card-count { color: white; }
+    .deck-card-label, .category-card-label { font-size: 0.7em; opacity: 0.75; margin-top: 2px; }
+    .select-all-card { background: var(--grad); color: white; }
+    .select-all-card .deck-card-name,
+    .select-all-card .deck-card-count,
+    .select-all-card .deck-card-label { color: white; }
+
+    /* ============ Question ============ */
+    .question-container { display: none; }
+    .question-number {
+        text-align: center; color: var(--muted); font-size: 0.78em;
+        font-weight: 600; margin-bottom: 6px; letter-spacing: 0.3px;
+    }
+    .progress-bar {
+        width: 100%; height: 6px; background: var(--border);
+        border-radius: 3px; margin-bottom: 12px; overflow: hidden;
+    }
+    .progress-fill { height: 100%; background: var(--grad); transition: width 0.3s ease; border-radius: 3px; }
+
+    .deck-info {
+        background: var(--bg-soft); padding: 8px 12px;
+        border-radius: var(--radius-sm); margin-bottom: 12px;
+        display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .deck-name {
+        font-size: 0.78em; color: var(--primary); font-weight: 700; flex: 1;
+        min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+
+    .question-card {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        border-radius: var(--radius-lg);
+        padding: 22px 16px; margin-bottom: 12px; text-align: center;
+    }
+    .question-label {
+        font-size: 0.72em; color: var(--muted); margin-bottom: 8px;
+        text-transform: uppercase; letter-spacing: 0.6px; font-weight: 600;
+    }
+    .question-text {
+        font-size: 1.7em; color: var(--text); font-weight: 700;
+        line-height: 1.9; word-break: break-word; display: inline-block;
+    }
+    .question-text.small { font-size: 1.25em; line-height: 1.6; }
+    .question-sub { margin-top: 8px; color: var(--muted); font-size: 0.8em; line-height: 1.5; }
+
+    .timer {
+        display: inline-block; font-size: 0.95em; font-weight: 700;
+        color: var(--primary); background: var(--bg-soft);
+        padding: 4px 14px; border-radius: 20px; min-width: 58px;
+        text-align: center; transition: all 0.3s;
+    }
+    .timer-wrap { text-align: center; margin-bottom: 8px; }
+    .timer.danger {
+        color: white; background: var(--grad-danger);
+        animation: pulse 0.5s infinite alternate;
+    }
+    @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.08); } }
+
+    .answers-grid {
+        display: grid; grid-template-columns: 1fr 1fr;
+        gap: 8px; margin-top: 4px;
+    }
+    .answer-btn {
+        padding: 14px 8px; border: 2px solid var(--border);
+        border-radius: var(--radius); font-size: 0.92em;
+        cursor: pointer; transition: all 0.15s; background: white;
+        font-weight: 600; word-break: break-word; line-height: 1.5;
+        min-height: 60px; font-family: inherit; color: var(--text);
+        display: flex; align-items: center; justify-content: center;
+    }
+    .answer-btn:active:not(:disabled) { border-color: var(--primary); transform: scale(0.97); }
+    .answer-btn.correct { background: var(--success) !important; color: white !important; border-color: var(--success) !important; }
+    .answer-btn.correct ruby.jp-word rt,
+    .answer-btn.wrong ruby.jp-word rt { color: rgba(255,255,255,0.85); }
+    .answer-btn.wrong { background: var(--danger) !important; color: white !important; border-color: var(--danger) !important; }
+
+    .score-display {
+        text-align: center; font-size: 1.05em; color: var(--primary);
+        margin: 14px 0 4px; font-weight: 700;
+    }
+    .next-btn {
+        background: var(--grad); color: white;
+        padding: 14px 32px; border: none; border-radius: var(--radius);
+        font-size: 1em; cursor: pointer; margin-top: 12px;
+        display: none; font-family: inherit; font-weight: 700;
+        width: 100%; transition: transform 0.15s;
+    }
+    .next-btn:active { transform: scale(0.98); }
+
+    @media (max-width: 600px) {
+        .question-container.has-next .next-btn {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            margin: 0; border-radius: 0; padding: 16px; z-index: 150;
+            box-shadow: 0 -4px 20px rgba(102,126,234,0.3);
+            padding-bottom: calc(16px + env(safe-area-inset-bottom));
+        }
+        .question-container.has-next { padding-bottom: 70px; }
+    }
+
+    .action-buttons {
+        display: grid; grid-template-columns: 1fr 1fr;
+        gap: 8px; margin-top: 10px;
+    }
+    .hint-btn, .auto-next-btn {
+        background: white; color: var(--primary);
+        padding: 10px 8px; border: 2px solid var(--primary);
+        border-radius: var(--radius-sm); font-size: 0.8em;
+        cursor: pointer; transition: all 0.2s; font-family: inherit;
+        font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .hint-btn.active, .auto-next-btn.active { background: var(--primary); color: white; }
+    .hint-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .hint-text {
+        background: #fff8e1; padding: 12px; border-radius: var(--radius-sm);
+        margin-top: 10px; color: #856404; display: none; text-align: center;
+        line-height: 1.6; font-size: 0.85em; border-left: 4px solid #f0b400;
+    }
+
+    .results-section { display: none; text-align: center; }
+    .results-section h2 { font-size: 1.3em; color: var(--text); }
+    .final-score {
+        font-size: 2.4em; background: var(--grad);
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin: 12px 0; font-weight: 800; line-height: 1.1;
+    }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 18px 0; }
+    .stat-card { background: var(--bg-soft); padding: 14px 10px; border-radius: var(--radius); }
+    .stat-value { font-size: 1.4em; color: var(--primary); font-weight: 800; line-height: 1.1; }
+    .stat-label { color: var(--muted); margin-top: 4px; font-size: 0.75em; }
+
+    .restart-btn, .start-quiz-btn, .save-btn {
+        background: var(--grad); color: white;
+        padding: 14px 32px; border: none; border-radius: var(--radius);
+        font-size: 1em; cursor: pointer; margin-top: 14px;
+        font-family: inherit; font-weight: 700;
+        transition: transform 0.15s; width: 100%; max-width: 320px;
+    }
+    .restart-btn:active, .start-quiz-btn:active, .save-btn:active { transform: scale(0.98); }
+    .start-quiz-btn { display: none; }
+
+    .back-btn {
+        background: white; color: var(--primary);
+        padding: 12px 20px; border: 2px solid var(--primary);
+        border-radius: var(--radius-sm); font-size: 0.9em;
+        cursor: pointer; margin-top: 14px; font-family: inherit;
+        transition: background 0.2s; font-weight: 600;
+        width: 100%; max-width: 320px;
+    }
+    .back-btn:active { background: var(--bg-soft); }
+
+    /* ============ Flashcard ============ */
+    .flashcard-section { display: none; }
+    .flashcard-title { font-size: 1.15em; color: var(--primary); margin-bottom: 8px; text-align: center; font-weight: 700; }
+    .flashcard-counter { text-align: center; color: var(--muted); font-weight: 600; margin-bottom: 12px; font-size: 0.82em; }
+    .flashcard {
+        background: var(--grad); color: white;
+        border-radius: var(--radius-lg);
+        padding: 36px 20px; min-height: 200px;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        cursor: pointer; transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+        text-align: center; box-shadow: var(--shadow);
+        line-height: 1.8; user-select: none;
+    }
+    .flashcard:active { transform: scale(0.98); }
+    .flashcard.is-back { background: var(--grad-success); }
+    .flashcard-label {
+        font-size: 0.72em; opacity: 0.8; text-transform: uppercase;
+        letter-spacing: 2px; margin-bottom: 14px; font-weight: 600;
+    }
+    .flashcard-text {
+        font-size: 1.9em; font-weight: 700;
+        word-break: break-word; line-height: 1.9; display: inline-block;
+    }
+    .flashcard-text.small { font-size: 1.35em; line-height: 1.6; }
+    .flashcard ruby.jp-word rt { color: rgba(255,255,255,0.85); font-size: 0.45em; }
+    .flashcard-hint { margin-top: 18px; font-size: 0.75em; opacity: 0.75; }
+    .flashcard-nav {
+        display: grid; grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px; margin-top: 14px;
+    }
+    .flashcard-btn {
+        background: var(--grad); color: white;
+        padding: 12px 8px; border: none; border-radius: var(--radius-sm);
+        cursor: pointer; font-size: 0.82em; font-weight: 700;
+        transition: transform 0.15s; font-family: inherit; white-space: nowrap;
+    }
+    .flashcard-btn:active { transform: scale(0.96); }
+
+    /* ============ Performance ============ */
+    .performance-section { display: none; }
+    .performance-title { font-size: 1.15em; color: var(--primary); margin-bottom: 14px; text-align: center; font-weight: 700; }
+    .performance-deck { background: var(--bg-soft); border-radius: var(--radius); padding: 14px; margin-bottom: 10px; }
+    .performance-deck-header {
+        display: flex; justify-content: space-between;
+        align-items: center; margin-bottom: 8px; gap: 10px;
+    }
+    .performance-deck-name {
+        font-size: 0.9em; font-weight: 700; color: var(--primary);
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .performance-deck-percent { font-size: 1.05em; font-weight: 800; color: var(--success); flex-shrink: 0; }
+    .performance-progress { height: 8px; background: white; border-radius: 4px; overflow: hidden; }
+    .performance-progress-fill { height: 100%; background: var(--grad); transition: width 0.3s; border-radius: 4px; }
+    .performance-stats {
+        display: grid; grid-template-columns: repeat(3, 1fr);
+        gap: 6px; margin-top: 10px; text-align: center;
+    }
+    .performance-stat { background: white; padding: 8px 6px; border-radius: var(--radius-sm); }
+    .performance-stat-value { font-size: 1em; font-weight: 800; color: var(--primary); line-height: 1.2; }
+    .performance-stat-label { font-size: 0.68em; color: var(--muted); }
+
+    /* ============ Bunpou / Kanji ============ */
+    .bunpou-section, .kanji-section { display: none; }
+    .bunpou-title, .kanji-title {
+        font-size: 1.15em; color: var(--primary);
+        margin-bottom: 12px; text-align: center; font-weight: 700;
+    }
+    .bunpou-filter { display: flex; gap: 8px; margin-bottom: 12px; }
+    .bunpou-search, .kanji-search {
+        flex: 1; min-width: 0; padding: 10px 12px;
+        border: 2px solid var(--border); border-radius: var(--radius-sm);
+        font-size: 0.85em; font-family: inherit; background: white;
+    }
+    .bunpou-search:focus, .kanji-search:focus { outline: none; border-color: var(--primary); }
+    .jlpt-filter {
+        padding: 10px 8px; border: 2px solid var(--border);
+        border-radius: var(--radius-sm); font-size: 0.82em;
+        background: white; font-family: inherit; cursor: pointer; flex-shrink: 0;
+        max-width: 130px;
+    }
+    .bunpou-card {
+        background: linear-gradient(135deg, #f5f7fa 0%, #e8eef5 100%);
+        border-radius: var(--radius); padding: 14px;
+        margin-bottom: 10px; border-left: 4px solid var(--primary);
+    }
+    .bunpou-pattern {
+        font-size: 1.05em; font-weight: 700; color: var(--primary);
+        margin-bottom: 4px; line-height: 1.5;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    }
+    .bunpou-meaning { font-size: 0.9em; color: var(--text); margin-bottom: 8px; font-weight: 600; }
+    .bunpou-explanation {
+        color: var(--muted); font-size: 0.8em; line-height: 1.6;
+        margin-bottom: 10px; padding: 10px;
+        background: white; border-radius: var(--radius-sm);
+    }
+    .bunpou-example {
+        background: white; border-radius: var(--radius-sm);
+        padding: 10px; border-left: 3px solid var(--primary-2);
+        margin-bottom: 6px;
+    }
+    .bunpou-example:last-child { margin-bottom: 0; }
+    .bunpou-example-jp {
+        font-size: 0.92em; color: var(--text);
+        font-weight: 600; line-height: 1.9;
+    }
+    .bunpou-example-meaning { color: var(--muted); font-size: 0.78em; margin-top: 3px; }
+    .jlpt-badge {
+        display: inline-block; background: var(--primary); color: white;
+        font-size: 0.62em; padding: 2px 8px; border-radius: 8px;
+        font-weight: 700; letter-spacing: 0.5px;
+    }
+    .jlpt-badge.irodori { background: #e67e22; }
+
+    .kanji-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+        gap: 8px;
+    }
+    .kanji-card {
+        background: white; border: 2px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 10px 4px 8px; text-align: center;
+        cursor: pointer; transition: all 0.15s; user-select: none;
+    }
+    .kanji-card:active { border-color: var(--primary); transform: scale(0.96); }
+    .kanji-char { font-size: 1.8em; color: var(--text); font-weight: 700; line-height: 1.1; margin-bottom: 4px; }
+    .kanji-meaning-small {
+        font-size: 0.62em; color: var(--muted);
+        overflow: hidden; text-overflow: ellipsis;
+        white-space: nowrap; padding: 0 2px; line-height: 1.3;
+    }
+    .kanji-jlpt-small {
+        display: inline-block; background: var(--bg-soft);
+        color: var(--primary); font-size: 0.58em;
+        padding: 1px 6px; border-radius: 6px;
+        margin-top: 3px; font-weight: 700;
+    }
+
+    /* ============ Modal ============ */
+    .modal-overlay {
+        position: fixed; top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0,0,0,0.55);
+        display: none; z-index: 2000;
+        align-items: flex-end; justify-content: center;
+        padding: 0; -webkit-backdrop-filter: blur(3px);
+        backdrop-filter: blur(3px);
+    }
+    .modal-overlay.active { display: flex; }
+    @media (min-width: 520px) { .modal-overlay { align-items: center; padding: 20px; } }
+
+    .modal-content {
+        background: white;
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+        max-width: 500px; width: 100%;
+        max-height: 88vh; max-height: 88dvh;
+        overflow-y: auto; position: relative;
+        animation: slideUp 0.25s ease;
+    }
+    @media (min-width: 520px) { .modal-content { border-radius: var(--radius-lg); } }
+    @keyframes slideUp {
+        from { transform: translateY(30px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-close {
+        position: absolute; top: 12px; right: 12px;
+        background: var(--bg-soft); border: none;
+        width: 34px; height: 34px; border-radius: 50%;
+        cursor: pointer; font-size: 1em; color: var(--muted);
+        transition: background 0.2s, color 0.2s;
+        display: flex; align-items: center; justify-content: center;
+    }
+    .modal-close:active { background: var(--danger); color: white; }
+    .modal-kanji { font-size: 3.6em; text-align: center; color: var(--text); margin: 6px 0 12px; line-height: 1; }
+    .modal-row {
+        display: flex; justify-content: space-between;
+        padding: 8px 0; border-bottom: 1px dashed var(--border);
+        font-size: 0.88em; gap: 10px; align-items: center;
+    }
+    .modal-row:last-child { border-bottom: none; }
+    .modal-label { color: var(--primary); font-weight: 700; flex-shrink: 0; font-size: 0.9em; }
+    .modal-value { color: var(--text); text-align: right; flex: 1; word-break: break-word; }
+    .modal-value ruby rt { font-size: 0.6em; color: #999; }
+    .modal-example {
+        background: var(--bg-soft); padding: 10px;
+        border-radius: var(--radius-sm); margin-top: 6px;
+        border-left: 3px solid var(--primary);
+    }
+    .modal-example-jp { font-size: 0.92em; font-weight: 600; line-height: 1.8; }
+    .modal-example-meaning { color: var(--muted); font-size: 0.78em; margin-top: 2px; }
+    .modal-section-title {
+        font-size: 0.95em; color: var(--primary); font-weight: 700;
+        margin: 16px 0 6px; padding-bottom: 5px;
+        border-bottom: 2px solid var(--bg-soft);
+    }
+
+    /* ============ Settings ============ */
+    .settings-section { display: none; }
+    .settings-title { font-size: 1.15em; color: var(--primary); margin-bottom: 14px; text-align: center; font-weight: 700; }
+    .settings-group {
+        background: var(--bg-softer); border-radius: var(--radius);
+        padding: 12px; margin-bottom: 12px; border: 1px solid #eef1f6;
+    }
+    .settings-group-title {
+        font-size: 0.85em; font-weight: 700; color: var(--primary-2);
+        margin-bottom: 10px; padding-bottom: 6px;
+        border-bottom: 1px dashed var(--border); letter-spacing: 0.2px;
+    }
+    .settings-item { background: var(--bg-soft); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 8px; }
+    .settings-item:last-child { margin-bottom: 0; }
+    .settings-item-label {
+        font-size: 0.9em; font-weight: 700; color: var(--primary);
+        margin-bottom: 3px; line-height: 1.3;
+    }
+    .settings-item-desc { color: var(--muted); margin-bottom: 10px; font-size: 0.75em; line-height: 1.5; }
+    .settings-input {
+        width: 100%; padding: 10px; border: 2px solid var(--border);
+        border-radius: var(--radius-sm); font-size: 0.85em;
+        transition: border-color 0.2s; background: white; font-family: inherit;
+    }
+    .settings-input:focus { outline: none; border-color: var(--primary); }
+    .settings-slider { width: 100%; margin: 6px 0; accent-color: var(--primary); }
+    .settings-value { font-size: 1.25em; font-weight: 800; color: var(--primary); text-align: center; margin: 2px 0; }
+    .settings-btn {
+        background: var(--grad); color: white;
+        padding: 10px 16px; border: none; border-radius: var(--radius-sm);
+        font-size: 0.85em; cursor: pointer; width: 100%;
+        transition: transform 0.15s; font-weight: 700; font-family: inherit;
+    }
+    .settings-btn:active { transform: scale(0.98); }
+    .settings-btn.danger { background: var(--grad-danger); }
+    .settings-btn.success { background: var(--grad-success); }
+
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+    .btn-row.three { grid-template-columns: 1fr 1fr 1fr; }
+
+    .toggle-switch {
+        position: relative; display: inline-block;
+        width: 48px; height: 26px; flex-shrink: 0;
+    }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider {
+        position: absolute; cursor: pointer;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background-color: #ccc; transition: 0.25s; border-radius: 34px;
+    }
+    .toggle-slider:before {
+        position: absolute; content: "";
+        height: 20px; width: 20px; left: 3px; bottom: 3px;
+        background-color: white; transition: 0.25s;
+        border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    .toggle-switch input:checked + .toggle-slider { background: var(--grad); }
+    .toggle-switch input:checked + .toggle-slider:before { transform: translateX(22px); }
+    .settings-item.toggle-row {
+        display: flex; justify-content: space-between;
+        align-items: center; gap: 12px; padding: 12px;
+    }
+    .settings-item.toggle-row > div:first-child { flex: 1; min-width: 0; }
+    .settings-item.toggle-row .settings-item-desc { margin-bottom: 0; }
+
+    .data-slot {
+        background: white; border-radius: var(--radius-sm);
+        padding: 12px; margin-bottom: 8px;
+        border: 1px solid #eef1f6;
+    }
+    .data-slot:last-child { margin-bottom: 0; }
+    .data-slot-header {
+        display: flex; justify-content: space-between;
+        align-items: center; gap: 10px; margin-bottom: 8px;
+    }
+    .data-slot-title {
+        display: flex; align-items: center; gap: 8px;
+        font-size: 0.9em; font-weight: 700; color: var(--primary);
+    }
+    .data-slot-title-icon { font-size: 1.3em; }
+    .data-slot-count {
+        background: var(--grad); color: white;
+        font-size: 0.7em; padding: 3px 10px;
+        border-radius: 12px; font-weight: 700;
+        white-space: nowrap;
+    }
+    .data-slot-count.empty { background: #ccc; }
+    .data-slot-desc { color: var(--muted); font-size: 0.72em; line-height: 1.5; margin-bottom: 10px; }
+    .data-slot-format {
+        background: #f0f4fa; border-radius: 6px;
+        padding: 8px 10px; margin-bottom: 10px;
+        font-family: 'SF Mono', Monaco, 'Courier New', monospace;
+        font-size: 0.68em; color: #4a5568;
+        line-height: 1.5; overflow-x: auto;
+        white-space: pre; word-break: normal;
+    }
+
+    /* ============ Profile edit ============ */
+    .profile-edit-section { display: none; }
+    .profile-edit-title { font-size: 1.15em; color: var(--primary); margin-bottom: 14px; text-align: center; font-weight: 700; }
+    .profile-edit-form { background: var(--bg-soft); border-radius: var(--radius); padding: 18px; }
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 0.85em; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+    .form-input {
+        width: 100%; padding: 11px 12px; border: 2px solid var(--border);
+        border-radius: var(--radius-sm); font-size: 0.9em;
+        transition: border-color 0.2s; font-family: inherit; background: white;
+    }
+    .form-input:focus { outline: none; border-color: var(--primary); }
+    .profile-pic-upload {
+        width: 110px; height: 110px; border-radius: 50%;
+        background: var(--grad); margin: 0 auto 16px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 2.2em; color: white; cursor: pointer;
+        overflow: hidden; border: 4px solid white;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+    .profile-pic-upload img { width: 100%; height: 100%; object-fit: cover; }
+
+    input[type="file"].hidden { display: none; }
+
+    .empty-state { text-align: center; padding: 32px 16px; color: var(--muted); font-size: 0.88em; }
+
+    @media (max-width: 380px) {
+        .question-text { font-size: 1.45em; }
+        .answer-btn { font-size: 0.85em; padding: 12px 6px; min-height: 54px; }
+        .menu-card { min-height: 108px; padding: 15px 8px 12px; }
+        .menu-card-icon { font-size: 1.7em; }
+        .menu-card-title { font-size: 0.82em; }
+        .kanji-grid { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
+        .kanji-char { font-size: 1.5em; }
+    }
+
+    /* ============ Cloud account & leaderboard ============ */
+    .cloud-section { display:none; }
+    .cloud-title { color:var(--primary); font-size:1.15em; font-weight:800; text-align:center; margin-bottom:12px; }
+    .cloud-card { background:var(--bg-softer); border:1px solid #e8ebf4; border-radius:var(--radius); padding:14px; margin-bottom:12px; }
+    .cloud-note { color:var(--muted); font-size:.78em; line-height:1.5; margin:6px 0 12px; }
+    .cloud-field { width:100%; padding:11px; border:1px solid var(--border); border-radius:8px; margin:5px 0 10px; font:inherit; }
+    .cloud-btn { width:100%; border:0; border-radius:8px; padding:11px; margin-top:7px; background:var(--grad); color:white; font-weight:700; cursor:pointer; font:inherit; }
+    .cloud-btn.secondary { background:#eef0ff; color:var(--primary-dark); }
+    .cloud-status { font-size:.82em; padding:9px 11px; border-radius:8px; background:#f0f3ff; color:#3949ab; margin:8px 0; overflow-wrap:anywhere; }
+    .leader-row { display:grid; grid-template-columns:34px 1fr auto; gap:9px; align-items:center; padding:11px 8px; border-bottom:1px solid var(--border); }
+    .leader-rank { font-weight:900; color:var(--primary); text-align:center; }
+    .leader-name { font-weight:700; overflow-wrap:anywhere; }
+    .leader-meta { font-size:.72em; color:var(--muted); }
+    .leader-points { font-weight:900; color:var(--primary-2); white-space:nowrap; }
+    .leader-empty { color:var(--muted); text-align:center; padding:20px 8px; font-size:.85em; }
+    .menu-card.leader-card { border:1px solid #d9defc; }
+
+
+/* ============================================================
+   NIHONGGO NO VIN — VISUAL REFRESH (preserves existing behavior)
+============================================================ */
+:root {
+    --primary:#5268d9;
+    --primary-dark:#4055c4;
+    --primary-2:#7950b7;
+    --grad:linear-gradient(130deg,#5268d9 0%,#7950b7 100%);
+    --bg-soft:#f3f5fb;
+    --bg-softer:#fbfcff;
+    --border:#e5e9f3;
+    --text:#20263a;
+    --muted:#68718a;
+    --radius-lg:22px;
+    --radius:17px;
+    --radius-sm:12px;
+    --shadow-sm:0 5px 18px rgba(34,48,92,.06);
+    --shadow:0 12px 34px rgba(50,67,130,.12);
+}
+body {
+    background:
+      radial-gradient(ellipse at 12% 0%,rgba(114,133,235,.18),transparent 34%),
+      radial-gradient(ellipse at 100% 12%,rgba(164,119,220,.16),transparent 32%),
+      #f4f6fc;
+    color:var(--text);
+}
+.container {
+    max-width:1120px;
+    background:rgba(255,255,255,.96);
+    box-shadow:0 24px 70px rgba(33,45,91,.12);
+}
+@media (min-width:720px) {
+    body { padding:28px; align-items:flex-start; }
+    .container { max-height:none; min-height:calc(100vh - 56px); border:1px solid rgba(226,231,244,.9); }
+    .content { padding:26px clamp(22px,4vw,48px) 34px; }
+}
+.header {
+    padding:18px 22px 17px 68px;
+    background:linear-gradient(115deg,#4058c8 0%,#6679e5 52%,#8052b6 100%);
+    box-shadow:0 8px 24px rgba(69,85,184,.2);
+}
+.header h1 { font-size:clamp(1.08rem,2vw,1.38rem); letter-spacing:.15px; }
+.header p { font-size:.78rem; letter-spacing:.25px; }
+.menu-btn { border-radius:13px; width:42px; height:42px; }
+.profile-section {
+    background:linear-gradient(120deg,#f2f5ff,#f8f3ff);
+    border:1px solid #e6eaff;
+    border-radius:22px;
+    padding:19px 21px;
+    box-shadow:var(--shadow-sm);
+}
+.profile-pic { width:62px;height:62px; }
+.profile-name { font-size:1.15rem; color:#394fbb; }
+.profile-info { font-size:.82rem; }
+.menu-grid { gap:14px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media (min-width:620px) { .menu-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (min-width:960px) { .menu-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+.menu-card {
+    min-height:142px;
+    padding:21px 16px 18px;
+    border:1px solid #e7eaf4;
+    border-radius:19px;
+    background:linear-gradient(145deg,#fff,#f7f8fd);
+    box-shadow:var(--shadow-sm);
+    transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.menu-card:hover { transform:translateY(-3px); border-color:#cbd3fb; box-shadow:var(--shadow); }
+.menu-card:active { transform:scale(.985); }
+.menu-card-icon {
+    width:48px;height:48px;display:grid;place-items:center;
+    margin:0 auto 11px;border-radius:15px;
+    background:#eef1ff;font-size:1.55rem;
+}
+.menu-card-title { color:#303e91;font-size:.94rem; }
+.menu-card-desc { font-size:.75rem; }
+.menu-card.leader-card { background:linear-gradient(145deg,#fff,#f5f1ff);border:1px solid #ddd4fa; }
+.side-menu { box-shadow:12px 0 42px rgba(21,29,61,.2); }
+.side-menu-header { background:linear-gradient(135deg,#4058c8,#8052b6); }
+.side-menu-item { border-radius:0 14px 14px 0;margin-right:10px; }
+.side-menu-item:hover { background:#f1f3ff;color:#394fbb; }
+.deck-card,.category-card,.bunpou-card,.kanji-card,.performance-deck,
+.settings-group,.cloud-card,.question-card,.flashcard {
+    border-radius:18px;
+    border-color:#e6eaf4;
+    box-shadow:var(--shadow-sm);
+}
+.deck-card,.category-card { background:linear-gradient(145deg,#fff,#f5f7fd); }
+.deck-card:hover,.category-card:hover { border-color:#c7d0fb;box-shadow:var(--shadow); }
+input,select,textarea,.cloud-field,.bunpou-search,.kanji-search {
+    border-radius:12px !important;
+}
+button,.settings-btn,.cloud-btn,.back-btn,.start-quiz-btn {
+    border-radius:13px !important;
+    font-weight:700;
+    transition:transform .15s ease,filter .15s ease,box-shadow .15s ease;
+}
+button:active,.settings-btn:active,.cloud-btn:active { transform:scale(.985); }
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {
+    outline:3px solid rgba(82,104,217,.25);
+    outline-offset:2px;
+}
+.cloud-status { border:1px solid #e2e8ff; padding:12px 14px; border-radius:13px; }
+.leader-row { border:1px solid #e9ecf5;border-radius:14px;margin:8px 0;padding:13px 14px;background:#fff; }
+.leader-rank { width:34px;height:34px;border-radius:11px;background:#eef1ff;display:grid;place-items:center;font-weight:800;color:#4058c8; }
+.leader-points { color:#4b58b8;font-weight:800; }
+.progress-bar { height:9px;border-radius:99px;background:#e9edf8; }
+.progress-fill { border-radius:99px; }
+.question-card { padding:clamp(20px,4vw,34px); }
+.question-text { line-height:1.55; }
+.bunpou-card,.kanji-card,.performance-deck { padding:17px; margin-bottom:13px; }
+.settings-group { padding:17px; }
+.empty-state,.leader-empty { padding:24px 16px;border:1px dashed #dce2f1;border-radius:16px;background:#fafbff;color:var(--muted);text-align:center; }
+#dashboardStats {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;margin:0 0 18px;
+}
+.dashboard-stat {
+    min-width:0;padding:15px 16px;border:1px solid #e8ebf5;border-radius:17px;
+    background:#fff;box-shadow:var(--shadow-sm);
+}
+.dashboard-stat-value { font-size:1.45rem;font-weight:850;letter-spacing:-.5px;color:#3549a8;line-height:1.15; }
+.dashboard-stat-label { color:var(--muted);font-size:.72rem;font-weight:650;margin-top:5px; }
+.dashboard-stat:nth-child(2) .dashboard-stat-value { color:#7950b7; }
+.dashboard-stat:nth-child(3) .dashboard-stat-value { color:#16836e; }
+.dashboard-stat:nth-child(4) .dashboard-stat-value { color:#bd7b28; }
+@media (min-width:620px) { #dashboardStats { grid-template-columns:repeat(4,minmax(0,1fr));gap:13px; } }
+@media (max-width:380px) {
+    .content { padding:11px; }
+    .menu-grid { gap:9px; }
+    .menu-card { min-height:126px;padding:15px 9px; }
+}
+@media (prefers-reduced-motion:reduce) {
+    *,*::before,*::after { scroll-behavior:auto !important;animation-duration:.01ms !important;transition-duration:.01ms !important; }
+}
+
+
+/* NIGHT MODE */
+body.dark-mode {
+  --bg-soft:#171b2a; --bg-softer:#20263a; --border:#343c55;
+  --text:#edf0ff; --muted:#aab2cc;
+  background:radial-gradient(ellipse at 12% 0%,rgba(82,104,217,.18),transparent 35%),#111522;
+  color:var(--text);
+}
+body.dark-mode .container,
+body.dark-mode .content { background:#171c2b; color:var(--text); }
+body.dark-mode .profile-section,
+body.dark-mode .menu-card,
+body.dark-mode .dashboard-stat,
+body.dark-mode .settings-group,
+body.dark-mode .question-card,
+body.dark-mode .bunpou-card,
+body.dark-mode .kanji-card,
+body.dark-mode .performance-deck,
+body.dark-mode .deck-card,
+body.dark-mode .category-card,
+body.dark-mode .leader-row,
+body.dark-mode .cloud-card,
+body.dark-mode .flashcard {
+  background:#20273a !important; color:var(--text) !important;
+  border-color:#37415d !important; box-shadow:0 8px 24px rgba(0,0,0,.18);
+}
+body.dark-mode .menu-card-title,
+body.dark-mode .profile-name,
+body.dark-mode .dashboard-stat-value,
+body.dark-mode .settings-item-label,
+body.dark-mode .question-text { color:#dce3ff !important; }
+body.dark-mode .menu-card-desc,
+body.dark-mode .profile-info,
+body.dark-mode .dashboard-stat-label,
+body.dark-mode .settings-item-desc,
+body.dark-mode .muted,
+body.dark-mode .empty-state { color:#aab2cc !important; }
+body.dark-mode input, body.dark-mode select, body.dark-mode textarea,
+body.dark-mode .settings-input, body.dark-mode .cloud-field {
+  background:#151b2a !important; color:#f1f3ff !important; border-color:#414b68 !important;
+}
+body.dark-mode .side-menu { background:#1b2233; color:#edf0ff; }
+body.dark-mode .side-menu-item { color:#dce3ff; }
+body.dark-mode .side-menu-item:hover { background:#2a3450; }
+body.dark-mode .empty-state, body.dark-mode .leader-empty { background:#1d2538; border-color:#414b68; }
+body.dark-mode .progress-bar, body.dark-mode .performance-progress { background:#343d57; }
+body.dark-mode .header { background:linear-gradient(115deg,#26366f,#4a3974); }
+body.dark-mode .quest-card { background:linear-gradient(145deg,#222c46,#302746); border-color:#465477; }
+body.dark-mode .quest-progress-track { background:#39445f; }
+#dailyQuestCard { margin:0 0 18px; }
+.quest-card { border:1px solid #dfe4fb; border-radius:19px; padding:17px; background:linear-gradient(145deg,#f4f6ff,#fbf7ff); box-shadow:var(--shadow-sm); }
+.quest-head { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; }
+.quest-title { font-weight:850; color:var(--text); font-size:1rem; }
+.quest-subtitle { color:var(--muted); font-size:.76rem; margin-top:3px; }
+.quest-progress-track { height:9px; border-radius:99px; background:#e3e8f7; overflow:hidden; margin:10px 0 7px; }
+.quest-progress-fill { height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,#5268d9,#9a63c7); transition:width .25s ease; }
+.quest-footer { display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:.76rem; color:var(--muted); }
+.quest-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+.quest-actions button { padding:9px 12px; border:0; background:var(--grad); color:#fff; }
+#appToast { position:fixed; z-index:9999; left:50%; bottom:22px; transform:translate(-50%,20px); opacity:0; pointer-events:none; background:#20263a; color:white; padding:12px 16px; border-radius:13px; box-shadow:0 10px 35px #0003; max-width:min(92vw,440px); font-size:.88rem; transition:.2s; }
+#appToast.visible { opacity:1; transform:translate(-50%,0); }
+
+</style>
+</head>
+
+<body>
+<div class="container">
+    <div class="header">
+        <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
+        <h1>📚 日本語 Vocabulary</h1>
+        <p>Kanji · Bunpou · Kosakata</p>
+    </div>
+
+    <div class="content">
+        <!-- ===== MAIN MENU ===== -->
+        <div class="main-menu" id="mainMenu">
+            <div class="profile-section">
+                <div class="profile-pic" id="mainProfilePic">👤</div>
+                <div>
+                    <div class="profile-name" id="mainProfileName">User Name</div>
+                    <div class="profile-info" id="mainProfileInfo">Class: - | Age: -</div>
+                </div>
+            </div>
+
+            <div id="dashboardStats" aria-label="Ringkasan belajar">
+                <div class="dashboard-stat"><div class="dashboard-stat-value" id="dashVocab">0</div><div class="dashboard-stat-label">Kosakata</div></div>
+                <div class="dashboard-stat"><div class="dashboard-stat-value" id="dashKanji">0</div><div class="dashboard-stat-label">Kanji</div></div>
+                <div class="dashboard-stat"><div class="dashboard-stat-value" id="dashBunpou">0</div><div class="dashboard-stat-label">Pola Bunpou</div></div>
+                <div class="dashboard-stat"><div class="dashboard-stat-value" id="dashAccuracy">0%</div><div class="dashboard-stat-label">Akurasi Quiz</div></div>
+            </div>
+
+            <section id="dailyQuestCard" class="quest-card" aria-label="Daily Quest">
+                <div class="quest-head">
+                    <div><div class="quest-title">⚡ Daily Quest</div><div class="quest-subtitle" id="questDateLabel">Misi harianmu</div></div>
+                    <strong id="questReward">+20 XP</strong>
+                </div>
+                <div style="font-weight:750" id="questTaskLabel">Jawab 10 soal quiz hari ini</div>
+                <div class="quest-progress-track"><div class="quest-progress-fill" id="questProgressFill"></div></div>
+                <div class="quest-footer"><span id="questProgressText">0 / 10 soal</span><span id="questStatusText">Belum selesai</span></div>
+                <div class="quest-actions">
+                    <button type="button" onclick="openQuiz()">Mulai belajar</button>
+                    <button type="button" onclick="enableStudyNotifications()">Aktifkan notifikasi</button>
+                </div>
+            </section>
+
+            <div class="menu-grid">
+                <div class="menu-card" onclick="openQuiz()">
+                    <div class="menu-card-icon">🎯</div>
+                    <div class="menu-card-title">Quiz Kosakata</div>
+                    <div class="menu-card-desc">Kanji → Meaning</div>
+                </div>
+                <div class="menu-card" onclick="openFlashcards()">
+                    <div class="menu-card-icon">🃏</div>
+                    <div class="menu-card-title">Flashcards</div>
+                    <div class="menu-card-desc">Kartu hafalan</div>
+                </div>
+                <div class="menu-card" onclick="openBunpou()">
+                    <div class="menu-card-icon">📖</div>
+                    <div class="menu-card-title">Bunpou 文法</div>
+                    <div class="menu-card-desc" id="bunpouCountDesc">Tata bahasa</div>
+                </div>
+                <div class="menu-card" onclick="openKanjiList()">
+                    <div class="menu-card-icon">🈁</div>
+                    <div class="menu-card-title">Kanji List</div>
+                    <div class="menu-card-desc" id="kanjiCountDesc">Daftar kanji</div>
+                </div>
+                <div class="menu-card" onclick="openSpinMode()">
+                    <div class="menu-card-icon">🎰</div>
+                    <div class="menu-card-title">Spin Kanji</div>
+                    <div class="menu-card-desc">Acak kata & ketik Hiragana</div>
+                </div>
+                <div class="menu-card" onclick="startWrongReview()">
+                    <div class="menu-card-icon">🔄</div>
+                    <div class="menu-card-title">Review Wrong</div>
+                    <div class="menu-card-desc" id="wrongCountDesc">0 soal salah</div>
+                </div>
+                <div class="menu-card" onclick="showSection('performanceSection')">
+                    <div class="menu-card-icon">📊</div>
+                    <div class="menu-card-title">Performance</div>
+                    <div class="menu-card-desc">Progres belajar</div>
+                </div>
+                <div class="menu-card leader-card" onclick="openLeaderboard()">
+                    <div class="menu-card-icon">🏆</div>
+                    <div class="menu-card-title">Leaderboard</div>
+                    <div class="menu-card-desc">Peringkat pengguna</div>
+                </div>
+                <div class="menu-card" onclick="showSection('accountSection')">
+                    <div class="menu-card-icon">☁️</div>
+                    <div class="menu-card-title">Akun & Cloud</div>
+                    <div class="menu-card-desc" id="accountHomeDesc">Login untuk sinkronisasi</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== DECK SELECTION ===== -->
+        <div class="deck-selection" id="deckSelection">
+            <h2 id="deckSelectionTitle">📖 Pilih Deck</h2>
+            <p>Pilih deck yang ingin dipelajari</p>
+            <div class="deck-grid" id="deckGrid"></div>
+            <div style="text-align:center;">
+                <button class="back-btn" onclick="showSection('mainMenu')">← Kembali</button>
+            </div>
+        </div>
+
+        <!-- ===== CATEGORY SELECTION (NEW) ===== -->
+        <div class="category-selection" id="categorySelection">
+            <h2 id="categorySelectionTitle">📂 Pilih Kategori</h2>
+            <p id="categorySelectionSub">Pilih kategori yang ingin dipelajari</p>
+            <div class="category-grid" id="categoryGrid"></div>
+            <div style="text-align:center;">
+                <button class="start-quiz-btn" id="startCategoryBtn" onclick="startQuizFromCategory()">🎯 Mulai</button>
+                <button class="back-btn" onclick="showDeckSelection()">← Kembali ke Deck</button>
+            </div>
+        </div>
+
+        <!-- ===== QUESTION ===== -->
+        <div class="question-container" id="questionContainer">
+            <div class="question-number" id="questionNumber">Question 1 of 10</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 10%;"></div>
+            </div>
+            <div class="deck-info">
+                <span class="deck-name" id="deckName">📖 Deck: N5</span>
+            </div>
+            <div class="question-card">
+                <div class="question-label" id="questionLabel">Apa arti dari:</div>
+                <div class="question-text" id="questionText">学校</div>
+                <div class="question-sub" id="questionSub"></div>
+            </div>
+            <div class="timer-wrap"><span class="timer" id="timer">30</span></div>
+            <div class="answers-grid" id="answersGrid">
+                <button class="answer-btn" onclick="selectAnswer(0)">-</button>
+                <button class="answer-btn" onclick="selectAnswer(1)">-</button>
+                <button class="answer-btn" onclick="selectAnswer(2)">-</button>
+                <button class="answer-btn" onclick="selectAnswer(3)">-</button>
+            </div>
+            <div class="action-buttons">
+                <button class="hint-btn" id="hintBtn" onclick="toggleHint()">💡 Hint: OFF</button>
+                <button class="auto-next-btn" id="autoNextBtn" onclick="toggleAutoNext()">⏭️ Auto: OFF</button>
+            </div>
+            <div class="hint-text" id="hintText"></div>
+            <div class="score-display" id="scoreDisplay">Score: 0</div>
+            <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next →</button>
+        </div>
+
+        <!-- ===== RESULTS ===== -->
+        <div class="results-section" id="resultsSection">
+            <h2>🎉 Quiz Complete!</h2>
+            <div class="final-score" id="finalScore">0</div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="correctCount">0</div>
+                    <div class="stat-label">Correct</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalCount">0</div>
+                    <div class="stat-label">Total</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="accuracy">0%</div>
+                    <div class="stat-label">Accuracy</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="timeBonus">0</div>
+                    <div class="stat-label">Time Bonus</div>
+                </div>
+            </div>
+            <div style="text-align:center;">
+                <button class="restart-btn" onclick="restartGame()">🔄 Main Lagi</button>
+                <button class="back-btn" onclick="showSection('mainMenu')">🏠 Home</button>
+            </div>
+        </div>
+
+        <!-- ===== FLASHCARD ===== -->
+        <div class="flashcard-section" id="flashcardSection">
+            <div class="flashcard-title">🃏 Flashcards</div>
+            <div class="flashcard-counter" id="flashcardCounter">1 / 10</div>
+            <div class="flashcard" id="flashcardCard" onclick="flipFlashcard()">
+                <div class="flashcard-label" id="flashcardLabel">KANJI</div>
+                <div class="flashcard-text" id="flashcardText">学校</div>
+                <div class="flashcard-hint">👆 Tap kartu untuk jawaban</div>
+            </div>
+            <div class="flashcard-nav">
+                <button class="flashcard-btn" onclick="prevFlashcard()">← Prev</button>
+                <button class="flashcard-btn" onclick="flipFlashcard()">🔄 Flip</button>
+                <button class="flashcard-btn" onclick="nextFlashcard()">Next →</button>
+            </div>
+            <div style="text-align:center;">
+                <button class="back-btn" onclick="showSection('mainMenu')">← Kembali</button>
+            </div>
+        </div>
+
+        <!-- ===== BUNPOU ===== -->
+        <div class="bunpou-section" id="bunpouSection">
+            <div class="bunpou-title">📖 Bunpou 文法</div>
+            <div class="bunpou-filter">
+                <input type="text" class="bunpou-search" id="bunpouSearch" aria-label="Cari pola atau arti bunpou"
+                    placeholder="🔍 Cari pola / arti..." oninput="renderBunpou()">
+                <select class="jlpt-filter" id="bunpouLevelFilter" aria-label="Filter level bunpou" onchange="renderBunpou()">
+                    <option value="">Semua Level</option>
+                    <optgroup label="JLPT">
+                        <option value="N5">N5</option>
+                        <option value="N4">N4</option>
+                        <option value="N3">N3</option>
+                        <option value="N2">N2</option>
+                        <option value="N1">N1</option>
+                    </optgroup>
+                    <optgroup label="Irodori">
+                        <option value="A1">A1</option>
+                        <option value="A2-1">A2-1</option>
+                        <option value="A2-2">A2-2</option>
+                    </optgroup>
+                </select>
+            </div>
+            <div id="bunpouList"></div>
+            <div style="text-align:center;">
+                <button class="back-btn" onclick="showSection('mainMenu')">← Kembali</button>
+            </div>
+        </div>
+
+        <!-- ===== KANJI LIST ===== -->
+        <div class="kanji-section" id="kanjiSection">
+            <div class="kanji-title">🈁 Kanji List 漢字</div>
+            <div class="bunpou-filter">
+                <input type="text" class="kanji-search" id="kanjiSearch" aria-label="Cari kanji, arti, atau reading"
+                    placeholder="🔍 Kanji / arti / reading..." oninput="renderKanjiList()">
+                <select class="jlpt-filter" id="kanjiJlptFilter" aria-label="Filter level JLPT kanji" onchange="renderKanjiList()">
+                    <option value="">JLPT</option>
+                    <option value="N5">N5</option>
+                    <option value="N4">N4</option>
+                    <option value="N3">N3</option>
+                    <option value="N2">N2</option>
+                    <option value="N1">N1</option>
+                </select>
+            </div>
+            <div class="kanji-grid" id="kanjiGrid"></div>
+            <div style="text-align:center;">
+                <button class="back-btn" onclick="showSection('mainMenu')">← Kembali</button>
+            </div>
+        </div>
+
+        <!-- ===== SPIN SECTION ===== -->
+        <div class="spin-section" id="spinSection" style="display: none;">
+            <div class="performance-title">🎰 Spin Kanji</div>
+            <div class="question-card" style="margin-bottom: 16px;">
+                <div class="question-label" id="spinDeckLabel">Tekan tombol SPIN untuk mengacak</div>
+                <div class="question-text" id="spinWordText">❓</div>
+                <div class="question-sub" id="spinMeaningText"></div>
+            </div>
+
+            <button class="restart-btn" id="spinBtn" onclick="startSpin()" style="margin-top: 0; margin-bottom: 16px; width: 100%;">🎰 SPIN NOW</button>
+
+            <div id="spinInputArea" style="display: none; text-align: center;">
+                <div style="margin-bottom: 10px;">
+                    <input type="text" class="form-input" id="spinAnswerInput" aria-label="Ketik bacaan Hiragana" placeholder="Ketik bacaan Hiragana..." style="text-align: center; font-size: 1.1em;" onkeydown="if(event.key==='Enter') checkSpinAnswer()">
+                </div>
+                <button class="save-btn" onclick="checkSpinAnswer()" style="margin-top: 0; width: 100%;">✔ Cek Jawaban</button>
+                <div id="spinResult" style="margin-top: 14px; font-weight: 700; font-size: 1.05em;"></div>
+            </div>
+
+            <div style="text-align:center;">
+                <button class="back-btn" onclick="showSection('mainMenu')">← Kembali</button>
+            </div>
+        </div>
+
+        <!-- ===== PERFORMANCE ===== -->
+        <div class="performance-section" id="performanceSection">
+            <div class="performance-title">📊 Performance</div>
+            <div id="performanceDecks"></div>
+            <div style="text-align:center;">
+                <button class="back-btn" onclick="showSection('mainMenu')">← Kembali</button>
+            </div>
+        </div>
+
+        <!-- ===== ACCOUNT ===== -->
+        <div class="cloud-section" id="accountSection">
+            <div class="cloud-title">☁️ Akun & Sinkronisasi</div>
+            <div class="cloud-card">
+                <div id="authStatus" class="cloud-status">Belum terhubung. Login untuk menyimpan progres ke cloud.</div>
+                <div id="authForms">
+                    <label class="settings-item-label" for="authEmail">Email</label>
+                    <input class="cloud-field" id="authEmail" type="email" autocomplete="email" placeholder="email@example.com">
+                    <label class="settings-item-label" for="authPassword">Password</label>
+                    <input class="cloud-field" id="authPassword" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter">
+                    <label class="settings-item-label" for="authDisplayName">Nama leaderboard (saat daftar)</label>
+                    <input class="cloud-field" id="authDisplayName" type="text" maxlength="32" placeholder="Nama yang tampil di leaderboard">
+                    <button class="cloud-btn" onclick="signInAccount()">Login</button>
+                    <button class="cloud-btn secondary" onclick="signUpAccount()">Buat Akun</button>
+                </div>
+                <div id="authSignedIn" style="display:none">
+                    <button class="cloud-btn" onclick="syncProgressNow()">☁️ Sinkronkan progres sekarang</button>
+                    <button class="cloud-btn secondary" onclick="signOutAccount()">Logout</button>
+                </div>
+                <p class="cloud-note">Progres lokal tetap tersimpan di perangkat. Setelah login, progres belajar disalin ke akun agar bisa dipulihkan di perangkat lain. Akun diperlukan untuk mengirim skor dan melihat leaderboard. Jangan gunakan password yang sama dengan akun penting lainnya.</p>
+                <p class="cloud-note">Jika registrasi gagal, periksa pesan error di atas dan pastikan schema database sudah berhasil dijalankan di Supabase. Jangan pernah memakai service_role key di website.</p>
+            </div>
+            <button class="back-btn" onclick="showSection('mainMenu')">← Kembali</button>
+        </div>
+
+        <!-- ===== LEADERBOARD ===== -->
+        <div class="cloud-section" id="leaderboardSection">
+            <div class="cloud-title">🏆 Leaderboard</div>
+            <div class="cloud-card">
+                <div class="cloud-note">Poin dihitung otomatis: +10 untuk jawaban benar. Hanya pengguna yang login dapat melihat peringkat.</div>
+                <div id="leaderboardList"><div class="leader-empty">Memuat leaderboard...</div></div>
+                <button class="cloud-btn secondary" onclick="loadLeaderboard()">↻ Refresh</button>
+            </div>
+            <button class="back-btn" onclick="showSection('mainMenu')">← Kembali</button>
+        </div>
+
+        <!-- ===== SETTINGS ===== -->
+        <div class="settings-section" id="settingsSection">
+            <div class="settings-title">⚙️ Settings</div>
+            <div class="settings-group">
+                <div class="settings-group-title">🌙 Tampilan & Pengingat</div>
+                <div class="settings-item toggle-row">
+                    <div><div class="settings-item-label">Mode malam</div><div class="settings-item-desc">Tema gelap untuk belajar di tempat minim cahaya</div></div>
+                    <label class="toggle-switch"><input type="checkbox" id="darkModeToggle" onchange="setDarkMode(this.checked)"><span class="toggle-slider"></span></label>
+                </div>
+                <div class="settings-item toggle-row">
+                    <div><div class="settings-item-label">Notifikasi belajar</div><div class="settings-item-desc">Pengingat saat aplikasi sedang dibuka (izin browser diperlukan)</div></div>
+                    <label class="toggle-switch"><input type="checkbox" id="studyNotificationToggle" onchange="setStudyNotifications(this.checked)"><span class="toggle-slider"></span></label>
+                </div>
+            </div>
+
+            <!-- Tampilan Jepang -->
+            <div class="settings-group">
+                <div class="settings-group-title">🇯🇵 Tampilan Jepang</div>
+
+                <div class="settings-item toggle-row">
+                    <div>
+                        <div class="settings-item-label">🈁 Furigana</div>
+                        <div class="settings-item-desc">Reading di atas kanji</div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="furiganaToggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="settings-item toggle-row">
+                    <div>
+                        <div class="settings-item-label">🔤 Romaji</div>
+                        <div class="settings-item-desc">Latinisasi bacaan</div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="romajiToggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Quiz -->
+            <div class="settings-group">
+                <div class="settings-group-title">🎮 Preferensi Quiz</div>
+
+                <div class="settings-item">
+                    <label class="settings-item-label" for="questionTypeSelect" style="display:block;">🎯 Tipe Soal</label>
+                    <select class="settings-input" id="questionTypeSelect">
+                        <option value="kanji-to-meaning">Kanji → Meaning</option>
+                        <option value="meaning-to-kanji">Meaning → Kanji</option>
+                        <option value="reading-to-meaning">Reading → Meaning</option>
+                        <option value="kanji-to-reading">Kanji → Reading</option>
+                        <option value="mixed">Mixed (acak)</option>
+                    </select>
+                </div>
+
+                <div class="settings-item">
+                    <label class="settings-item-label" for="timerSlider" style="display:block;">⏱️ Durasi Timer</label>
+                    <input type="range" class="settings-slider" id="timerSlider"
+                        min="5" max="60" step="5" value="30" oninput="updateTimerValue(this.value)">
+                    <div class="settings-value" id="timerValue">30s</div>
+                </div>
+
+                <div class="settings-item">
+                    <label class="settings-item-label" for="questionCountSelect" style="display:block;">🔢 Jumlah Soal</label>
+                    <select class="settings-input" id="questionCountSelect">
+                        <option value="5">5 soal</option>
+                        <option value="10" selected>10 soal</option>
+                        <option value="20">20 soal</option>
+                        <option value="30">30 soal</option>
+                        <option value="0">Semua</option>
+                    </select>
+                </div>
+
+                <div class="settings-item toggle-row">
+                    <div>
+                        <div class="settings-item-label">🔀 Acak Jawaban</div>
+                        <div class="settings-item-desc">Randomize urutan opsi</div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="shuffleToggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="settings-item toggle-row">
+                    <div>
+                        <div class="settings-item-label">💡 Aktifkan Hint</div>
+                        <div class="settings-item-desc">Boleh hint (-20 skor)</div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="hintToggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="settings-item toggle-row">
+                    <div>
+                        <div class="settings-item-label">🔊 Sound</div>
+                        <div class="settings-item-desc">Bunyi benar/salah</div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="soundToggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Data -->
+            <div class="settings-group">
+                <div class="settings-group-title">📁 Data Saya</div>
+
+                <!-- VOCABULARY -->
+                <div class="data-slot">
+                    <div class="data-slot-header">
+                        <div class="data-slot-title">
+                            <span class="data-slot-title-icon">📚</span>
+                            <span>Vocabulary</span>
+                        </div>
+                        <span class="data-slot-count empty" id="vocabCountBadge">0 kata</span>
+                    </div>
+                    <div class="data-slot-desc">Kosakata untuk Quiz &amp; Flashcards</div>
+                    <div class="data-slot-format">[{ "word": "学校", "reading": "がっこう", "romaji": "gakkou", "meaning": "sekolah", "deck": "N5", "category": "Benda", "jlpt": "N5" }]</div>
+                    <div class="btn-row three">
+                        <button class="settings-btn" onclick="document.getElementById('vocabFileInput').click()">📥 Import</button>
+                        <button class="settings-btn success" onclick="exportVocabulary()">📤 Export</button>
+                        <button class="settings-btn danger" onclick="clearVocabulary()">🗑️ Clear</button>
+                    </div>
+                    <input type="file" id="vocabFileInput" class="hidden" accept=".json" onchange="handleVocabImport(event)">
+                </div>
+
+                <!-- KANJI -->
+                <div class="data-slot">
+                    <div class="data-slot-header">
+                        <div class="data-slot-title">
+                            <span class="data-slot-title-icon">🈁</span>
+                            <span>Kanji</span>
+                        </div>
+                        <span class="data-slot-count empty" id="kanjiCountBadge">0 kanji</span>
+                    </div>
+                    <div class="data-slot-desc">Daftar kanji lengkap</div>
+                    <div class="data-slot-format">[{ "kanji": "学", "onYomi": "ガク", "kunYomi": "まな.ぶ", "meaning": "belajar", "strokes": 8, "jlpt": "N5", "radical": "子", "examples": [{ "word": "学校", "reading": "がっこう", "meaning": "sekolah" }] }]</div>
+                    <div class="btn-row three">
+                        <button class="settings-btn" onclick="document.getElementById('kanjiFileInput').click()">📥 Import</button>
+                        <button class="settings-btn success" onclick="exportKanji()">📤 Export</button>
+                        <button class="settings-btn danger" onclick="clearKanji()">🗑️ Clear</button>
+                    </div>
+                    <input type="file" id="kanjiFileInput" class="hidden" accept=".json" onchange="handleKanjiImport(event)">
+                </div>
+
+                <!-- ANKI DECK -->
+                <div class="data-slot">
+                    <div class="data-slot-header">
+                        <div class="data-slot-title"><span class="data-slot-title-icon">🃏</span><span>Anki Deck (.apkg)</span></div>
+                        <span class="data-slot-count" id="ankiImportStatus">Siap import</span>
+                    </div>
+                    <div class="data-slot-desc">Impor deck Anki (.apkg). Field depan akan menjadi kosakata dan field belakang menjadi arti.</div>
+                    <button class="settings-btn" onclick="document.getElementById('ankiFileInput').click()">📥 Import Anki .apkg</button>
+                    <input type="file" id="ankiFileInput" class="hidden" accept=".apkg,application/zip" onchange="handleAnkiImport(event)">
+                </div>
+
+                <!-- BUNPOU -->
+                <div class="data-slot">
+                    <div class="data-slot-header">
+                        <div class="data-slot-title">
+                            <span class="data-slot-title-icon">📖</span>
+                            <span>Bunpou</span>
+                        </div>
+                        <span class="data-slot-count empty" id="bunpouCountBadge">0 pola</span>
+                    </div>
+                    <div class="data-slot-desc">
+                        Pola tata bahasa. Field <code>level</code> bisa diisi: <b>N5–N1</b> (JLPT) atau <b>A1, A2-1, A2-2</b> (Irodori)
+                    </div>
+                    <div class="data-slot-format">[{ "pattern": "〜は〜です", "meaning": "〜 adalah 〜", "explanation": "...", "example": "私は学生です。", "exampleReading": "わたしはがくせいです。", "exampleMeaning": "Saya adalah siswa.", "level": "A1" }]</div>
+                    <div class="btn-row three">
+                        <button class="settings-btn" onclick="document.getElementById('bunpouFileInput').click()">📥 Import</button>
+                        <button class="settings-btn success" onclick="exportBunpou()">📤 Export</button>
+                        <button class="settings-btn danger" onclick="clearBunpou()">🗑️ Clear</button>
+                    </div>
+                    <input type="file" id="bunpouFileInput" class="hidden" accept=".json" onchange="handleBunpouImport(event)">
+                </div>
+            </div>
+
+            <!-- Backup -->
+            <div class="settings-group">
+                <div class="settings-group-title">💾 Backup &amp; Restore</div>
+
+                <div class="settings-item">
+                    <div class="settings-item-label">📦 Backup Semua Data</div>
+                    <div class="settings-item-desc">Download semua (profile, settings, vocab, kanji, bunpou, progress) dalam satu file</div>
+                    <button class="settings-btn success" onclick="exportAllData()">⬇️ Download Backup</button>
+                </div>
+
+                <div class="settings-item">
+                    <div class="settings-item-label">📤 Restore dari Backup</div>
+                    <div class="settings-item-desc">Restore data dari file backup lengkap</div>
+                    <button class="settings-btn" onclick="document.getElementById('backupFileInput').click()">⬆️ Pilih File Backup</button>
+                    <input type="file" id="backupFileInput" class="hidden" accept=".json" onchange="handleBackupImport(event)">
+                </div>
+
+                <div class="settings-item">
+                    <div class="settings-item-label">🗑️ Reset Performance</div>
+                    <div class="settings-item-desc">Hapus statistik performa saja</div>
+                    <button class="settings-btn danger" onclick="resetPerformance()">Reset Performance</button>
+                </div>
+
+                <div class="settings-item">
+                    <div class="settings-item-label">⚠️ Reset All Data</div>
+                    <div class="settings-item-desc">Hapus SEMUA termasuk vocab, kanji, bunpou</div>
+                    <button class="settings-btn danger" onclick="resetAllData()">Reset Everything</button>
+                </div>
+            </div>
+
+            <button class="save-btn" onclick="saveSettings()">💾 Save Settings</button>
+            <div style="text-align:center;">
+                <button class="back-btn" onclick="showSection('mainMenu')">← Kembali</button>
+            </div>
+        </div>
+
+        <!-- ===== PROFILE EDIT ===== -->
+        <div class="profile-edit-section" id="profileEditSection">
+            <div class="profile-edit-title">👤 Edit Profile</div>
+            <div class="profile-edit-form">
+                <label class="profile-pic-upload" for="profilePicInput">
+                    <span id="editProfilePic" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;">👤</span>
+                </label>
+                <input type="file" id="profilePicInput" class="hidden" accept="image/*" onchange="handleProfilePic(event)">
+                <div class="form-group">
+                    <label class="form-label" for="profileName">Nama</label>
+                    <input type="text" class="form-input" id="profileName" placeholder="Nama kamu">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="profileClass">Kelas</label>
+                    <input type="text" class="form-input" id="profileClass" placeholder="Kelas">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="profileAge">Umur</label>
+                    <input type="number" class="form-input" id="profileAge" placeholder="Umur">
+                </div>
+                <button class="save-btn" onclick="saveProfile()">💾 Save Profile</button>
+                <div style="text-align:center;">
+                    <button class="back-btn" onclick="showSection('mainMenu')">← Kembali</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Side Menu -->
+<div class="side-menu" id="sideMenu">
+    <div class="side-menu-header">
+        <div class="side-menu-profile-pic" id="sideProfilePic">👤</div>
+        <div class="side-menu-name" id="sideProfileName">User Name</div>
+        <div class="side-menu-class" id="sideProfileClass">Class: -</div>
+    </div>
+    <div class="side-menu-items">
+        <div class="side-menu-item" onclick="showSection('mainMenu'); toggleMenu()">
+            <div class="side-menu-item-icon">🏠</div>
+            <div class="side-menu-item-text">Home</div>
+        </div>
+        <div class="side-menu-item" onclick="openQuiz(); toggleMenu()">
+            <div class="side-menu-item-icon">🎯</div>
+            <div class="side-menu-item-text">Quiz</div>
+        </div>
+        <div class="side-menu-item" onclick="openFlashcards(); toggleMenu()">
+            <div class="side-menu-item-icon">🃏</div>
+            <div class="side-menu-item-text">Flashcards</div>
+        </div>
+        <div class="side-menu-item" onclick="openBunpou(); toggleMenu()">
+            <div class="side-menu-item-icon">📖</div>
+            <div class="side-menu-item-text">Bunpou 文法</div>
+        </div>
+        <div class="side-menu-item" onclick="openKanjiList(); toggleMenu()">
+            <div class="side-menu-item-icon">🈁</div>
+            <div class="side-menu-item-text">Kanji List</div>
+        </div>
+        <div class="side-menu-item" onclick="openSpinMode(); toggleMenu()">
+            <div class="side-menu-item-icon">🎰</div>
+            <div class="side-menu-item-text">Spin Kanji</div>
+        </div>
+        <div class="side-menu-item" onclick="startWrongReview(); toggleMenu()">
+            <div class="side-menu-item-icon">🔄</div>
+            <div class="side-menu-item-text">Review Wrong</div>
+        </div>
+        <div class="side-menu-item" onclick="showSection('performanceSection'); toggleMenu()">
+            <div class="side-menu-item-icon">📊</div>
+            <div class="side-menu-item-text">Performance</div>
+        </div>
+        <div class="side-menu-item" onclick="openLeaderboard(); toggleMenu()">
+            <div class="side-menu-item-icon">🏆</div><div class="side-menu-item-text">Leaderboard</div>
+        </div>
+        <div class="side-menu-item" onclick="showSection('accountSection'); toggleMenu()">
+            <div class="side-menu-item-icon">☁️</div><div class="side-menu-item-text">Akun & Cloud</div>
+        </div>
+        <div class="side-menu-item" onclick="showSection('settingsSection'); toggleMenu()">
+            <div class="side-menu-item-icon">⚙️</div>
+            <div class="side-menu-item-text">Settings</div>
+        </div>
+        <div class="side-menu-item" onclick="showSection('profileEditSection'); toggleMenu()">
+            <div class="side-menu-item-icon">👤</div>
+            <div class="side-menu-item-text">Profile</div>
+        </div>
+    </div>
+</div>
+
+<!-- Kanji Detail Modal -->
+<div class="modal-overlay" id="kanjiModal" onclick="if(event.target===this)closeKanjiModal()">
+    <div class="modal-content" id="kanjiModalContent"></div>
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/sql-wasm.js"></script>
+<script>
+/* ============================================================
+   STATE
+============================================================ */
+let allQuestions = [];
+let bunpouData = [];
+let kanjiData = [];
+
+let questions = [];
+let selectedDecks = [];
+let selectedCategory = null; // NEW: Menyimpan kategori yang dipilih
+let currentDeckContext = null; // NEW: Menyimpan deck yang sedang aktif
+let selectionMode = 'quiz'; // 'quiz' atau 'flashcard'
+
+let currentQuestion = 0;
+let score = 0;
+let correctAnswers = 0;
+let totalTimeBonus = 0;
+let timer = null;
+let autoNextTimeout = null;
+let spinInterval = null;
+let isWrongReviewMode = false;
+let timeLeft = 30;
+let canAnswer = true;
+let currentDeck = '';
+let autoNextEnabled = false;
+let hintEnabled = false;
+let hintUsedThisQuestion = false;
+let currentQuestionType = 'kanji-to-meaning';
+
+let flashcardQuestions = [];
+let flashcardIndex = 0;
+let flashcardFlipped = false;
+
+let profile = { name: 'User Name', class: '-', age: '-', photo: null };
+
+let settings = {
+    timerDuration: 30,
+    questionCount: 10,
+    questionType: 'kanji-to-meaning',
+    shuffleAnswers: true,
+    hintEnabled: true,
+    soundEnabled: true,
+    showFurigana: true,
+    showRomaji: false
+};
+
+let performanceData = {};
+let wrongQuestions = [];
+
+// Supabase project credentials. Publishable key aman digunakan di frontend;
+// jangan pernah memasukkan secret/service_role key ke file frontend/GitHub Pages.
+const SUPABASE_URL = 'https://iatqwliognfjgvckqept.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_7QQvK4khgKwq1tfLW_LN4g_G8u8Jt90';
+let supabaseClient = null;
+let authUser = null;
+let cloudSaveTimer = null;
+
+/* ============================================================
+   INIT
+============================================================ */
+
+/* ============================================================
+   THEME, DAILY QUEST & STUDY NOTIFICATIONS
+============================================================ */
+const QUEST_TARGET = 10;
+const QUEST_REWARD_XP = 20;
+function localDayKey() {
+    const d = new Date();
+    return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-');
+}
+function readQuestState() {
+    let state = {};
+    try { state = JSON.parse(localStorage.getItem('nihongoDailyQuest') || '{}') || {}; } catch (_) {}
+    if (state.day !== localDayKey()) state = { day: localDayKey(), answered: 0, correct: 0, claimed: false };
+    return state;
+}
+function saveQuestState(state) { localStorage.setItem('nihongoDailyQuest', JSON.stringify(state)); }
+function showAppToast(message) {
+    const el = document.getElementById('appToast');
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add('visible');
+    clearTimeout(showAppToast._timer);
+    showAppToast._timer = setTimeout(() => el.classList.remove('visible'), 3200);
+}
+function setDarkMode(enabled) {
+    document.body.classList.toggle('dark-mode', !!enabled);
+    localStorage.setItem('nihongoDarkMode', enabled ? '1' : '0');
+    const toggle = document.getElementById('darkModeToggle');
+    if (toggle) toggle.checked = !!enabled;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = enabled ? '#171c2b' : '#667eea';
+}
+function initDarkMode() {
+    const saved = localStorage.getItem('nihongoDarkMode') === '1';
+    setDarkMode(saved);
+}
+function updateDailyQuest() {
+    const q = readQuestState();
+    const count = Math.min(q.answered || 0, QUEST_TARGET);
+    const pct = Math.min(100, count / QUEST_TARGET * 100);
+    const fill = document.getElementById('questProgressFill');
+    if (fill) fill.style.width = pct + '%';
+    const progress = document.getElementById('questProgressText');
+    if (progress) progress.textContent = count + ' / ' + QUEST_TARGET + ' soal';
+    const status = document.getElementById('questStatusText');
+    if (status) status.textContent = q.claimed ? '✓ Misi selesai · +' + QUEST_REWARD_XP + ' XP' : (count >= QUEST_TARGET ? 'Misi selesai!' : 'Belum selesai');
+    const date = document.getElementById('questDateLabel');
+    if (date) date.textContent = 'Misi harian · ' + new Date().toLocaleDateString('id-ID', { weekday:'long', day:'numeric', month:'short' });
+    const reward = document.getElementById('questReward');
+    if (reward) reward.textContent = q.claimed ? '✓ XP didapat' : '+' + QUEST_REWARD_XP + ' XP';
+    if (count >= QUEST_TARGET && !q.claimed) {
+        q.claimed = true;
+        q.xp = (Number(q.xp) || 0) + QUEST_REWARD_XP;
+        saveQuestState(q);
+        showAppToast('🎉 Daily Quest selesai! +' + QUEST_REWARD_XP + ' XP');
+        sendStudyNotification('Daily Quest selesai!', 'Kamu sudah menjawab ' + QUEST_TARGET + ' soal hari ini. Hebat!');
+    }
+}
+function trackDailyQuestAnswer(correct) {
+    const q = readQuestState();
+    q.answered = (Number(q.answered) || 0) + 1;
+    if (correct) q.correct = (Number(q.correct) || 0) + 1;
+    saveQuestState(q);
+    updateDailyQuest();
+}
+function sendStudyNotification(title, body) {
+    if (localStorage.getItem('nihongoStudyNotifications') !== '1') return;
+    if ('Notification' in window && Notification.permission === 'granted') {
+        try { new Notification(title, { body, tag:'nihongo-study' }); } catch (_) {}
+    } else {
+        showAppToast(title + ' — ' + body);
+    }
+}
+async function enableStudyNotifications() {
+    if (!('Notification' in window)) {
+        showAppToast('Notifikasi sistem tidak didukung di konteks ini. Pengingat dalam aplikasi tetap aktif.');
+        return;
+    }
+    try {
+        const permission = await Notification.requestPermission();
+        if (permission === 'granted') {
+            localStorage.setItem('nihongoStudyNotifications','1');
+            const toggle = document.getElementById('studyNotificationToggle');
+            if (toggle) toggle.checked = true;
+            showAppToast('Notifikasi belajar diaktifkan.');
+            sendStudyNotification('Nihonggo no Vin', 'Pengingat belajar sudah aktif.');
+        } else {
+            localStorage.setItem('nihongoStudyNotifications','0');
+            showAppToast('Izin notifikasi belum diberikan.');
+        }
+    } catch (_) { showAppToast('Browser tidak mengizinkan notifikasi pada halaman ini.'); }
+}
+function setStudyNotifications(enabled) {
+    if (enabled) enableStudyNotifications();
+    else {
+        localStorage.setItem('nihongoStudyNotifications','0');
+        showAppToast('Notifikasi belajar dimatikan.');
+    }
+}
+function initStudyFeatures() {
+    initDarkMode();
+    const n = document.getElementById('studyNotificationToggle');
+    if (n) n.checked = localStorage.getItem('nihongoStudyNotifications') === '1';
+    updateDailyQuest();
+}
+
+window.onload = function () {
+    loadProfile();
+    loadSettings();
+    loadPerformance();
+    loadWrongQuestions();
+    loadAllDataFromStorage();
+    updateProfileDisplay();
+    updateCounts();
+    applyFuriganaClass();
+    initCloudAccount();
+    initStudyFeatures();
+};
+
+/* ============================================================
+   NAVIGATION
+============================================================ */
+function toggleMenu() {
+    document.getElementById('sideMenu').classList.toggle('active');
+    document.getElementById('overlay').classList.toggle('active');
+}
+
+function showSection(sectionId) {
+    clearInterval(timer);
+    clearTimeout(autoNextTimeout);
+    autoNextTimeout = null;
+    if (spinInterval) {
+        clearInterval(spinInterval);
+        spinInterval = null;
+        isSpinning = false;
+    }
+    const sections = ['mainMenu','deckSelection','categorySelection','questionContainer','resultsSection',
+        'flashcardSection','bunpouSection','kanjiSection','performanceSection',
+        'settingsSection','profileEditSection','spinSection','accountSection','leaderboardSection'];
+    sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+    });
+    const target = document.getElementById(sectionId);
+    if (target) target.style.display = 'block';
+
+    const qc = document.getElementById('questionContainer');
+    if (qc) qc.classList.remove('has-next');
+
+    const content = document.querySelector('.content');
+    if (content) content.scrollTop = 0;
+
+    if (sectionId === 'performanceSection') showPerformance();
+    else if (sectionId === 'settingsSection') { loadSettingsDisplay(); updateCounts(); const dm=document.getElementById('darkModeToggle'); if(dm) dm.checked=document.body.classList.contains('dark-mode'); const nt=document.getElementById('studyNotificationToggle'); if(nt) nt.checked=localStorage.getItem('nihongoStudyNotifications')==='1'; }
+    else if (sectionId === 'profileEditSection') loadProfileDisplay();
+    else if (sectionId === 'mainMenu') updateCounts();
+    else if (sectionId === 'bunpouSection') renderBunpou();
+    else if (sectionId === 'kanjiSection') renderKanjiList();
+}
+
+/* ============================================================
+   HELPERS
+============================================================ */
+function escapeHtml(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c =>
+        ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function renderJapanese(word, reading, romaji) {
+    const safeWord = escapeHtml(word);
+    const safeReading = reading ? escapeHtml(reading) : '';
+    const safeRomaji = romaji ? escapeHtml(romaji) : '';
+    let html = safeWord;
+    if (safeReading && settings.showFurigana) {
+        html = `<ruby class="jp-word">${safeWord}<rt>${safeReading}</rt></ruby>`;
+    }
+    if (safeRomaji && settings.showRomaji) {
+        html += `<span class="romaji-text">${safeRomaji}</span>`;
+    }
+    return html;
+}
+
+function applyFuriganaClass() {
+    document.body.classList.toggle('hide-furigana', !settings.showFurigana);
+}
+
+function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+}
+
+function downloadJSON(obj, filename) {
+    const str = JSON.stringify(obj, null, 2);
+    const blob = new Blob([str], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+}
+
+function isIrodoriLevel(level) {
+    return level === 'A1' || level === 'A2-1' || level === 'A2-2';
+}
+
+/* ============================================================
+   DATA NORMALIZATION
+============================================================ */
+function normalizeVocabulary(arr) {
+    if (!Array.isArray(arr)) return [];
+    return arr.map(item => ({
+        word: item.word || item.Word || '',
+        reading: item.reading || item.Reading || '',
+        romaji: item.romaji || item.Romaji || '',
+        meaning: item.meaning || item.Meaning || '',
+        deck: item.deck || item.Deck || item.level || item.Level || 'General',
+        category: item.category || item.Category || item.kategori || 'Umum', // NEW: Support Category
+        jlpt: item.jlpt || item.JLPT || ''
+    })).filter(q => q.word && q.meaning);
+}
+
+function normalizeBunpou(arr) {
+    if (!Array.isArray(arr)) return [];
+    return arr.map(item => {
+        const examples = Array.isArray(item.examples) ? item.examples : [];
+        const firstExample = examples[0] || {};
+        return {
+            id: item.id || '',
+            pattern: item.pattern || item.Pattern || item.grammar || '',
+            romaji: item.romaji || '',
+            meaning: item.meaning || item.Meaning || '',
+            formation: item.formation || '',
+            explanation: item.explanation || item.Explanation || item.notes || '',
+            notes: item.notes || '',
+            tags: Array.isArray(item.tags) ? item.tags : [],
+            examples: examples,
+            example: item.example || item.Example || firstExample.ja || '',
+            exampleReading: item.exampleReading || item.ExampleReading || firstExample.furigana || '',
+            exampleMeaning: item.exampleMeaning || item.ExampleMeaning || firstExample.en || '',
+            deck: item.deck || item.Deck || item.level || item.Level || 'Grammar',
+            level: item.level || item.Level || item.jlpt || item.JLPT || ''
+        };
+    }).filter(b => b.pattern);
+}
+
+function extractBunpouLevels(data) {
+    if (Array.isArray(data)) return data;
+    if (!data || typeof data !== 'object') return null;
+    // File bunpou JLPT yang diberikan berbentuk object {N5:[], N4:[], ... N1:[]}.
+    const levels = ['N5','N4','N3','N2','N1'];
+    const hasLevels = levels.some(level => Array.isArray(data[level]));
+    if (hasLevels) return levels.flatMap(level => (data[level] || []).map(item => ({...item, level: item.level || level, deck: item.deck || level})));
+    return extractArray(data, ['bunpou', 'grammar', 'items', 'data']);
+}
+
+function normalizeKanji(arr) {
+    if (!Array.isArray(arr)) return [];
+    return arr.map(item => ({
+        kanji: item.kanji || item.Kanji || item.char || '',
+        onYomi: item.onYomi || item.on_yomi || item.Onyomi || '',
+        kunYomi: item.kunYomi || item.kun_yomi || item.Kunyomi || '',
+        meaning: item.meaning || item.Meaning || '',
+        strokes: item.strokes || item.Strokes || item.strokeCount || '',
+        jlpt: item.jlpt || item.JLPT || '',
+        radical: item.radical || item.Radical || '',
+        examples: Array.isArray(item.examples) ? item.examples : []
+    })).filter(k => k.kanji);
+}
+
+/* ============================================================
+   STORAGE
+============================================================ */
+function saveAllDataToStorage() {
+    try {
+        localStorage.setItem('vocabQuizDecks', JSON.stringify(allQuestions));
+        localStorage.setItem('vocabQuizBunpou', JSON.stringify(bunpouData));
+        localStorage.setItem('vocabQuizKanji', JSON.stringify(kanjiData));
+        scheduleCloudSave();
+    } catch (e) {
+        alert('⚠️ Storage penuh! Data mungkin tidak tersimpan.\nCoba export dan clear sebagian data.');
+    }
+}
+
+function loadAllDataFromStorage() {
+    const v = localStorage.getItem('vocabQuizDecks');
+    const b = localStorage.getItem('vocabQuizBunpou');
+    const k = localStorage.getItem('vocabQuizKanji');
+    if (v) { try { allQuestions = JSON.parse(v); } catch (e) {} }
+    if (b) { try { bunpouData = JSON.parse(b); } catch (e) {} }
+    if (k) { try { kanjiData = JSON.parse(k); } catch (e) {} }
+}
+
+function updateCounts() {
+    const wc = document.getElementById('wrongCountDesc');
+    if (wc) wc.textContent = wrongQuestions.length + ' soal salah';
+    const bc = document.getElementById('bunpouCountDesc');
+    if (bc) bc.textContent = bunpouData.length + ' pola tata bahasa';
+    const kc = document.getElementById('kanjiCountDesc');
+    if (kc) kc.textContent = kanjiData.length + ' kanji';
+
+    updateBadge('vocabCountBadge', allQuestions.length, 'kata');
+    updateBadge('kanjiCountBadge', kanjiData.length, 'kanji');
+    updateBadge('bunpouCountBadge', bunpouData.length, 'pola');
+    updateDashboardStats();
+}
+
+function updateDashboardStats() {
+    const set = (id, value) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+    };
+    let total = 0, correct = 0;
+    Object.values(performanceData || {}).forEach(item => {
+        total += Number(item.total) || 0;
+        correct += Number(item.correct) || 0;
+    });
+    const accuracy = total ? Math.round((correct / total) * 100) : 0;
+    set('dashVocab', allQuestions.length.toLocaleString('id-ID'));
+    set('dashKanji', kanjiData.length.toLocaleString('id-ID'));
+    set('dashBunpou', bunpouData.length.toLocaleString('id-ID'));
+    set('dashAccuracy', accuracy + '%');
+}
+
+function updateBadge(id, count, unit) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = count + ' ' + unit;
+    el.classList.toggle('empty', count === 0);
+}
+
+/* ============================================================
+   IMPORT PER-JENIS
+============================================================ */
+function readJsonFile(file, onSuccess) {
+    const reader = new FileReader();
+    reader.onload = function (e) {
+        try {
+            const data = JSON.parse(e.target.result);
+            onSuccess(data);
+        } catch (err) {
+            alert('❌ File JSON tidak valid: ' + err.message);
+        }
+    };
+    reader.readAsText(file);
+}
+
+function extractArray(data, possibleKeys) {
+    if (Array.isArray(data)) return data;
+    if (data && typeof data === 'object') {
+        for (const key of possibleKeys) {
+            if (Array.isArray(data[key])) return data[key];
+        }
+    }
+    return null;
+}
+
+/* ----- VOCABULARY ----- */
+function handleVocabImport(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    readJsonFile(file, data => {
+        const arr = extractArray(data, ['vocabulary', 'vocab', 'words', 'items', 'data']);
+        if (!arr) {
+            alert('❌ Format salah.\nHarap array JSON atau object dengan key "vocabulary".');
+            return;
+        }
+        const normalized = normalizeVocabulary(arr);
+        if (normalized.length === 0) {
+            alert('❌ Tidak ada data valid (butuh "word" dan "meaning").');
+            return;
+        }
+        if (allQuestions.length > 0) {
+            if (!confirm(`Ganti vocabulary saat ini (${allQuestions.length} kata) dengan ${normalized.length} kata baru?`)) return;
+        }
+        allQuestions = normalized;
+        saveAllDataToStorage();
+        updateCounts();
+        alert('✅ Vocabulary diimport: ' + normalized.length + ' kata');
+    });
+    event.target.value = '';
+}
+
+function exportVocabulary() {
+    if (allQuestions.length === 0) { alert('Belum ada vocabulary.'); return; }
+    downloadJSON(allQuestions, 'vocabulary.json');
+}
+
+function clearVocabulary() {
+    if (allQuestions.length === 0) return;
+    if (!confirm(`Hapus semua vocabulary (${allQuestions.length} kata)?`)) return;
+    allQuestions = [];
+    saveAllDataToStorage();
+    updateCounts();
+}
+
+/* ----- KANJI ----- */
+function handleKanjiImport(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    readJsonFile(file, data => {
+        const arr = extractArray(data, ['kanji', 'kanjis', 'items', 'data']);
+        if (!arr) {
+            alert('❌ Format salah.\nHarap array JSON atau object dengan key "kanji".');
+            return;
+        }
+        const normalized = normalizeKanji(arr);
+        if (normalized.length === 0) {
+            alert('❌ Tidak ada data valid (butuh "kanji").');
+            return;
+        }
+        if (kanjiData.length > 0) {
+            if (!confirm(`Ganti kanji list saat ini (${kanjiData.length}) dengan ${normalized.length} kanji baru?`)) return;
+        }
+        kanjiData = normalized;
+        saveAllDataToStorage();
+        updateCounts();
+        alert('✅ Kanji diimport: ' + normalized.length + ' kanji');
+    });
+    event.target.value = '';
+}
+
+function exportKanji() {
+    if (kanjiData.length === 0) { alert('Belum ada data kanji.'); return; }
+    downloadJSON(kanjiData, 'kanji.json');
+}
+
+function clearKanji() {
+    if (kanjiData.length === 0) return;
+    if (!confirm(`Hapus semua data kanji (${kanjiData.length})?`)) return;
+    kanjiData = [];
+    saveAllDataToStorage();
+    updateCounts();
+}
+
+function setAuthStatusIfAvailable(message) {
+    const el = document.getElementById('authStatus');
+    if (el && authUser) el.textContent = message;
+}
+
+/* ----- BUNPOU ----- */
+function handleBunpouImport(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    readJsonFile(file, data => {
+        const arr = extractBunpouLevels(data);
+        if (!arr) {
+            alert('❌ Format salah.\nHarap JSON array, object bunpou, atau struktur level N5–N1.');
+            return;
+        }
+        const normalized = normalizeBunpou(arr);
+        if (normalized.length === 0) {
+            alert('❌ Tidak ada data valid (butuh "pattern").');
+            return;
+        }
+        if (bunpouData.length > 0) {
+            if (!confirm(`Ganti bunpou saat ini (${bunpouData.length}) dengan ${normalized.length} pola baru?`)) return;
+        }
+        bunpouData = normalized;
+        saveAllDataToStorage();
+        updateCounts();
+        setAuthStatusIfAvailable('Bunpou berhasil diimpor: ' + normalized.length + ' pola. Progress akan tersinkron saat login.');
+        alert('✅ Bunpou diimpor: ' + normalized.length + ' pola');
+    });
+    event.target.value = '';
+}
+
+function exportBunpou() {
+    if (bunpouData.length === 0) { alert('Belum ada data bunpou.'); return; }
+    downloadJSON(bunpouData, 'bunpou.json');
+}
+
+function clearBunpou() {
+    if (bunpouData.length === 0) return;
+    if (!confirm(`Hapus semua bunpou (${bunpouData.length})?`)) return;
+    bunpouData = [];
+    saveAllDataToStorage();
+    updateCounts();
+}
+
+/* ============================================================
+   BACKUP / RESTORE
+============================================================ */
+function exportAllData() {
+    const obj = {
+        version: 4,
+        exportedAt: new Date().toISOString(),
+        profile, settings,
+        performance: performanceData,
+        wrongQuestions,
+        vocabulary: allQuestions,
+        bunpou: bunpouData,
+        kanji: kanjiData
+    };
+    downloadJSON(obj, 'nihongo_quiz_backup.json');
+}
+
+function handleBackupImport(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    readJsonFile(file, data => {
+        if (!data || typeof data !== 'object') {
+            alert('❌ File backup tidak valid.');
+            return;
+        }
+        if (!confirm('⚠️ Restore akan mengganti data saat ini. Lanjutkan?')) return;
+
+        if (Array.isArray(data.vocabulary)) allQuestions = normalizeVocabulary(data.vocabulary);
+        if (Array.isArray(data.bunpou)) bunpouData = normalizeBunpou(data.bunpou);
+        if (Array.isArray(data.kanji)) kanjiData = normalizeKanji(data.kanji);
+
+        if (data.profile) {
+            profile = data.profile;
+            localStorage.setItem('vocabQuizProfile', JSON.stringify(profile));
+            updateProfileDisplay();
+        }
+        if (data.settings) {
+            settings = Object.assign(settings, data.settings);
+            localStorage.setItem('vocabQuizSettings', JSON.stringify(settings));
+            applyFuriganaClass();
+        }
+        if (data.performance) {
+            performanceData = data.performance;
+            savePerformance();
+        }
+        if (data.wrongQuestions) {
+            wrongQuestions = data.wrongQuestions;
+            saveWrongQuestions();
+        }
+
+        saveAllDataToStorage();
+        updateCounts();
+        alert('✅ Backup berhasil direstore!\n' +
+            allQuestions.length + ' vocab, ' +
+            kanjiData.length + ' kanji, ' +
+            bunpouData.length + ' bunpou.');
+    });
+    event.target.value = '';
+}
+
+function resetPerformance() {
+    if (!confirm('Hapus semua data performance?')) return;
+    performanceData = {};
+    savePerformance();
+    showPerformance();
+}
+
+function resetAllData() {
+    if (!confirm('⚠️ Hapus SEMUA data? Tidak bisa dibatalkan!')) return;
+    if (!confirm('Yakin banget?')) return;
+    ['vocabQuizProfile','vocabQuizSettings','vocabQuizPerformance',
+     'vocabQuizWrongQuestions','vocabQuizDecks','vocabQuizBunpou','vocabQuizKanji']
+        .forEach(k => localStorage.removeItem(k));
+    profile = { name: 'User Name', class: '-', age: '-', photo: null };
+    settings = {
+        timerDuration: 30, questionCount: 10, questionType: 'kanji-to-meaning',
+        shuffleAnswers: true, hintEnabled: true, soundEnabled: true,
+        showFurigana: true, showRomaji: false
+    };
+    performanceData = {}; wrongQuestions = [];
+    allQuestions = []; bunpouData = []; kanjiData = [];
+    updateProfileDisplay(); loadSettingsDisplay(); updateCounts();
+    alert('✅ Semua data direset.');
+}
+
+/* ============================================================
+   DECK & CATEGORY SELECTION (UPDATED)
+============================================================ */
+function openQuiz() {
+    if (allQuestions.length === 0) {
+        alert('Belum ada kosakata.\nBuka Settings → Data Saya → Vocabulary → Import.');
+        showSection('settingsSection');
+        return;
+    }
+    selectionMode = 'quiz';
+    document.getElementById('deckSelectionTitle').textContent = '🎯 Pilih Deck Quiz';
+    showDeckSelection();
+}
+
+function openFlashcards() {
+    if (allQuestions.length === 0) {
+        alert('Belum ada kosakata.\nImport vocabulary dulu di Settings.');
+        showSection('settingsSection');
+        return;
+    }
+    selectionMode = 'flashcard';
+    document.getElementById('deckSelectionTitle').textContent = '🃏 Pilih Deck Flashcards';
+    showDeckSelection();
+}
+
+function getUniqueDecks() { return [...new Set(allQuestions.map(q => q.deck))].sort(); }
+function getDeckCounts() {
+    const counts = {};
+    allQuestions.forEach(q => { counts[q.deck] = (counts[q.deck] || 0) + 1; });
+    return counts;
+}
+
+function showDeckSelection() {
+    const decks = getUniqueDecks();
+    const counts = getDeckCounts();
+    const grid = document.getElementById('deckGrid');
+    grid.innerHTML = '';
+
+    const allCard = document.createElement('div');
+    allCard.className = 'deck-card select-all-card';
+    allCard.onclick = () => {
+        currentDeckContext = 'ALL';
+        showCategorySelection('ALL');
+    };
+    allCard.innerHTML = `
+        <div class="deck-card-name">📚 Semua Deck</div>
+        <div class="deck-card-count">${allQuestions.length}</div>
+        <div class="deck-card-label">Total kata</div>`;
+    grid.appendChild(allCard);
+
+    decks.forEach(deck => {
+        const card = document.createElement('div');
+        card.className = 'deck-card';
+        card.onclick = () => {
+            currentDeckContext = deck;
+            showCategorySelection(deck);
+        };
+        card.innerHTML = `
+            <div class="deck-card-name">📖 ${escapeHtml(deck)}</div>
+            <div class="deck-card-count">${counts[deck]}</div>
+            <div class="deck-card-label">kata</div>`;
+        grid.appendChild(card);
+    });
+
+    showSection('deckSelection');
+}
+
+// NEW: Menampilkan halaman kategori setelah deck dipilih
+function showCategorySelection(deck) {
+    document.getElementById('categorySelectionTitle').textContent = `📂 Kategori: ${deck === 'ALL' ? 'Semua Deck' : deck}`;
+    document.getElementById('categorySelectionSub').textContent = 'Pilih kategori yang ingin dipelajari';
+    
+    // Filter data berdasarkan deck yang dipilih
+    let pool = deck === 'ALL' ? allQuestions : allQuestions.filter(q => q.deck === deck);
+    
+    // Ambil kategori unik
+    const categories = [...new Set(pool.map(q => q.category || 'Umum'))].sort();
+    const grid = document.getElementById('categoryGrid');
+    grid.innerHTML = '';
+
+    // Opsi "Semua Kategori"
+    const allCatCard = document.createElement('div');
+    allCatCard.className = 'category-card select-all-card';
+    allCatCard.onclick = () => {
+        selectedCategory = 'ALL';
+        document.querySelectorAll('.category-card').forEach(c => c.classList.remove('selected'));
+        allCatCard.classList.add('selected');
+        document.getElementById('startCategoryBtn').style.display = 'inline-block';
+    };
+    allCatCard.innerHTML = `
+        <div class="category-card-name">📂 Semua Kategori</div>
+        <div class="category-card-count">${pool.length}</div>
+        <div class="category-card-label">Total kata</div>`;
+    grid.appendChild(allCatCard);
+
+    // Opsi per kategori
+    categories.forEach(cat => {
+        const count = pool.filter(q => (q.category || 'Umum') === cat).length;
+        const card = document.createElement('div');
+        card.className = 'category-card';
+        card.onclick = () => {
+            selectedCategory = cat;
+            document.querySelectorAll('.category-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            document.getElementById('startCategoryBtn').style.display = 'inline-block';
+        };
+        card.innerHTML = `
+            <div class="category-card-name">📑 ${escapeHtml(cat)}</div>
+            <div class="category-card-count">${count}</div>
+            <div class="category-card-label">kata</div>`;
+        grid.appendChild(card);
+    });
+
+    selectedCategory = null;
+    document.getElementById('startCategoryBtn').style.display = 'none';
+    showSection('categorySelection');
+}
+
+// NEW: Memulai quiz/flashcard berdasarkan Deck & Kategori yang dipilih
+function startQuizFromCategory() {
+    if (!selectedCategory) {
+        alert('Pilih kategori terlebih dahulu!');
+        return;
+    }
+
+    // Set state untuk quiz
+    selectedDecks = [currentDeckContext]; 
+    
+    // Jika yang dipilih "ALL" kategori, set selectedCategory ke null agar tidak memfilter
+    if (selectedCategory === 'ALL') {
+        selectedCategory = null;
+    }
+
+    if (selectionMode === 'flashcard') {
+        startFlashcards();
+    } else {
+        startGame();
+    }
+}
+
+/* ============================================================
+   QUIZ LOGIC
+============================================================ */
+function filterQuestionsByDecks() {
+    let pool = allQuestions;
+
+    // Filter by Deck
+    if (currentDeckContext !== 'ALL') {
+        pool = pool.filter(q => q.deck === currentDeckContext);
+    }
+
+    // Filter by Category (NEW)
+    if (selectedCategory) {
+        pool = pool.filter(q => (q.category || 'Umum') === selectedCategory);
+    }
+
+    pool = [...pool]; // Copy array
+    shuffleArray(pool);
+    
+    const limit = settings.questionCount > 0 ? settings.questionCount : pool.length;
+    return pool.slice(0, Math.min(limit, pool.length));
+}
+
+function startGame() {
+    isWrongReviewMode = false;
+    questions = filterQuestionsByDecks();
+    if (questions.length === 0) { alert('Tidak ada soal untuk deck/kategori ini.'); return; }
+    showSection('questionContainer');
+    currentQuestion = 0;
+    score = 0;
+    correctAnswers = 0;
+    totalTimeBonus = 0;
+    autoNextEnabled = false;
+    hintEnabled = false;
+    updateButtonStates();
+    showQuestion();
+}
+
+function resolveType() {
+    if (settings.questionType === 'mixed') {
+        const types = ['kanji-to-meaning','meaning-to-kanji','reading-to-meaning','kanji-to-reading'];
+        return types[Math.floor(Math.random() * types.length)];
+    }
+    return settings.questionType;
+}
+
+function buildPrompt(q, type) {
+    switch (type) {
+        case 'meaning-to-kanji':
+            return { label: 'Kanji/word apa yang berarti:', html: escapeHtml(q.meaning), small: q.meaning.length > 25 };
+        case 'reading-to-meaning':
+            return { label: 'Apa arti dari bacaan ini:', html: escapeHtml(q.reading || q.word), small: false };
+        case 'kanji-to-reading':
+            return { label: 'Bagaimana cara membaca:', html: escapeHtml(q.word), small: false };
+        case 'kanji-to-meaning':
+        default:
+            return { label: 'Apa arti dari:', html: renderJapanese(q.word, q.reading, q.romaji), small: false };
+    }
+}
+
+function getAnswerValue(q, type) {
+    switch (type) {
+        case 'meaning-to-kanji': return q.word;
+        case 'kanji-to-reading': return q.reading || q.word;
+        case 'reading-to-meaning':
+        case 'kanji-to-meaning':
+        default: return q.meaning;
+    }
+}
+
+function renderAnswerOption(text, type) {
+    if (type === 'meaning-to-kanji') {
+        const match = allQuestions.find(x => x.word === text) || questions.find(x => x.word === text);
+        if (match) return renderJapanese(match.word, match.reading, match.romaji);
+    }
+    return escapeHtml(text);
+}
+
+function generateOptions(correctAnswer, type) {
+    const deckUnique = [...new Set(questions.map(q => getAnswerValue(q, type)))].filter(a => a && a !== correctAnswer);
+    let wrong = shuffleArray(deckUnique).slice(0, 3);
+    if (wrong.length < 3) {
+        const extraUnique = [...new Set(allQuestions.map(q => getAnswerValue(q, type)))]
+            .filter(a => a && a !== correctAnswer && !wrong.includes(a));
+        wrong = wrong.concat(shuffleArray(extraUnique).slice(0, 3 - wrong.length));
+    }
+    let options = [correctAnswer, ...wrong];
+    if (settings.shuffleAnswers) options = shuffleArray(options);
+    return options;
+}
+
+function showQuestion() {
+    if (currentQuestion >= questions.length) { showResults(); return; }
+
+    const q = questions[currentQuestion];
+    canAnswer = true;
+    hintUsedThisQuestion = false;
+    timeLeft = settings.timerDuration;
+    currentDeck = q.deck;
+    currentQuestionType = resolveType();
+
+    document.getElementById('questionNumber').textContent =
+        `Question ${currentQuestion + 1} / ${questions.length}`;
+    document.getElementById('progressFill').style.width =
+        ((currentQuestion + 1) / questions.length * 100) + '%';
+
+    const prompt = buildPrompt(q, currentQuestionType);
+    document.getElementById('questionLabel').textContent = prompt.label;
+    const qText = document.getElementById('questionText');
+    qText.innerHTML = prompt.html;
+    qText.classList.toggle('small', prompt.small);
+
+    const sub = document.getElementById('questionSub');
+    sub.innerHTML = '';
+    if (currentQuestionType === 'kanji-to-meaning' && q.reading) {
+        sub.textContent = 'Reading: ' + q.reading;
+    } else if (currentQuestionType === 'meaning-to-kanji') {
+        sub.textContent = 'Deck: ' + q.deck;
+    } else if (currentQuestionType === 'reading-to-meaning' && q.word) {
+        sub.textContent = 'Kanji: ' + q.word;
+    }
+
+    document.getElementById('deckName').textContent = '📖 ' + q.deck + (selectedCategory ? ` - ${selectedCategory}` : '');
+    document.getElementById('scoreDisplay').textContent = 'Score: ' + score;
+    document.getElementById('nextBtn').style.display = 'none';
+    document.getElementById('hintText').style.display = 'none';
+    document.getElementById('hintText').textContent = '';
+    document.getElementById('questionContainer').classList.remove('has-next');
+
+    const correctAnswer = getAnswerValue(q, currentQuestionType);
+    const options = generateOptions(correctAnswer, currentQuestionType);
+    const answers = document.querySelectorAll('.answer-btn');
+    answers.forEach((btn, i) => {
+        const hasOption = options[i] !== undefined;
+        btn.className = 'answer-btn';
+        btn.disabled = !hasOption;
+        btn.style.visibility = hasOption ? 'visible' : 'hidden';
+        btn.innerHTML = hasOption ? renderAnswerOption(options[i], currentQuestionType) : '';
+        btn.dataset.correct = (hasOption && options[i] === correctAnswer);
+    });
+
+    updateButtonStates();
+    startTimer();
+}
+
+function startTimer() {
+    clearInterval(timer);
+    const el = document.getElementById('timer');
+    el.textContent = timeLeft;
+    el.classList.remove('danger');
+    timer = setInterval(() => {
+        timeLeft--;
+        el.textContent = timeLeft;
+        if (timeLeft <= 5) el.classList.add('danger');
+        if (timeLeft <= 0) { clearInterval(timer); timeUp(); }
+    }, 1000);
+}
+
+function timeUp() {
+    if (!canAnswer) return;
+    canAnswer = false;
+    showCorrectAnswer();
+    const q = questions[currentQuestion];
+    addWrongQuestion(q);
+    recordPerformance(q.deck, false);
+    if (autoNextEnabled) {
+        clearTimeout(autoNextTimeout);
+        autoNextTimeout = setTimeout(() => nextQuestion(), 1500);
+    }
+}
+
+function selectAnswer(index) {
+    if (!canAnswer) return;
+    clearInterval(timer);
+    canAnswer = false;
+
+    const answers = document.querySelectorAll('.answer-btn');
+    const isCorrect = answers[index].dataset.correct === 'true';
+    const q = questions[currentQuestion];
+
+    if (isCorrect) {
+        answers[index].classList.add('correct');
+        const bonus = timeLeft * 10;
+        score += 100 + bonus;
+        totalTimeBonus += bonus;
+        correctAnswers++;
+        playCorrectSound();
+        removeWrongQuestion(q);
+        recordPerformance(q.deck, true);
+    } else {
+        answers[index].classList.add('wrong');
+        answers.forEach(btn => {
+            if (btn.dataset.correct === 'true') btn.classList.add('correct');
+        });
+        playWrongSound();
+        addWrongQuestion(q);
+        recordPerformance(q.deck, false);
+    }
+
+    answers.forEach(btn => btn.disabled = true);
+    document.getElementById('scoreDisplay').textContent = 'Score: ' + score;
+    document.getElementById('nextBtn').style.display = 'inline-block';
+    document.getElementById('questionContainer').classList.add('has-next');
+    updateCounts();
+    if (autoNextEnabled) {
+        clearTimeout(autoNextTimeout);
+        autoNextTimeout = setTimeout(() => nextQuestion(), 1500);
+    }
+}
+
+function showCorrectAnswer() {
+    const answers = document.querySelectorAll('.answer-btn');
+    answers.forEach(btn => {
+        if (btn.dataset.correct === 'true') btn.classList.add('correct');
+        btn.disabled = true;
+    });
+    document.getElementById('nextBtn').style.display = 'inline-block';
+    document.getElementById('questionContainer').classList.add('has-next');
+}
+
+function nextQuestion() {
+    clearTimeout(autoNextTimeout);
+    autoNextTimeout = null;
+    currentQuestion++;
+    showQuestion();
+}
+
+function toggleHint() {
+    if (!settings.hintEnabled) { alert('Hint dinonaktifkan di Settings.'); return; }
+    hintEnabled = !hintEnabled;
+    updateButtonStates();
+    if (hintEnabled && canAnswer && !hintUsedThisQuestion) showHint();
+    else if (!hintEnabled) document.getElementById('hintText').style.display = 'none';
+}
+
+function toggleAutoNext() { autoNextEnabled = !autoNextEnabled; updateButtonStates(); }
+
+function updateButtonStates() {
+    const h = document.getElementById('hintBtn');
+    const a = document.getElementById('autoNextBtn');
+    if (hintEnabled && settings.hintEnabled) {
+        h.classList.add('active'); h.textContent = '💡 Hint: ON'; h.disabled = false;
+    } else {
+        h.classList.remove('active'); h.textContent = '💡 Hint: OFF';
+        h.disabled = !settings.hintEnabled;
+    }
+    if (autoNextEnabled) {
+        a.classList.add('active'); a.textContent = '⏭️ Auto: ON';
+    } else {
+        a.classList.remove('active'); a.textContent = '⏭️ Auto: OFF';
+    }
+}
+
+function showHint() {
+    if (!hintEnabled || hintUsedThisQuestion) return;
+    const q = questions[currentQuestion];
+    const ans = getAnswerValue(q, currentQuestionType);
+
+    let hintText = '';
+    if (currentQuestionType === 'kanji-to-reading') {
+        hintText = `Bacaan diawali "${ans.substring(0,1)}..." (${ans.length} karakter)`;
+    } else if (currentQuestionType === 'meaning-to-kanji') {
+        hintText = `Kanji ${ans.length} karakter. Awal: "${ans.substring(0,1)}"`;
+    } else {
+        hintText = `Jawaban diawali "${ans.substring(0,1)}..." (${ans.length} karakter)`;
+    }
+    if (currentQuestionType === 'kanji-to-meaning' && q.reading) {
+        hintText += ` — Reading: ${q.reading}`;
+    }
+
+    document.getElementById('hintText').innerHTML = '💡 ' + escapeHtml(hintText);
+    document.getElementById('hintText').style.display = 'block';
+
+    score = Math.max(0, score - 20);
+    document.getElementById('scoreDisplay').textContent = 'Score: ' + score;
+    hintUsedThisQuestion = true;
+}
+
+/* ============================================================
+   RESULTS
+============================================================ */
+function showResults() {
+    showSection('resultsSection');
+    document.getElementById('finalScore').textContent = score;
+    document.getElementById('correctCount').textContent = correctAnswers;
+    document.getElementById('totalCount').textContent = questions.length;
+    const acc = questions.length > 0 ? Math.round(correctAnswers / questions.length * 100) : 0;
+    document.getElementById('accuracy').textContent = acc + '%';
+    document.getElementById('timeBonus').textContent = totalTimeBonus;
+    savePerformance();
+    updateCounts();
+}
+
+function restartGame() { if (isWrongReviewMode) startWrongReview(); else startGame(); }
+
+/* ============================================================
+   FLASHCARD
+============================================================ */
+function startFlashcards() {
+    flashcardQuestions = filterQuestionsByDecks();
+    if (flashcardQuestions.length === 0) { alert('Tidak ada soal.'); return; }
+    flashcardIndex = 0;
+    flashcardFlipped = false;
+    showSection('flashcardSection');
+    showFlashcard();
+}
+
+function showFlashcard() {
+    const q = flashcardQuestions[flashcardIndex];
+    flashcardFlipped = false;
+    const card = document.getElementById('flashcardCard');
+    const text = document.getElementById('flashcardText');
+    const label = document.getElementById('flashcardLabel');
+
+    label.textContent = 'KANJI / WORD';
+    text.innerHTML = renderJapanese(q.word, q.reading, q.romaji);
+    text.classList.remove('small');
+    card.classList.remove('is-back');
+
+    document.getElementById('flashcardCounter').textContent =
+        `${flashcardIndex + 1} / ${flashcardQuestions.length}`;
+    card.dataset.back = q.meaning;
+    card.dataset.backLabel = 'MEANING';
+    card.dataset.backSmall = q.meaning.length > 25 ? '1' : '0';
+}
+
+function flipFlashcard() {
+    const card = document.getElementById('flashcardCard');
+    const text = document.getElementById('flashcardText');
+    const label = document.getElementById('flashcardLabel');
+    flashcardFlipped = !flashcardFlipped;
+
+    if (flashcardFlipped) {
+        text.innerHTML = escapeHtml(card.dataset.back);
+        text.classList.toggle('small', card.dataset.backSmall === '1');
+        label.textContent = card.dataset.backLabel;
+        card.classList.add('is-back');
+    } else {
+        const q = flashcardQuestions[flashcardIndex];
+        text.innerHTML = renderJapanese(q.word, q.reading, q.romaji);
+        text.classList.remove('small');
+        label.textContent = 'KANJI / WORD';
+        card.classList.remove('is-back');
+    }
+}
+
+function nextFlashcard() { flashcardIndex = (flashcardIndex + 1) % flashcardQuestions.length; showFlashcard(); }
+function prevFlashcard() { flashcardIndex = (flashcardIndex - 1 + flashcardQuestions.length) % flashcardQuestions.length; showFlashcard(); }
+
+/* ============================================================
+   WRONG QUESTIONS
+============================================================ */
+function addWrongQuestion(q) {
+    const key = `${q.word}|${q.meaning}|${q.deck}`;
+    if (!wrongQuestions.some(x => `${x.word}|${x.meaning}|${x.deck}` === key)) {
+        wrongQuestions.push(q); saveWrongQuestions();
+    }
+}
+function removeWrongQuestion(q) {
+    const key = `${q.word}|${q.meaning}|${q.deck}`;
+    wrongQuestions = wrongQuestions.filter(x => `${x.word}|${x.meaning}|${x.deck}` !== key);
+    saveWrongQuestions();
+}
+function startWrongReview() {
+    if (wrongQuestions.length === 0) { alert('🎉 Belum ada soal salah. Hebat!'); return; }
+    isWrongReviewMode = true;
+    selectedCategory = null;
+    currentDeckContext = 'ALL';
+    questions = shuffleArray([...wrongQuestions])
+        .slice(0, settings.questionCount > 0 ? settings.questionCount : wrongQuestions.length);
+    showSection('questionContainer');
+    currentQuestion = 0; score = 0; correctAnswers = 0; totalTimeBonus = 0;
+    autoNextEnabled = false; hintEnabled = false;
+    updateButtonStates(); showQuestion();
+}
+function saveWrongQuestions() { localStorage.setItem('vocabQuizWrongQuestions', JSON.stringify(wrongQuestions)); scheduleCloudSave(); }
+function loadWrongQuestions() {
+    const s = localStorage.getItem('vocabQuizWrongQuestions');
+    if (s) { try { wrongQuestions = JSON.parse(s); } catch (e) {} }
+}
+
+/* ============================================================
+   PERFORMANCE
+============================================================ */
+function recordPerformance(deck, ok) {
+    if (!performanceData[deck]) performanceData[deck] = { total: 0, correct: 0 };
+    performanceData[deck].total++;
+    if (ok) performanceData[deck].correct++;
+    savePerformance();
+    updateDashboardStats();
+    trackDailyQuestAnswer(ok);
+    submitCloudQuizResult(deck, ok);
+}
+
+function showPerformance() {
+    const c = document.getElementById('performanceDecks');
+    if (Object.keys(performanceData).length === 0) {
+        c.innerHTML = '<p class="empty-state">Belum ada data performance.<br>Mulai quiz dulu!</p>';
+        return;
+    }
+    c.innerHTML = '';
+    for (const [deck, data] of Object.entries(performanceData)) {
+        const pct = data.total > 0 ? Math.round(data.correct / data.total * 100) : 0;
+        const card = document.createElement('div');
+        card.className = 'performance-deck';
+        card.innerHTML = `
+            <div class="performance-deck-header">
+                <div class="performance-deck-name">📖 ${escapeHtml(deck)}</div>
+                <div class="performance-deck-percent">${pct}%</div>
+            </div>
+            <div class="performance-progress">
+                <div class="performance-progress-fill" style="width:${pct}%"></div>
+            </div>
+            <div class="performance-stats">
+                <div class="performance-stat">
+                    <div class="performance-stat-value">${data.total}</div>
+                    <div class="performance-stat-label">Total</div>
+                </div>
+                <div class="performance-stat">
+                    <div class="performance-stat-value">${data.correct}</div>
+                    <div class="performance-stat-label">Correct</div>
+                </div>
+                <div class="performance-stat">
+                    <div class="performance-stat-value">${data.total - data.correct}</div>
+                    <div class="performance-stat-label">Wrong</div>
+                </div>
+            </div>`;
+        c.appendChild(card);
+    }
+}
+
+function savePerformance() { localStorage.setItem('vocabQuizPerformance', JSON.stringify(performanceData)); scheduleCloudSave(); }
+function loadPerformance() {
+    const s = localStorage.getItem('vocabQuizPerformance');
+    if (s) { try { performanceData = JSON.parse(s); } catch (e) {} }
+}
+
+/* ============================================================
+   BUNPOU
+============================================================ */
+function openBunpou() {
+    if (bunpouData.length === 0) {
+        alert('Belum ada data bunpou.\nBuka Settings → Data Saya → Bunpou → Import.');
+        showSection('settingsSection');
+        return;
+    }
+    showSection('bunpouSection');
+}
+
+function renderBunpou() {
+    const list = document.getElementById('bunpouList');
+    const query = (document.getElementById('bunpouSearch').value || '').toLowerCase();
+    const levelFilter = document.getElementById('bunpouLevelFilter').value;
+
+    const filtered = bunpouData.filter(b => {
+        if (levelFilter && b.level !== levelFilter) return false;
+        if (!query) return true;
+        return (b.pattern + ' ' + b.meaning + ' ' + (b.explanation || '') + ' ' + (b.example || ''))
+            .toLowerCase().includes(query);
+    });
+
+    if (filtered.length === 0) {
+        list.innerHTML = '<p class="empty-state">Tidak ada pola yang cocok.</p>';
+        return;
+    }
+
+    list.innerHTML = '';
+    filtered.forEach(b => {
+        const card = document.createElement('div');
+        card.className = 'bunpou-card';
+        const badgeClass = isIrodoriLevel(b.level) ? 'jlpt-badge irodori' : 'jlpt-badge';
+        const badge = b.level ? `<span class="${badgeClass}">${escapeHtml(b.level)}</span>` : '';
+        const exampleItems = (Array.isArray(b.examples) && b.examples.length ? b.examples : (b.example ? [{ja:b.example, furigana:b.exampleReading, en:b.exampleMeaning}] : []));
+        card.innerHTML = `
+            <div class="bunpou-pattern">${escapeHtml(b.pattern)}${badge}</div>
+            <div class="bunpou-meaning">${escapeHtml(b.meaning)}</div>
+            ${b.formation ? `<div class="bunpou-explanation"><strong>Formation:</strong> ${escapeHtml(b.formation)}</div>` : ''}
+            ${b.explanation ? `<div class="bunpou-explanation">${escapeHtml(b.explanation)}</div>` : ''}
+            ${exampleItems.map(ex => `<div class="bunpou-example"><div class="bunpou-example-jp">${renderJapanese(ex.ja || '', ex.furigana || '', '')}</div>${ex.en ? `<div class="bunpou-example-meaning">${escapeHtml(ex.en)}</div>` : ''}</div>`).join('')}
+            ${b.tags && b.tags.length ? `<div class="bunpou-example-meaning">${b.tags.map(escapeHtml).join(' · ')}</div>` : ''}`;
+        list.appendChild(card);
+    });
+}
+
+/* ============================================================
+   KANJI LIST
+============================================================ */
+function openKanjiList() {
+    if (kanjiData.length === 0) {
+        alert('Belum ada data kanji.\nBuka Settings → Data Saya → Kanji → Import.');
+        showSection('settingsSection');
+        return;
+    }
+    showSection('kanjiSection');
+}
+
+function renderKanjiList() {
+    const grid = document.getElementById('kanjiGrid');
+    const query = (document.getElementById('kanjiSearch').value || '').toLowerCase();
+    const jlptFilter = document.getElementById('kanjiJlptFilter').value;
+
+    const filtered = kanjiData.filter(k => {
+        if (jlptFilter && k.jlpt !== jlptFilter) return false;
+        if (!query) return true;
+        return (k.kanji + ' ' + (k.meaning || '') + ' ' + (k.onYomi || '') + ' ' + (k.kunYomi || ''))
+            .toLowerCase().includes(query);
+    });
+
+    if (filtered.length === 0) {
+        grid.innerHTML = '<p class="empty-state" style="grid-column:1/-1;">Tidak ada kanji yang cocok.</p>';
+        return;
+    }
+
+    grid.innerHTML = '';
+    filtered.forEach(k => {
+        const card = document.createElement('div');
+        card.className = 'kanji-card';
+        card.onclick = () => openKanjiModal(k);
+        const jlpt = k.jlpt ? `<div class="kanji-jlpt-small">${escapeHtml(k.jlpt)}</div>` : '';
+        card.innerHTML = `
+            <div class="kanji-char">${escapeHtml(k.kanji)}</div>
+            <div class="kanji-meaning-small" title="${escapeHtml(k.meaning)}">${escapeHtml(k.meaning)}</div>
+            ${jlpt}
+        `;
+        grid.appendChild(card);
+    });
+}
+
+function openKanjiModal(k) {
+    const m = document.getElementById('kanjiModalContent');
+    let examplesHtml = '';
+    if (k.examples && k.examples.length > 0) {
+        examplesHtml = '<div class="modal-section-title">📝 Contoh Kata</div>';
+        k.examples.forEach(ex => {
+            examplesHtml += `
+                <div class="modal-example">
+                    <div class="modal-example-jp">${renderJapanese(ex.word || ex.kanji, ex.reading || '', ex.romaji || '')}</div>
+                    <div class="modal-example-meaning">${escapeHtml(ex.meaning || '')}</div>
+                </div>`;
+        });
+    }
+
+    m.innerHTML = `
+        <button class="modal-close" onclick="closeKanjiModal()">✕</button>
+        <div class="modal-kanji">${escapeHtml(k.kanji)}</div>
+        <div class="modal-row">
+            <div class="modal-label">Arti</div>
+            <div class="modal-value">${escapeHtml(k.meaning)}</div>
+        </div>
+        ${k.onYomi ? `<div class="modal-row"><div class="modal-label">On-yomi</div><div class="modal-value">${escapeHtml(k.onYomi)}</div></div>` : ''}
+        ${k.kunYomi ? `<div class="modal-row"><div class="modal-label">Kun-yomi</div><div class="modal-value">${escapeHtml(k.kunYomi)}</div></div>` : ''}
+        ${k.strokes ? `<div class="modal-row"><div class="modal-label">Goresan</div><div class="modal-value">${escapeHtml(k.strokes)}</div></div>` : ''}
+        ${k.radical ? `<div class="modal-row"><div class="modal-label">Radical</div><div class="modal-value">${escapeHtml(k.radical)}</div></div>` : ''}
+        ${k.jlpt ? `<div class="modal-row"><div class="modal-label">JLPT</div><div class="modal-value">${escapeHtml(k.jlpt)}</div></div>` : ''}
+        ${examplesHtml}
+    `;
+    document.getElementById('kanjiModal').classList.add('active');
+}
+
+function closeKanjiModal() {
+    document.getElementById('kanjiModal').classList.remove('active');
+}
+
+/* ============================================================
+   SETTINGS
+============================================================ */
+function loadSettingsDisplay() {
+    document.getElementById('timerSlider').value = settings.timerDuration;
+    updateTimerValue(settings.timerDuration);
+    document.getElementById('questionCountSelect').value = settings.questionCount;
+    document.getElementById('questionTypeSelect').value = settings.questionType;
+    document.getElementById('shuffleToggle').checked = settings.shuffleAnswers;
+    document.getElementById('hintToggle').checked = settings.hintEnabled;
+    document.getElementById('soundToggle').checked = settings.soundEnabled;
+    document.getElementById('furiganaToggle').checked = settings.showFurigana;
+    document.getElementById('romajiToggle').checked = settings.showRomaji;
+}
+
+function updateTimerValue(v) { document.getElementById('timerValue').textContent = v + 's'; }
+
+function saveSettings() {
+    settings.timerDuration = parseInt(document.getElementById('timerSlider').value);
+    settings.questionCount = parseInt(document.getElementById('questionCountSelect').value);
+    settings.questionType = document.getElementById('questionTypeSelect').value;
+    settings.shuffleAnswers = document.getElementById('shuffleToggle').checked;
+    settings.hintEnabled = document.getElementById('hintToggle').checked;
+    settings.soundEnabled = document.getElementById('soundToggle').checked;
+    settings.showFurigana = document.getElementById('furiganaToggle').checked;
+    settings.showRomaji = document.getElementById('romajiToggle').checked;
+
+    localStorage.setItem('vocabQuizSettings', JSON.stringify(settings));
+    scheduleCloudSave();
+    applyFuriganaClass();
+    alert('✅ Settings disimpan!');
+}
+
+function loadSettings() {
+    const s = localStorage.getItem('vocabQuizSettings');
+    if (s) { try { settings = Object.assign(settings, JSON.parse(s)); } catch (e) {} }
+    document.addEventListener('change', e => {
+        if (e.target.id === 'furiganaToggle') {
+            settings.showFurigana = e.target.checked;
+            applyFuriganaClass();
+            saveSettingsSilent();
+        } else if (e.target.id === 'romajiToggle') {
+            settings.showRomaji = e.target.checked;
+            saveSettingsSilent();
+        }
+    });
+}
+
+function saveSettingsSilent() {
+    localStorage.setItem('vocabQuizSettings', JSON.stringify(settings));
+    scheduleCloudSave();
+}
+
+/* ============================================================
+   PROFILE
+============================================================ */
+function handleProfilePic(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+        profile.photo = e.target.result;
+        document.getElementById('editProfilePic').innerHTML = `<img src="${profile.photo}" alt="Profile">`;
+    };
+    reader.readAsDataURL(file);
+}
+
+function loadProfileDisplay() {
+    document.getElementById('profileName').value = profile.name;
+    document.getElementById('profileClass').value = profile.class;
+    document.getElementById('profileAge').value = profile.age;
+    const ep = document.getElementById('editProfilePic');
+    if (profile.photo) {
+        ep.innerHTML = `<img src="${profile.photo}" alt="Profile" style="width:100%;height:100%;object-fit:cover;">`;
+    } else {
+        ep.textContent = '👤';
+    }
+}
+
+function saveProfile() {
+    profile.name = document.getElementById('profileName').value || 'User Name';
+    profile.class = document.getElementById('profileClass').value || '-';
+    profile.age = document.getElementById('profileAge').value || '-';
+    localStorage.setItem('vocabQuizProfile', JSON.stringify(profile));
+    scheduleCloudSave();
+    updateProfileDisplay();
+    alert('Profile disimpan! 👤');
+}
+
+function loadProfile() {
+    const s = localStorage.getItem('vocabQuizProfile');
+    if (s) { try { profile = JSON.parse(s); } catch (e) {} }
+}
+
+function updateProfileDisplay() {
+    document.getElementById('mainProfileName').textContent = profile.name;
+    document.getElementById('mainProfileInfo').textContent =
+        `Class: ${profile.class} | Age: ${profile.age}`;
+    const main = document.getElementById('mainProfilePic');
+    const side = document.getElementById('sideProfilePic');
+    if (profile.photo) {
+        const html = `<img src="${profile.photo}" alt="Profile" style="width:100%;height:100%;object-fit:cover;">`;
+        main.innerHTML = html;
+        side.innerHTML = html;
+    } else {
+        main.textContent = '👤';
+        side.textContent = '👤';
+    }
+    document.getElementById('sideProfileName').textContent = profile.name;
+    document.getElementById('sideProfileClass').textContent = 'Class: ' + profile.class;
+}
+
+/* ============================================================
+   SOUND
+============================================================ */
+let audioCtx = null;
+function beep(freq, dur, type) {
+    if (!settings.soundEnabled) return;
+    try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.frequency.value = freq; osc.type = type || 'sine';
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.start(); osc.stop(audioCtx.currentTime + dur);
+    } catch (e) {}
+}
+function playCorrectSound() { beep(800, 0.12); setTimeout(() => beep(1200, 0.15), 90); }
+function playWrongSound() { beep(280, 0.25, 'square'); }
+
+/* ============================================================
+   SPIN MODE LOGIC
+============================================================ */
+let selectedSpinQuestion = null;
+let isSpinning = false;
+
+function openSpinMode() {
+    if (allQuestions.length === 0) {
+        alert('Belum ada kosakata.\nBuka Settings → Data Saya → Vocabulary → Import.');
+        showSection('settingsSection');
+        return;
+    }
+    showSection('spinSection');
+    resetSpinUI();
+}
+
+function resetSpinUI() {
+    document.getElementById('spinDeckLabel').textContent = 'Tekan tombol SPIN untuk mengacak';
+    document.getElementById('spinWordText').textContent = '❓';
+    document.getElementById('spinMeaningText').textContent = '';
+    document.getElementById('spinInputArea').style.display = 'none';
+    document.getElementById('spinAnswerInput').value = '';
+    document.getElementById('spinResult').innerHTML = '';
+    selectedSpinQuestion = null;
+}
+
+function startSpin() {
+    if (isSpinning || allQuestions.length === 0) return;
+    isSpinning = true;
+    
+    document.getElementById('spinInputArea').style.display = 'none';
+    document.getElementById('spinAnswerInput').value = '';
+    document.getElementById('spinResult').innerHTML = '';
+    document.getElementById('spinMeaningText').textContent = '';
+
+    let counter = 0;
+    const maxSpin = 20;
+    clearInterval(spinInterval);
+    spinInterval = setInterval(() => {
+        const randomItem = allQuestions[Math.floor(Math.random() * allQuestions.length)];
+        document.getElementById('spinWordText').textContent = randomItem.word;
+        document.getElementById('spinDeckLabel').textContent = `📖 Deck: ${randomItem.deck}`;
+        counter++;
+
+        if (counter >= maxSpin) {
+            clearInterval(spinInterval);
+            spinInterval = null;
+            selectedSpinQuestion = randomItem;
+            document.getElementById('spinWordText').textContent = selectedSpinQuestion.word;
+            document.getElementById('spinInputArea').style.display = 'block';
+            document.getElementById('spinAnswerInput').focus();
+            isSpinning = false;
+        }
+    }, 70);
+}
+
+function checkSpinAnswer() {
+    if (!selectedSpinQuestion) return;
+    const input = document.getElementById('spinAnswerInput').value.trim();
+    const resultEl = document.getElementById('spinResult');
+    const targetReading = (selectedSpinQuestion.reading || '').trim();
+
+    if (!input) {
+        resultEl.innerHTML = '<span style="color: var(--danger);">Ketik jawaban hiragana dulu!</span>';
+        return;
+    }
+
+    if (input === targetReading) {
+        resultEl.innerHTML = `<span style="color: var(--success);">🎉 BENAR!</span><br><small style="color: var(--muted); font-weight: normal;">Arti: ${escapeHtml(selectedSpinQuestion.meaning)}</small>`;
+        playCorrectSound();
+    } else {
+        resultEl.innerHTML = `<span style="color: var(--danger);">❌ SALAH!</span><br><small style="color: var(--muted); font-weight: normal;">Jawaban benar: <b>${escapeHtml(targetReading)}</b> (${escapeHtml(selectedSpinQuestion.meaning)})</small>`;
+        playWrongSound();
+    }
+}
+
+/* ============================================================
+   SUPABASE AUTH, CLOUD PROGRESS & LEADERBOARD
+============================================================ */
+function cloudConfigured() {
+    return SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('YOUR_PROJECT') &&
+        SUPABASE_ANON_KEY.length > 20 && !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE');
+}
+
+function setAuthStatus(message, isError = false) {
+    const status = document.getElementById('authStatus');
+    if (!status) return;
+    status.textContent = message;
+    status.style.color = isError ? '#b42318' : '';
+}
+
+async function initCloudAccount() {
+    try {
+        if (!cloudConfigured()) {
+            setAuthStatus('Konfigurasi Supabase belum valid. Periksa Project URL dan Publishable Key.', true);
+            updateAccountLabel();
+            return;
+        }
+        if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+            setAuthStatus('Library Supabase gagal dimuat. Periksa koneksi internet, izin INTERNET Android, atau CDN.', true);
+            updateAccountLabel();
+            return;
+        }
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const { data, error } = await supabaseClient.auth.getSession();
+        if (error) throw error;
+        authUser = data?.session?.user || null;
+        updateAuthUI();
+        supabaseClient.auth.onAuthStateChange((_event, sessionNow) => {
+            authUser = sessionNow?.user || null;
+            updateAuthUI();
+            if (authUser) setTimeout(() => restoreCloudProgress().catch(err => {
+                console.error('Restore progress:', err);
+                setAuthStatus('Login berhasil, tetapi pemulihan progress gagal: ' + (err.message || err), true);
+            }), 0);
+        });
+        if (authUser) await restoreCloudProgress();
+    } catch (err) {
+        console.error('Supabase initialization failed:', err);
+        supabaseClient = null;
+        authUser = null;
+        setAuthStatus('Gagal menghubungkan Supabase: ' + (err?.message || String(err)), true);
+        updateAccountLabel();
+    }
+}
+
+function updateAccountLabel() {
+    const d = document.getElementById('accountHomeDesc');
+    if (d) d.textContent = authUser ? `Login: ${authUser.email}` : 'Login untuk sinkronisasi';
+}
+function updateAuthUI() {
+    const status = document.getElementById('authStatus');
+    const forms = document.getElementById('authForms');
+    const signed = document.getElementById('authSignedIn');
+    if (authUser) {
+        if (status) status.textContent = `Terhubung sebagai ${authUser.email}. Progres dapat disinkronkan.`;
+        if (forms) forms.style.display = 'none';
+        if (signed) signed.style.display = 'block';
+    } else {
+        if (status && cloudConfigured()) status.textContent = 'Belum login. Buat akun atau login untuk menyimpan progres dan ikut leaderboard.';
+        if (forms) forms.style.display = 'block';
+        if (signed) signed.style.display = 'none';
+    }
+    updateAccountLabel();
+}
+
+async function signUpAccount() {
+    const email = document.getElementById('authEmail')?.value.trim() || '';
+    const password = document.getElementById('authPassword')?.value || '';
+    const displayName = document.getElementById('authDisplayName')?.value.trim() || email.split('@')[0];
+    if (!supabaseClient) { setAuthStatus('Supabase belum siap. Reload aplikasi dan periksa koneksi internet.', true); return; }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setAuthStatus('Masukkan alamat email yang valid.', true); return; }
+    if (password.length < 6) { setAuthStatus('Password minimal 6 karakter.', true); return; }
+    if (!displayName || displayName.length > 32) { setAuthStatus('Nama leaderboard harus berisi 1–32 karakter.', true); return; }
+    setAuthStatus('Sedang membuat akun…');
+    try {
+        const { data, error } = await supabaseClient.auth.signUp({ email, password, options: { data: { display_name: displayName } } });
+        if (error) throw error;
+        if (data.session && data.user) {
+            authUser = data.user; await ensureCloudProfile(displayName); updateAuthUI(); await syncProgressNow(true);
+            setAuthStatus('Akun berhasil dibuat dan kamu sudah login. Progress siap disinkronkan.');
+            alert('Akun berhasil dibuat dan login.');
+        } else {
+            setAuthStatus('Pendaftaran diterima. Buka email untuk konfirmasi, lalu kembali dan tekan Login.');
+            alert('Pendaftaran berhasil. Cek inbox/spam email untuk tautan konfirmasi, lalu login.');
+        }
+    } catch (err) {
+        console.error('Sign up failed:', err); setAuthStatus('Gagal daftar: ' + (err?.message || String(err)), true);
+        alert('Gagal daftar: ' + (err?.message || String(err)));
+    }
+}
+
+async function signInAccount() {
+    const email = document.getElementById('authEmail')?.value.trim() || '';
+    const password = document.getElementById('authPassword')?.value || '';
+    if (!supabaseClient) { setAuthStatus('Supabase belum siap. Reload aplikasi dan periksa koneksi internet.', true); return; }
+    if (!email || !password) { setAuthStatus('Isi email dan password terlebih dahulu.', true); return; }
+    setAuthStatus('Sedang login…');
+    try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        authUser = data.user; await ensureCloudProfile(document.getElementById('authDisplayName')?.value.trim());
+        updateAuthUI(); await restoreCloudProgress(); setAuthStatus('Login berhasil. Progress akun sudah dimuat.');
+        alert('Login berhasil. Progres akun sudah dimuat.');
+    } catch (err) {
+        console.error('Sign in failed:', err); setAuthStatus('Login gagal: ' + (err?.message || String(err)), true);
+        alert('Login gagal: ' + (err?.message || String(err)));
+    }
+}
+
+async function ensureCloudProfile(name) {
+    if (!authUser || !supabaseClient) return;
+    const displayName = name || authUser.user_metadata?.display_name || authUser.email.split('@')[0];
+    const { error } = await supabaseClient.from('profiles').upsert({id:authUser.id, display_name:displayName}, {onConflict:'id'});
+    if (error) console.warn('Profile cloud:', error.message);
+}
+
+async function signOutAccount() {
+    if (!supabaseClient) return;
+    await supabaseClient.auth.signOut();
+    authUser = null;
+    updateAuthUI();
+}
+
+function currentProgressPayload() {
+    return {vocabulary:allQuestions, bunpou:bunpouData, kanji:kanjiData, profile, settings, performance:performanceData, wrongQuestions, saved_at:new Date().toISOString()};
+}
+function scheduleCloudSave() {
+    if (!authUser || !supabaseClient) return;
+    clearTimeout(cloudSaveTimer);
+    cloudSaveTimer = setTimeout(() => syncProgressNow(true), 1200);
+}
+async function syncProgressNow(silent=false) {
+    if (!authUser || !supabaseClient) return alert('Login dulu untuk sinkronisasi progres.');
+    const { error } = await supabaseClient.from('learning_progress').upsert({user_id:authUser.id, progress:currentProgressPayload(), updated_at:new Date().toISOString()}, {onConflict:'user_id'});
+    if (error) {
+        if (!silent) alert('Gagal menyimpan cloud: ' + error.message);
+        console.error(error);
+        return;
+    }
+    if (!silent) alert('Progres berhasil disinkronkan ke akun.');
+}
+async function restoreCloudProgress() {
+    if (!authUser || !supabaseClient) return;
+    const { data, error } = await supabaseClient.from('learning_progress').select('progress').eq('user_id',authUser.id).maybeSingle();
+    if (error) { console.warn('Tidak dapat memuat progres cloud:', error.message); return; }
+    if (!data?.progress) {
+        await ensureCloudProfile();
+        await syncProgressNow(true);
+        return;
+    }
+    // Jangan diam-diam menimpa data lokal saat login di perangkat baru / akun lain.
+    const hasLocal = !!(localStorage.getItem('vocabQuizDecks') || localStorage.getItem('vocabQuizBunpou') || localStorage.getItem('vocabQuizPerformance'));
+    if (hasLocal && !confirm('Progress cloud ditemukan.\nOK = pulihkan data cloud dan ganti data lokal perangkat ini.\nCancel = pertahankan data lokal (belum diunggah).')) return;
+    const p = data.progress;
+    if (Array.isArray(p.vocabulary)) allQuestions = normalizeVocabulary(p.vocabulary);
+    if (Array.isArray(p.bunpou)) bunpouData = normalizeBunpou(p.bunpou);
+    if (Array.isArray(p.kanji)) kanjiData = normalizeKanji(p.kanji);
+    if (p.profile) profile = p.profile;
+    if (p.settings) settings = Object.assign(settings,p.settings);
+    if (p.performance) performanceData = p.performance;
+    if (Array.isArray(p.wrongQuestions)) wrongQuestions = p.wrongQuestions;
+    // Write locally without triggering an immediate cloud overwrite.
+    localStorage.setItem('vocabQuizDecks', JSON.stringify(allQuestions));
+    localStorage.setItem('vocabQuizBunpou', JSON.stringify(bunpouData));
+    localStorage.setItem('vocabQuizKanji', JSON.stringify(kanjiData));
+    localStorage.setItem('vocabQuizPerformance', JSON.stringify(performanceData));
+    localStorage.setItem('vocabQuizWrongQuestions', JSON.stringify(wrongQuestions));
+    localStorage.setItem('vocabQuizProfile', JSON.stringify(profile));
+    localStorage.setItem('vocabQuizSettings', JSON.stringify(settings));
+    updateProfileDisplay(); updateCounts(); applyFuriganaClass();
+}
+async function submitCloudQuizResult(deck, ok) {
+    if (!authUser || !supabaseClient) return;
+    const { error } = await supabaseClient.rpc('submit_quiz_result',{p_correct:!!ok,p_deck:String(deck || 'General')});
+    if (error) console.warn('Skor leaderboard tidak terkirim:',error.message);
+}
+async function openLeaderboard() {
+    showSection('leaderboardSection');
+    await loadLeaderboard();
+}
+async function loadLeaderboard() {
+    const list = document.getElementById('leaderboardList');
+    if (!list) return;
+    if (!supabaseClient || !authUser) {
+        list.innerHTML = '<div class="leader-empty">Login diperlukan untuk melihat leaderboard. <button class="cloud-btn" onclick="showSection(\'accountSection\')">Login / Buat Akun</button></div>';
+        return;
+    }
+    list.innerHTML = '<div class="leader-empty">Memuat peringkat...</div>';
+    const {data,error} = await supabaseClient.from('leaderboard').select('user_id,display_name,total_questions,correct_answers,points').order('points',{ascending:false}).order('correct_answers',{ascending:false}).limit(100);
+    if (error) { list.innerHTML = `<div class="leader-empty">Gagal memuat: ${escapeHtml(error.message)}</div>`; return; }
+    if (!data?.length) { list.innerHTML = '<div class="leader-empty">Belum ada skor. Selesaikan quiz untuk masuk leaderboard.</div>'; return; }
+    list.innerHTML = data.map((u,i)=>`<div class="leader-row"><div class="leader-rank">${i+1}</div><div><div class="leader-name">${escapeHtml(u.display_name || 'Player')}</div><div class="leader-meta">${Number(u.correct_answers)||0} benar dari ${Number(u.total_questions)||0} soal</div></div><div class="leader-points">${Number(u.points)||0} pts</div></div>`).join('');
+}
+
+/* ============================================================
+   ANKI .APKG IMPORT
+============================================================ */
+function stripAnkiHtml(value) {
+    const div = document.createElement('div');
+    div.innerHTML = String(value || '').replace(/<br\s*\/?>/gi,' ');
+    return (div.textContent || div.innerText || '').replace(/\s+/g,' ').trim();
+}
+function decodeAnkiMediaText(value) {
+    return String(value || '').replace(/\[sound:[^\]]+\]/g,'').trim();
+}
+async function handleAnkiImport(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const status = document.getElementById('ankiImportStatus');
+    const setStatus = value => { if (status) status.textContent = value; };
+    try {
+        if (!window.JSZip || !window.initSqlJs) throw new Error('Library JSZip / SQL.js belum termuat. Periksa koneksi internet lalu reload halaman.');
+        setStatus('Membaca file...');
+        const zip = await JSZip.loadAsync(file);
+        const dbEntry = zip.file('collection.anki2') || zip.file('collection.anki21');
+        if (!dbEntry) throw new Error('collection.anki2 / collection.anki21 tidak ditemukan. Pastikan file adalah Anki .apkg.');
+        const dbBytes = await dbEntry.async('uint8array');
+        const SQL = await window.initSqlJs({locateFile: name => `https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/${name}`});
+        const db = new SQL.Database(dbBytes);
+        const colRow = db.exec('SELECT decks, models FROM col LIMIT 1')[0]?.values?.[0];
+        const decks = colRow ? JSON.parse(colRow[0] || '{}') : {};
+        const models = colRow ? JSON.parse(colRow[1] || '{}') : {};
+        const notes = db.exec('SELECT id, mid, flds FROM notes');
+        const cards = db.exec('SELECT nid, did, ord FROM cards');
+        const noteRows = notes[0]?.values || [];
+        const cardRows = cards[0]?.values || [];
+        const cardByNote = new Map();
+        cardRows.forEach(row => { if (!cardByNote.has(String(row[0]))) cardByNote.set(String(row[0]),row); });
+        const imported = [];
+        for (const note of noteRows) {
+            const [nid, mid, fldsRaw] = note;
+            const fields = String(fldsRaw || '').split('\x1f');
+            const model = models[String(mid)] || {};
+            const fieldDefs = Array.isArray(model.flds) ? model.flds : [];
+            const fieldMap = {};
+            fieldDefs.forEach((f,i)=>fieldMap[String(f.name||'').toLowerCase()] = fields[i] || '');
+            const pick = names => {
+                for (const name of names) if (fieldMap[name]) return fieldMap[name];
+                return '';
+            };
+            const frontRaw = pick(['front','word','kanji','japanese','question','expression']) || fields[0] || '';
+            const backRaw = pick(['back','meaning','english','indonesian','answer','definition']) || fields[1] || '';
+            const front = stripAnkiHtml(decodeAnkiMediaText(frontRaw));
+            const back = stripAnkiHtml(decodeAnkiMediaText(backRaw));
+            if (!front || !back) continue;
+            const card = cardByNote.get(String(nid));
+            const deckMeta = card ? decks[String(card[1])] : null;
+            const deckName = deckMeta?.name || file.name.replace(/\.apkg$/i,'');
+            const reading = stripAnkiHtml(pick(['reading','kana','furigana']));
+            imported.push({word:front,reading,romaji:'',meaning:back,deck:deckName,category:'Anki',jlpt:''});
+        }
+        db.close();
+        if (!imported.length) throw new Error('Tidak ada kartu dengan sisi depan dan belakang yang dapat dibaca.');
+        const merge = confirm(`Ditemukan ${imported.length} kartu.\nOK = gabungkan dengan vocabulary sekarang.\nCancel = batalkan import.`);
+        if (!merge) return;
+        const seen = new Set(allQuestions.map(q => `${q.word}\u0000${q.meaning}`));
+        const unique = imported.filter(q => { const k=`${q.word}\u0000${q.meaning}`; if(seen.has(k)) return false; seen.add(k); return true; });
+        allQuestions = allQuestions.concat(unique);
+        saveAllDataToStorage(); updateCounts();
+        setStatus(`${unique.length} kartu diimpor`);
+        alert(`Import Anki selesai. ${unique.length} kartu baru ditambahkan${imported.length-unique.length ? `, ${imported.length-unique.length} duplikat dilewati` : ''}.`);
+    } catch (err) {
+        console.error(err); setStatus('Import gagal'); alert('Gagal import Anki: ' + (err.message || err));
+    } finally { event.target.value = ''; }
+}
+
+/* ============================================================
+   KEYBOARD NAVIGATION (Panah Keyboard)
+============================================================ */
+document.addEventListener('keydown', function (e) {
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+        return;
+    }
+
+    // 1. Navigasi pada Mode Flashcard
+    const flashcardSection = document.getElementById('flashcardSection');
+    if (flashcardSection && flashcardSection.style.display === 'block') {
+        if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            prevFlashcard();
+        } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            nextFlashcard();
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === ' ') {
+            e.preventDefault();
+            flipFlashcard();
+        }
+    }
+
+    // 2. Navigasi pada Mode Quiz
+    const questionContainer = document.getElementById('questionContainer');
+    if (questionContainer && questionContainer.style.display === 'block') {
+        const nextBtn = document.getElementById('nextBtn');
+        if ((e.key === 'ArrowRight' || e.key === 'Enter') && nextBtn && nextBtn.style.display !== 'none') {
+            e.preventDefault();
+            nextQuestion();
+        }
+    }
+});
+</script>
+<div id="appToast" role="status" aria-live="polite"></div>
+</body>
+</html>

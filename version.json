@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "versionName": "5.1",
-  "notes": "update fitur",
+  "version": 3,
+  "versionName": "5.2",
+  "notes": "- Otomatis memilih database dengan jumlah kartu terbanyak.\n- Mengenali model Phixia.\n- Memetakan word menjadi kosakata Jepang.\n- Memetakan word-meaning menjadi arti.\n- Memetakan word-furigana menjadi cara baca.\n- Menghindari database dummy yang kosong.",
   "url": "https://raw.githubusercontent.com/Alice-Vb/--update/main/index.html"
 }

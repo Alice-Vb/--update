@@ -1408,7 +1408,7 @@ body.dark-mode .quest-progress-track { background:#39445f; }
                     </div>
                     <div class="data-slot-desc">Impor deck Anki (.apkg). Field depan akan menjadi kosakata dan field belakang menjadi arti.</div>
                     <button class="settings-btn" onclick="document.getElementById('ankiFileInput').click()">📥 Import Anki .apkg</button>
-                    <input type="file" id="ankiFileInput" class="hidden" accept=".apkg,application/zip" onchange="handleAnkiImport(event)">
+                    <input type="file" id="ankiFileInput" class="hidden" accept=".apkg,.zip,application/zip,application/octet-stream" onchange="handleAnkiImport(event)">
                 </div>
 
                 <!-- BUNPOU -->
@@ -1563,8 +1563,41 @@ body.dark-mode .quest-progress-track { background:#39445f; }
 <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/sql-wasm.js"></script>
+<script>
+/* Load Anki dependencies with CDN fallback. APKG is a ZIP containing SQLite. */
+window.__ankiLibsReady = (async function () {
+    function loadScript(url) {
+        return new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = url;
+            script.onload = () => resolve(url);
+            script.onerror = () => { script.remove(); reject(new Error('Gagal memuat ' + url)); };
+            document.head.appendChild(script);
+        });
+    }
+    async function loadAny(urls, globalName) {
+        if (window[globalName]) return;
+        let lastError;
+        for (const url of urls) {
+            try { await loadScript(url); if (window[globalName]) return; }
+            catch (e) { lastError = e; }
+        }
+        throw lastError || new Error(globalName + ' tidak tersedia');
+    }
+    await Promise.all([
+        loadAny([
+            'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',
+            'https://unpkg.com/jszip@3.10.1/dist/jszip.min.js'
+        ], 'JSZip'),
+        loadAny([
+            'https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/sql-wasm.js',
+            'https://unpkg.com/sql.js@1.10.3/dist/sql-wasm.js'
+        ], 'initSqlJs')
+    ]);
+    return true;
+})();
+window.__ankiLibsReady.catch(err => console.warn('Anki import dependencies:', err));
+</script>
 <script>
 /* ============================================================
    STATE
@@ -1642,7 +1675,7 @@ function readQuestState() {
     if (state.day !== localDayKey()) state = { day: localDayKey(), answered: 0, correct: 0, claimed: false };
     return state;
 }
-function saveQuestState(state) { localStorage.setItem('nihongoDailyQuest', JSON.stringify(state)); }
+function saveQuestState(state) { localStorage.setItem('nihongoDailyQuest', JSON.stringify(state)); scheduleCloudSave(); }
 function showAppToast(message) {
     const el = document.getElementById('appToast');
     if (!el) return;
@@ -1682,6 +1715,7 @@ function updateDailyQuest() {
         q.xp = (Number(q.xp) || 0) + QUEST_REWARD_XP;
         saveQuestState(q);
         showAppToast('🎉 Daily Quest selesai! +' + QUEST_REWARD_XP + ' XP');
+        scheduleCloudSave();
         sendStudyNotification('Daily Quest selesai!', 'Kamu sudah menjawab ' + QUEST_TARGET + ' soal hari ini. Hebat!');
     }
 }
@@ -2927,7 +2961,7 @@ function saveSettings() {
     localStorage.setItem('vocabQuizSettings', JSON.stringify(settings));
     scheduleCloudSave();
     applyFuriganaClass();
-    alert('✅ Settings disimpan!');
+    showAppToast('Pengaturan disimpan.');
 }
 
 function loadSettings() {
@@ -2983,7 +3017,7 @@ function saveProfile() {
     localStorage.setItem('vocabQuizProfile', JSON.stringify(profile));
     scheduleCloudSave();
     updateProfileDisplay();
-    alert('Profile disimpan! 👤');
+    showAppToast('Profil disimpan.');
 }
 
 function loadProfile() {
@@ -3190,10 +3224,10 @@ async function signUpAccount() {
         if (data.session && data.user) {
             authUser = data.user; await ensureCloudProfile(displayName); updateAuthUI(); await syncProgressNow(true);
             setAuthStatus('Akun berhasil dibuat dan kamu sudah login. Progress siap disinkronkan.');
-            alert('Akun berhasil dibuat dan login.');
+            showAppToast('Akun berhasil dibuat. Sinkronisasi otomatis aktif.');
         } else {
             setAuthStatus('Pendaftaran diterima. Buka email untuk konfirmasi, lalu kembali dan tekan Login.');
-            alert('Pendaftaran berhasil. Cek inbox/spam email untuk tautan konfirmasi, lalu login.');
+            showAppToast('Pendaftaran diterima. Cek email untuk konfirmasi.');
         }
     } catch (err) {
         console.error('Sign up failed:', err); setAuthStatus('Gagal daftar: ' + (err?.message || String(err)), true);
@@ -3212,7 +3246,7 @@ async function signInAccount() {
         if (error) throw error;
         authUser = data.user; await ensureCloudProfile(document.getElementById('authDisplayName')?.value.trim());
         updateAuthUI(); await restoreCloudProgress(); setAuthStatus('Login berhasil. Progress akun sudah dimuat.');
-        alert('Login berhasil. Progres akun sudah dimuat.');
+        showAppToast('Login berhasil. Sinkronisasi otomatis aktif.');
     } catch (err) {
         console.error('Sign in failed:', err); setAuthStatus('Login gagal: ' + (err?.message || String(err)), true);
         alert('Login gagal: ' + (err?.message || String(err)));
@@ -3234,22 +3268,28 @@ async function signOutAccount() {
 }
 
 function currentProgressPayload() {
-    return {vocabulary:allQuestions, bunpou:bunpouData, kanji:kanjiData, profile, settings, performance:performanceData, wrongQuestions, saved_at:new Date().toISOString()};
+    let dailyQuest = {};
+    try { dailyQuest = JSON.parse(localStorage.getItem('nihongoDailyQuest') || '{}') || {}; } catch (_) {}
+    return {vocabulary:allQuestions, bunpou:bunpouData, kanji:kanjiData, profile, settings, performance:performanceData, wrongQuestions, dailyQuest, saved_at:new Date().toISOString()};
 }
 function scheduleCloudSave() {
     if (!authUser || !supabaseClient) return;
     clearTimeout(cloudSaveTimer);
     cloudSaveTimer = setTimeout(() => syncProgressNow(true), 1200);
 }
-async function syncProgressNow(silent=false) {
-    if (!authUser || !supabaseClient) return alert('Login dulu untuk sinkronisasi progres.');
+async function syncProgressNow(silent=true) {
+    if (!authUser || !supabaseClient) {
+        if (!silent) setAuthStatus('Login dulu untuk mengaktifkan sinkronisasi otomatis.', true);
+        return false;
+    }
     const { error } = await supabaseClient.from('learning_progress').upsert({user_id:authUser.id, progress:currentProgressPayload(), updated_at:new Date().toISOString()}, {onConflict:'user_id'});
     if (error) {
-        if (!silent) alert('Gagal menyimpan cloud: ' + error.message);
-        console.error(error);
-        return;
+        console.error('Cloud sync failed:', error);
+        setAuthStatus('Sinkronisasi gagal: ' + error.message, true);
+        return false;
     }
-    if (!silent) alert('Progres berhasil disinkronkan ke akun.');
+    setAuthStatus('Terhubung sebagai ' + authUser.email + '. Progres tersinkron otomatis.');
+    return true;
 }
 async function restoreCloudProgress() {
     if (!authUser || !supabaseClient) return;
@@ -3260,9 +3300,7 @@ async function restoreCloudProgress() {
         await syncProgressNow(true);
         return;
     }
-    // Jangan diam-diam menimpa data lokal saat login di perangkat baru / akun lain.
-    const hasLocal = !!(localStorage.getItem('vocabQuizDecks') || localStorage.getItem('vocabQuizBunpou') || localStorage.getItem('vocabQuizPerformance'));
-    if (hasLocal && !confirm('Progress cloud ditemukan.\nOK = pulihkan data cloud dan ganti data lokal perangkat ini.\nCancel = pertahankan data lokal (belum diunggah).')) return;
+    // Saat login, akun cloud menjadi sumber utama agar tidak ada dialog konfirmasi setiap membuka aplikasi.
     const p = data.progress;
     if (Array.isArray(p.vocabulary)) allQuestions = normalizeVocabulary(p.vocabulary);
     if (Array.isArray(p.bunpou)) bunpouData = normalizeBunpou(p.bunpou);
@@ -3271,6 +3309,7 @@ async function restoreCloudProgress() {
     if (p.settings) settings = Object.assign(settings,p.settings);
     if (p.performance) performanceData = p.performance;
     if (Array.isArray(p.wrongQuestions)) wrongQuestions = p.wrongQuestions;
+    if (p.dailyQuest) localStorage.setItem('nihongoDailyQuest', JSON.stringify(p.dailyQuest));
     // Write locally without triggering an immediate cloud overwrite.
     localStorage.setItem('vocabQuizDecks', JSON.stringify(allQuestions));
     localStorage.setItem('vocabQuizBunpou', JSON.stringify(bunpouData));
@@ -3279,7 +3318,7 @@ async function restoreCloudProgress() {
     localStorage.setItem('vocabQuizWrongQuestions', JSON.stringify(wrongQuestions));
     localStorage.setItem('vocabQuizProfile', JSON.stringify(profile));
     localStorage.setItem('vocabQuizSettings', JSON.stringify(settings));
-    updateProfileDisplay(); updateCounts(); applyFuriganaClass();
+    updateProfileDisplay(); updateCounts(); applyFuriganaClass(); updateDailyQuest();
 }
 async function submitCloudQuizResult(deck, ok) {
     if (!authUser || !supabaseClient) return;
@@ -3305,75 +3344,174 @@ async function loadLeaderboard() {
 }
 
 /* ============================================================
-   ANKI .APKG IMPORT
+   ANKI .APKG IMPORT — template-aware field mapping
 ============================================================ */
 function stripAnkiHtml(value) {
     const div = document.createElement('div');
-    div.innerHTML = String(value || '').replace(/<br\s*\/?>/gi,' ');
-    return (div.textContent || div.innerText || '').replace(/\s+/g,' ').trim();
+    div.innerHTML = String(value || '').replace(/<br\s*\/?\s*>/gi, ' ').replace(/\[sound:[^\]]+\]/gi, '');
+    return (div.textContent || div.innerText || '').replace(/\s+/g, ' ').trim();
 }
 function decodeAnkiMediaText(value) {
-    return String(value || '').replace(/\[sound:[^\]]+\]/g,'').trim();
+    return String(value || '').replace(/\[sound:[^\]]+\]/gi, '').trim();
+}
+function ankiTemplateFields(template) {
+    const text = String((template && template.qfmt) || '');
+    const names = [];
+    const re = /{{\s*(?:[^:}]+:)?\s*([\w -]+?)\s*}}/g;
+    let m;
+    while ((m = re.exec(text))) {
+        const name = m[1].trim();
+        if (name && !/^(FrontSide|Tags|Type|Deck|Subdeck|Card|c)$/i.test(name) && !names.includes(name)) names.push(name);
+    }
+    return names;
 }
 async function handleAnkiImport(event) {
     const file = event.target.files?.[0];
     if (!file) return;
     const status = document.getElementById('ankiImportStatus');
     const setStatus = value => { if (status) status.textContent = value; };
+    let db;
     try {
-        if (!window.JSZip || !window.initSqlJs) throw new Error('Library JSZip / SQL.js belum termuat. Periksa koneksi internet lalu reload halaman.');
-        setStatus('Membaca file...');
-        const zip = await JSZip.loadAsync(file);
-        const dbEntry = zip.file('collection.anki2') || zip.file('collection.anki21');
-        if (!dbEntry) throw new Error('collection.anki2 / collection.anki21 tidak ditemukan. Pastikan file adalah Anki .apkg.');
-        const dbBytes = await dbEntry.async('uint8array');
-        const SQL = await window.initSqlJs({locateFile: name => `https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/${name}`});
-        const db = new SQL.Database(dbBytes);
-        const colRow = db.exec('SELECT decks, models FROM col LIMIT 1')[0]?.values?.[0];
-        const decks = colRow ? JSON.parse(colRow[0] || '{}') : {};
-        const models = colRow ? JSON.parse(colRow[1] || '{}') : {};
-        const notes = db.exec('SELECT id, mid, flds FROM notes');
-        const cards = db.exec('SELECT nid, did, ord FROM cards');
-        const noteRows = notes[0]?.values || [];
-        const cardRows = cards[0]?.values || [];
-        const cardByNote = new Map();
-        cardRows.forEach(row => { if (!cardByNote.has(String(row[0]))) cardByNote.set(String(row[0]),row); });
+        setStatus('Memuat komponen import...');
+        await window.__ankiLibsReady;
+        if (!window.JSZip || !window.initSqlJs) throw new Error('Komponen JSZip / SQL.js tidak tersedia.');
+        setStatus('Membaca arsip Anki...');
+        const zip = await window.JSZip.loadAsync(file);
+        // APKG tertentu membawa database kompatibilitas collection.anki2 yang
+        // hanya berisi model Basic kosong. Pilih database dengan jumlah kartu terbanyak.
+        const dbEntries = ['collection.anki21', 'collection.anki21b', 'collection.anki2']
+            .map(name => ({name, entry: zip.file(name)})).filter(x => x.entry);
+        if (!dbEntries.length) throw new Error('Database Anki tidak ditemukan di dalam arsip.');
+        setStatus('Memeriksa database Anki...');
+        let SQL;
+        try {
+            SQL = await window.initSqlJs({locateFile: name => `https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/${name}`});
+        } catch (_) {
+            SQL = await window.initSqlJs({locateFile: name => `https://unpkg.com/sql.js@1.10.3/dist/${name}`});
+        }
+        let selected = null;
+        for (const candidate of dbEntries) {
+            let probe;
+            try {
+                const bytes = await candidate.entry.async('uint8array');
+                probe = new SQL.Database(bytes);
+                const counts = probe.exec('SELECT (SELECT COUNT(*) FROM notes), (SELECT COUNT(*) FROM cards)');
+                const values = counts[0]?.values?.[0] || [0, 0];
+                const score = Number(values[0] || 0) + Number(values[1] || 0);
+                if (!selected || score > selected.score) {
+                    if (selected?.db) selected.db.close();
+                    selected = {db: probe, score, name: candidate.name};
+                    probe = null;
+                }
+            } catch (e) {
+                console.warn('Database APKG dilewati:', candidate.name, e);
+            } finally {
+                if (probe) { try { probe.close(); } catch (_) {} }
+            }
+        }
+        if (!selected || selected.score === 0) throw new Error('Database Anki ditemukan, tetapi tidak berisi kartu.');
+        db = selected.db;
+        setStatus(`Membaca ${selected.name}...`);
+        const colResult = db.exec('SELECT decks, models FROM col LIMIT 1');
+        const colRow = colResult[0]?.values?.[0] || [];
+        const decks = JSON.parse(colRow[0] || '{}');
+        const models = JSON.parse(colRow[1] || '{}');
+        const noteResult = db.exec('SELECT id, mid, flds FROM notes');
+        const cardResult = db.exec('SELECT nid, did, ord FROM cards');
+        const noteRows = noteResult[0]?.values || [];
+        const cardRows = cardResult[0]?.values || [];
+        if (!noteRows.length || !cardRows.length) throw new Error('Database Anki tidak memiliki notes atau cards.');
+
+        setStatus('Membaca field dan template kartu...');
+        const cardsByNote = new Map();
+        cardRows.forEach(row => {
+            const key = String(row[0]);
+            if (!cardsByNote.has(key)) cardsByNote.set(key, []);
+            cardsByNote.get(key).push({deckId: row[1], ord: Number(row[2]) || 0});
+        });
         const imported = [];
         for (const note of noteRows) {
             const [nid, mid, fldsRaw] = note;
-            const fields = String(fldsRaw || '').split('\x1f');
             const model = models[String(mid)] || {};
-            const fieldDefs = Array.isArray(model.flds) ? model.flds : [];
+            const values = String(fldsRaw || '').split('\x1f');
+            const defs = Array.isArray(model.flds) ? model.flds : [];
             const fieldMap = {};
-            fieldDefs.forEach((f,i)=>fieldMap[String(f.name||'').toLowerCase()] = fields[i] || '');
-            const pick = names => {
-                for (const name of names) if (fieldMap[name]) return fieldMap[name];
+            defs.forEach((f, i) => { fieldMap[String(f.name || '').trim().toLowerCase()] = values[i] || ''; });
+            const get = (...names) => {
+                for (const name of names) {
+                    const value = fieldMap[name.toLowerCase()];
+                    if (value && stripAnkiHtml(value)) return value;
+                }
                 return '';
             };
-            const frontRaw = pick(['front','word','kanji','japanese','question','expression']) || fields[0] || '';
-            const backRaw = pick(['back','meaning','english','indonesian','answer','definition']) || fields[1] || '';
-            const front = stripAnkiHtml(decodeAnkiMediaText(frontRaw));
-            const back = stripAnkiHtml(decodeAnkiMediaText(backRaw));
-            if (!front || !back) continue;
-            const card = cardByNote.get(String(nid));
-            const deckMeta = card ? decks[String(card[1])] : null;
-            const deckName = deckMeta?.name || file.name.replace(/\.apkg$/i,'');
-            const reading = stripAnkiHtml(pick(['reading','kana','furigana']));
-            imported.push({word:front,reading,romaji:'',meaning:back,deck:deckName,category:'Anki',jlpt:''});
+            const noteCards = cardsByNote.get(String(nid)) || [];
+            const templates = Array.isArray(model.tmpls) ? model.tmpls : [];
+            const firstCard = noteCards[0];
+            const template = firstCard ? (templates.find(t => Number(t.ord) === firstCard.ord) || templates[0]) : templates[0];
+            const qFields = ankiTemplateFields(template);
+            // Prefer the actual note content fields for vocabulary. Anki template order is
+            // used as fallback (e.g. this deck displays Reading on the front and Meaning on back).
+            // Alias luas untuk deck kosakata Jepang, termasuk model Phixia/Ankidrone.
+            // Contoh field: word, word-furigana, word-meaning, sentence-meaning.
+            const fieldNames = defs.map(f => String(f.name || '').trim());
+            const findField = (patterns, exclude = []) => {
+                const excluded = new Set(exclude.map(x => x.toLowerCase()));
+                const hit = fieldNames.find(n => !excluded.has(n.toLowerCase()) &&
+                    patterns.some(rx => rx.test(n.toLowerCase())));
+                return hit ? get(hit) : '';
+            };
+            let expression = get('expression', 'word', 'kanji', 'japanese', 'vocabulary', 'term') ||
+                findField([/^word(?:$|[-_ ])/, /^(?:japanese|kanji|expression|vocabulary|term)$/]);
+            let meaning = get('meaning', 'word-meaning', 'word_meaning', 'indonesian', 'bahasa indonesia', 'translation', 'definition', 'answer', 'back', 'english') ||
+                findField([/(?:^|[-_ ])meaning$/, /translation|definition|indonesian|^answer$/], ['sentence-meaning', 'sentence_meaning']);
+            let reading = get('reading', 'word-furigana', 'word_furigana', 'kana', 'furigana', 'pronunciation') ||
+                findField([/furigana|reading|pronunciation|^kana$/]);
+            if (!expression) {
+                const qName = qFields.find(n => !/meaning|translation|definition|answer/i.test(n));
+                expression = qName ? get(qName) : '';
+            }
+            if (!meaning) {
+                const candidates = defs.map(f => f.name).filter(n => n && n.toLowerCase() !== String((qFields[0] || '')).toLowerCase());
+                const mName = candidates.find(n => /meaning|translation|definition|answer|back/i.test(n)) || candidates[0];
+                meaning = mName ? get(mName) : '';
+            }
+            if (!reading && expression && qFields.length) {
+                const qName = qFields[0];
+                if (/reading|kana|furigana/i.test(qName)) reading = get(qName);
+            }
+            // Some basic/front-back models have no conventional field names.
+            if (!expression && defs.length) expression = values[0] || '';
+            if (!meaning && defs.length > 1) {
+                const wordIndex = defs.findIndex(f => String(f.name || '').toLowerCase() === 'word');
+                const meaningIndex = defs.findIndex(f => /meaning|translation|definition/i.test(String(f.name || '')));
+                meaning = meaningIndex >= 0 ? (values[meaningIndex] || '') :
+                    (wordIndex >= 0 && values[wordIndex + 1] ? values[wordIndex + 1] : (values[1] || ''));
+            }
+            const wordText = stripAnkiHtml(decodeAnkiMediaText(expression));
+            const meaningText = stripAnkiHtml(decodeAnkiMediaText(meaning));
+            if (!wordText || !meaningText) continue;
+            const deckId = firstCard?.deckId;
+            const deckName = decks[String(deckId)]?.name || file.name.replace(/\.apkg$/i, '');
+            imported.push({word: wordText, reading: stripAnkiHtml(decodeAnkiMediaText(reading)), romaji: '', meaning: meaningText, deck: deckName, category: 'Anki', jlpt: ''});
         }
-        db.close();
-        if (!imported.length) throw new Error('Tidak ada kartu dengan sisi depan dan belakang yang dapat dibaca.');
-        const merge = confirm(`Ditemukan ${imported.length} kartu.\nOK = gabungkan dengan vocabulary sekarang.\nCancel = batalkan import.`);
-        if (!merge) return;
+        if (!imported.length) {
+            const modelNames = Object.values(models).map(m => `${m.name || 'model'}: ${(m.flds || []).map(f => f.name).join(', ')}`).join('; ');
+            throw new Error('Kartu ditemukan, tetapi field kosakata dan arti tidak cocok. Field deck: ' + modelNames);
+        }
+        const merge = confirm(`Ditemukan ${imported.length} kartu yang bisa dibaca.\nOK = gabungkan dengan vocabulary sekarang.\nCancel = batalkan import.`);
+        if (!merge) { setStatus('Import dibatalkan'); return; }
         const seen = new Set(allQuestions.map(q => `${q.word}\u0000${q.meaning}`));
-        const unique = imported.filter(q => { const k=`${q.word}\u0000${q.meaning}`; if(seen.has(k)) return false; seen.add(k); return true; });
+        const unique = imported.filter(q => { const k = `${q.word}\u0000${q.meaning}`; if (seen.has(k)) return false; seen.add(k); return true; });
         allQuestions = allQuestions.concat(unique);
         saveAllDataToStorage(); updateCounts();
         setStatus(`${unique.length} kartu diimpor`);
-        alert(`Import Anki selesai. ${unique.length} kartu baru ditambahkan${imported.length-unique.length ? `, ${imported.length-unique.length} duplikat dilewati` : ''}.`);
+        alert(`Import Anki selesai. ${unique.length} kartu baru ditambahkan${imported.length - unique.length ? `, ${imported.length - unique.length} duplikat dilewati` : ''}.`);
     } catch (err) {
         console.error(err); setStatus('Import gagal'); alert('Gagal import Anki: ' + (err.message || err));
-    } finally { event.target.value = ''; }
+    } finally {
+        if (db) { try { db.close(); } catch (_) {} }
+        event.target.value = '';
+    }
 }
 
 /* ============================================================

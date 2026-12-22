@@ -928,6 +928,48 @@ body.dark-mode .progress-bar, body.dark-mode .performance-progress { background:
 body.dark-mode .header { background:linear-gradient(115deg,#26366f,#4a3974); }
 body.dark-mode .quest-card { background:linear-gradient(145deg,#222c46,#302746); border-color:#465477; }
 body.dark-mode .quest-progress-track { background:#39445f; }
+
+/* Mobile dark-mode coverage: form controls, tables, modal and secondary surfaces */
+body.dark-mode .header,
+body.dark-mode .footer,
+body.dark-mode .modal,
+body.dark-mode .modal-content,
+body.dark-mode .modal-box,
+body.dark-mode .dialog,
+body.dark-mode .dropdown-menu,
+body.dark-mode .search-box,
+body.dark-mode .filter-bar,
+body.dark-mode .list-item,
+body.dark-mode .stat-card,
+body.dark-mode .result-card,
+body.dark-mode .history-item,
+body.dark-mode .wrong-question-item,
+body.dark-mode .category-item,
+body.dark-mode .deck-item {
+  background-color:#20273a;
+  color:#edf0ff;
+  border-color:#37415d;
+}
+body.dark-mode h1, body.dark-mode h2, body.dark-mode h3,
+body.dark-mode h4, body.dark-mode p, body.dark-mode label,
+body.dark-mode small, body.dark-mode td, body.dark-mode th,
+body.dark-mode .back-btn, body.dark-mode .section-title {
+  color:inherit;
+}
+body.dark-mode button:not(.primary-btn):not(.menu-card):not(.btn-primary) {
+  border-color:#414b68;
+}
+body.dark-mode table { color:#edf0ff; }
+body.dark-mode th { background:#29334c; }
+body.dark-mode td { border-color:#37415d; }
+body.dark-mode hr { border-color:#37415d; }
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder { color:#8f9ab8; }
+body.dark-mode .overlay { background:rgba(0,0,0,.68); }
+body.dark-mode .side-menu { border-color:#37415d; }
+body.dark-mode .back-btn { background:#29334c; color:#edf0ff; }
+body.dark-mode .toast, body.dark-mode #appToast { background:#303b58; color:#fff; }
+body.dark-mode .header * { color:#fff; }
 #dailyQuestCard { margin:0 0 18px; }
 .quest-card { border:1px solid #dfe4fb; border-radius:19px; padding:17px; background:linear-gradient(145deg,#f4f6ff,#fbf7ff); box-shadow:var(--shadow-sm); }
 .quest-head { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; }
@@ -941,6 +983,67 @@ body.dark-mode .quest-progress-track { background:#39445f; }
 #appToast { position:fixed; z-index:9999; left:50%; bottom:22px; transform:translate(-50%,20px); opacity:0; pointer-events:none; background:#20263a; color:white; padding:12px 16px; border-radius:13px; box-shadow:0 10px 35px #0003; max-width:min(92vw,440px); font-size:.88rem; transition:.2s; }
 #appToast.visible { opacity:1; transform:translate(-50%,0); }
 
+
+/* ===== v2: gamification, bottom nav, polish ===== */
+:root{--g-card:#fff;--g-soft:#f3f5fb;--g-line:#e3e7f3;--g-text:#222;--g-muted:#6b7285}
+body.dark-mode{--g-card:#1f2638;--g-soft:#262e44;--g-line:#33405e;--g-text:#e8ebf5;--g-muted:#9aa4c0}
+.content{padding-bottom:88px;scroll-behavior:smooth}
+.g-sec{display:none}
+.g-hero{background:var(--grad);color:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.g-hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.g-lv{font-size:.72em;opacity:.85;letter-spacing:.08em;text-transform:uppercase}
+.g-name{font-size:1.15em;font-weight:800}
+.g-pts{background:rgba(255,255,255,.2);padding:6px 12px;border-radius:999px;font-weight:800;font-size:.95em;white-space:nowrap}
+.g-bar{height:10px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;margin:12px 0 6px}
+.g-bar>i{display:block;height:100%;background:#ffd86b;border-radius:99px;transition:width .5s}
+.g-meta{display:flex;justify-content:space-between;font-size:.76em;opacity:.95;gap:6px;flex-wrap:wrap}
+.g-card{background:var(--g-card);color:var(--g-text);border:1px solid var(--g-line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+.g-card h3{font-size:.95em;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.g-card h3 small{font-weight:600;color:var(--g-muted)}
+.g-q{margin-bottom:10px}.g-q:last-child{margin-bottom:0}
+.g-q-row{display:flex;justify-content:space-between;font-size:.84em;font-weight:650;margin-bottom:4px;gap:8px}
+.g-q-row em{font-style:normal;color:var(--g-muted);font-weight:600;white-space:nowrap}
+.g-track{height:8px;background:var(--g-soft);border-radius:99px;overflow:hidden}
+.g-track>i{display:block;height:100%;background:var(--grad);border-radius:99px;transition:width .4s}
+.g-q.done .g-track>i{background:var(--grad-success)}
+.g-q.done .g-q-row span::before{content:"✓ "}
+.g-banner{display:none;background:linear-gradient(135deg,#fff4d6,#ffe1b3);color:#5a3b00;border-radius:16px;padding:14px;margin-bottom:12px;font-size:.88em}
+.g-banner.show{display:block}
+.g-btn{border:0;border-radius:12px;padding:11px 16px;font-weight:700;font-size:.9em;cursor:pointer;background:var(--grad);color:#fff;min-height:44px}
+.g-btn.alt{background:var(--g-soft);color:var(--g-text)}
+.g-btn.block{width:100%}
+.g-btn:disabled{opacity:.6}
+.g-daily{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g-pick{background:var(--g-soft);border-radius:12px;padding:12px;text-align:center;cursor:pointer;min-height:96px}
+.g-pick b{display:block;font-size:2em;line-height:1.2}
+.g-pick span{font-size:.74em;color:var(--g-muted)}
+.g-badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.g-badge{text-align:center;font-size:.66em;color:var(--g-muted);padding:8px 2px;border-radius:12px;background:var(--g-soft)}
+.g-badge i{display:block;font-style:normal;font-size:2em}
+.g-badge.lock{filter:grayscale(1);opacity:.45}
+.g-days{display:flex;gap:6px;justify-content:space-between}
+.g-day{flex:1;text-align:center;font-size:.7em;color:var(--g-muted)}
+.g-day i{display:block;height:30px;line-height:30px;border-radius:50%;background:var(--g-soft);font-style:normal;margin-bottom:3px}
+.g-day.on i{background:var(--grad);color:#fff}
+.g-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.g-chip{border:2px solid var(--g-line);background:var(--g-card);color:var(--g-text);border-radius:99px;padding:8px 14px;font-size:.84em;font-weight:650;cursor:pointer;min-height:40px}
+.g-chip.on{border-color:var(--primary);background:var(--primary);color:#fff}
+.p-big{font-size:3.2em;text-align:center;line-height:1.3;margin:10px 0}
+.p-big.sm{font-size:1.7em}
+.p-sub{text-align:center;color:var(--g-muted);font-size:.84em;margin-bottom:12px}
+.p-opt{display:block;width:100%;text-align:left;background:var(--g-card);color:var(--g-text);border:2px solid var(--g-line);border-radius:12px;padding:13px 14px;margin-bottom:8px;font-size:.95em;cursor:pointer;min-height:48px}
+.p-opt.ok{border-color:#26890c;background:rgba(38,137,12,.15)}
+.p-opt.no{border-color:#e21b3c;background:rgba(226,27,60,.12)}
+.p-fb{background:var(--g-soft);border-radius:12px;padding:12px;font-size:.86em;margin:10px 0;color:var(--g-text)}
+.g-bottomnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:640px;background:var(--g-card);border-top:1px solid var(--g-line);display:flex;z-index:90;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 16px rgba(0,0,0,.07)}
+.g-bottomnav button{flex:1;border:0;background:none;color:var(--g-muted);padding:8px 2px 7px;font-size:.66em;font-weight:650;cursor:pointer;min-height:54px}
+.g-bottomnav button i{display:block;font-style:normal;font-size:1.65em;line-height:1.1}
+.g-bottomnav button.on{color:var(--primary)}
+body.no-nav .g-bottomnav{display:none}
+@media(min-width:720px){.g-bottomnav{display:none}.content{padding-bottom:14px}}
+.menu-card{box-shadow:var(--shadow-sm)}
+.menu-card.hot{background:var(--grad)}.menu-card.hot .menu-card-title,.menu-card.hot .menu-card-desc{color:#fff}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 
@@ -970,21 +1073,16 @@ body.dark-mode .quest-progress-track { background:#39445f; }
                 <div class="dashboard-stat"><div class="dashboard-stat-value" id="dashAccuracy">0%</div><div class="dashboard-stat-label">Akurasi Quiz</div></div>
             </div>
 
-            <section id="dailyQuestCard" class="quest-card" aria-label="Daily Quest">
-                <div class="quest-head">
-                    <div><div class="quest-title">⚡ Daily Quest</div><div class="quest-subtitle" id="questDateLabel">Misi harianmu</div></div>
-                    <strong id="questReward">+20 XP</strong>
-                </div>
-                <div style="font-weight:750" id="questTaskLabel">Jawab 10 soal quiz hari ini</div>
-                <div class="quest-progress-track"><div class="quest-progress-fill" id="questProgressFill"></div></div>
-                <div class="quest-footer"><span id="questProgressText">0 / 10 soal</span><span id="questStatusText">Belum selesai</span></div>
-                <div class="quest-actions">
-                    <button type="button" onclick="openQuiz()">Mulai belajar</button>
-                    <button type="button" onclick="enableStudyNotifications()">Aktifkan notifikasi</button>
-                </div>
-            </section>
+            <section class="g-hero" id="gHero"></section>
+<div class="g-banner" id="gBanner"><b>📥 Data Bunpou &amp; Kanji belum ada</b><div style="margin:6px 0 10px">Ambil dari server GitHub — otomatis langsung diimpor.</div><button class="g-btn block" data-gh onclick="githubDownload('all')">⬇️ Download &amp; Impor Sekarang</button></div>
+<section class="g-card" id="gMini"></section>
+<section class="g-card" id="gDaily"></section>
+
 
             <div class="menu-grid">
+                <div class="menu-card hot" onclick="showSection('questSection')"><div class="menu-card-icon">⚡</div><div class="menu-card-title">Quest &amp; Badge</div><div class="menu-card-desc" id="gQuestDesc">Misi, poin, level</div></div>
+                <div class="menu-card hot" onclick="openPractice('kanji')"><div class="menu-card-icon">🈂️</div><div class="menu-card-title">Latihan Kanji</div><div class="menu-card-desc">Arti &amp; cara baca</div></div>
+                <div class="menu-card hot" onclick="openPractice('bunpou')"><div class="menu-card-icon">✍️</div><div class="menu-card-title">Latihan Bunpou</div><div class="menu-card-desc">Tebak arti pola</div></div>
                 <div class="menu-card" onclick="openQuiz()">
                     <div class="menu-card-icon">🎯</div>
                     <div class="menu-card-title">Quiz Kosakata</div>
@@ -1033,6 +1131,8 @@ body.dark-mode .quest-progress-track { background:#39445f; }
             </div>
         </div>
 
+        <div class="g-sec" id="questSection"></div>
+        <div class="g-sec" id="practiceSection"></div>
         <!-- ===== DECK SELECTION ===== -->
         <div class="deck-selection" id="deckSelection">
             <h2 id="deckSelectionTitle">📖 Pilih Deck</h2>
@@ -1359,6 +1459,15 @@ body.dark-mode .quest-progress-track { background:#39445f; }
             </div>
 
             <!-- Data -->
+                        <div class="settings-group">
+                <div class="settings-group-title">☁️ Server GitHub</div>
+                <div class="settings-item">
+                    <div class="settings-item-label">Update Bunpou &amp; Kanji (JLPT N5–N1)</div>
+                    <div class="settings-item-desc" id="ghStatus">Belum pernah diunduh</div>
+                    <button class="settings-btn success" data-gh onclick="githubDownload('all')">⬇️ Download &amp; Impor Otomatis</button>
+                </div>
+            </div>
+
             <div class="settings-group">
                 <div class="settings-group-title">📁 Data Saya</div>
 
@@ -1394,7 +1503,7 @@ body.dark-mode .quest-progress-track { background:#39445f; }
                     <div class="data-slot-format">[{ "kanji": "学", "onYomi": "ガク", "kunYomi": "まな.ぶ", "meaning": "belajar", "strokes": 8, "jlpt": "N5", "radical": "子", "examples": [{ "word": "学校", "reading": "がっこう", "meaning": "sekolah" }] }]</div>
                     <div class="btn-row three">
                         <button class="settings-btn" onclick="document.getElementById('kanjiFileInput').click()">📥 Import</button>
-                        <button class="settings-btn success" onclick="exportKanji()">📤 Export</button>
+                        <button class="settings-btn success" data-gh onclick="githubDownload('kanji')">⬇️ Download</button>
                         <button class="settings-btn danger" onclick="clearKanji()">🗑️ Clear</button>
                     </div>
                     <input type="file" id="kanjiFileInput" class="hidden" accept=".json" onchange="handleKanjiImport(event)">
@@ -1426,7 +1535,7 @@ body.dark-mode .quest-progress-track { background:#39445f; }
                     <div class="data-slot-format">[{ "pattern": "〜は〜です", "meaning": "〜 adalah 〜", "explanation": "...", "example": "私は学生です。", "exampleReading": "わたしはがくせいです。", "exampleMeaning": "Saya adalah siswa.", "level": "A1" }]</div>
                     <div class="btn-row three">
                         <button class="settings-btn" onclick="document.getElementById('bunpouFileInput').click()">📥 Import</button>
-                        <button class="settings-btn success" onclick="exportBunpou()">📤 Export</button>
+                        <button class="settings-btn success" data-gh onclick="githubDownload('bunpou')">⬇️ Download</button>
                         <button class="settings-btn danger" onclick="clearBunpou()">🗑️ Clear</button>
                     </div>
                     <input type="file" id="bunpouFileInput" class="hidden" accept=".json" onchange="handleBunpouImport(event)">
@@ -1499,6 +1608,13 @@ body.dark-mode .quest-progress-track { background:#39445f; }
 </div>
 
 <!-- Side Menu -->
+<nav class="g-bottomnav" id="gNav" aria-label="Navigasi">
+  <button data-n="home" onclick="showSection('mainMenu')"><i>🏠</i>Home</button>
+  <button data-n="quest" onclick="showSection('questSection')"><i>⚡</i>Quest</button>
+  <button data-n="prac" onclick="openPractice()"><i>🎯</i>Latihan</button>
+  <button data-n="kanji" onclick="openKanjiList()"><i>🈁</i>Kanji</button>
+  <button data-n="bunpou" onclick="openBunpou()"><i>📖</i>Bunpou</button>
+</nav>
 <div class="side-menu" id="sideMenu">
     <div class="side-menu-header">
         <div class="side-menu-profile-pic" id="sideProfilePic">👤</div>
@@ -1510,6 +1626,8 @@ body.dark-mode .quest-progress-track { background:#39445f; }
             <div class="side-menu-item-icon">🏠</div>
             <div class="side-menu-item-text">Home</div>
         </div>
+        <div class="side-menu-item" onclick="showSection('questSection'); toggleMenu()"><div class="side-menu-item-icon">⚡</div><div class="side-menu-item-text">Quest &amp; Badge</div></div>
+        <div class="side-menu-item" onclick="openPractice(); toggleMenu()"><div class="side-menu-item-icon">🎯</div><div class="side-menu-item-text">Latihan Kanji/Bunpou</div></div>
         <div class="side-menu-item" onclick="openQuiz(); toggleMenu()">
             <div class="side-menu-item-icon">🎯</div>
             <div class="side-menu-item-text">Quiz</div>
@@ -1768,6 +1886,7 @@ function initStudyFeatures() {
 }
 
 window.onload = function () {
+    initMobileBackNavigation();
     loadProfile();
     loadSettings();
     loadPerformance();
@@ -1788,7 +1907,61 @@ function toggleMenu() {
     document.getElementById('overlay').classList.toggle('active');
 }
 
-function showSection(sectionId) {
+let _navigationReady = false;
+let _handlingPopState = false;
+let _currentSection = 'mainMenu';
+
+function initMobileBackNavigation() {
+    if (_navigationReady) return;
+    _navigationReady = true;
+    const initial = { nihongoApp: true, section: _currentSection };
+    try { history.replaceState(initial, '', location.href); } catch (_) {}
+
+    window.addEventListener('popstate', function (event) {
+        // Android/WebView back: close drawer first, otherwise return to previous screen.
+        const sideMenu = document.getElementById('sideMenu');
+        const overlay = document.getElementById('overlay');
+        if (sideMenu && sideMenu.classList.contains('active')) {
+            sideMenu.classList.remove('active');
+            if (overlay) overlay.classList.remove('active');
+            const state = event.state && event.state.nihongoApp ? event.state : initial;
+            try { history.pushState(state, '', location.href); } catch (_) {}
+            return;
+        }
+        const destination = event.state && event.state.nihongoApp
+            ? event.state.section : 'mainMenu';
+        _handlingPopState = true;
+        showSection(destination || 'mainMenu', false);
+        _handlingPopState = false;
+    });
+
+    // Escape/Backspace support for browsers and keyboards; hardware Back uses popstate.
+    window.addEventListener('keydown', function (event) {
+        if (event.key !== 'Escape' && event.key !== 'Backspace') return;
+        const tag = (event.target && event.target.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || event.target?.isContentEditable) return;
+        const sideMenu = document.getElementById('sideMenu');
+        const overlay = document.getElementById('overlay');
+        if (sideMenu && sideMenu.classList.contains('active')) {
+            sideMenu.classList.remove('active');
+            if (overlay) overlay.classList.remove('active');
+            event.preventDefault();
+            return;
+        }
+        if (_currentSection !== 'mainMenu') {
+            event.preventDefault();
+            if (history.state && history.state.nihongoApp) history.back();
+            else showSection('mainMenu');
+        }
+    });
+}
+
+function showSection(sectionId, addHistory = true) {
+    if (!document.getElementById(sectionId)) return;
+    if (addHistory && !_handlingPopState && _navigationReady && sectionId !== _currentSection) {
+        try { history.pushState({ nihongoApp: true, section: sectionId }, '', location.href); } catch (_) {}
+    }
+    _currentSection = sectionId;
     clearInterval(timer);
     clearTimeout(autoNextTimeout);
     autoNextTimeout = null;
@@ -3548,6 +3721,224 @@ document.addEventListener('keydown', function (e) {
     }
 });
 </script>
+<script>
+/* ===== v2: XP/Quest/Badge, Latihan, GitHub auto-import ===== */
+(function(){
+const $=id=>document.getElementById(id), esc=s=>escapeHtml(String(s==null?'':s));
+const GH_BASES=['./','https://alice-vb.github.io/--update/','https://raw.githubusercontent.com/Alice-Vb/--update/main/','https://raw.githubusercontent.com/Alice-Vb/--update/refs/heads/main/','https://cdn.jsdelivr.net/gh/Alice-Vb/--update@main/','https://github.com/Alice-Vb/--update/raw/main/'];
+const GH_FILES={bunpou:'bunpou_jlpt_n5_n1_id.json',kanji:'kanji_jlpt_n5_n1_id.json'};
+const LV=['N5','N4','N3','N2','N1'];
+const dayKey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const weekKey=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return dayKey(d)};
+const lvl=x=>Math.floor(Math.sqrt(x/60))+1, base=l=>60*(l-1)*(l-1);
+const defG=()=>({xp:0,streak:0,best:0,last:'',badges:{},seen:{k:{},b:{}},wk:'',days:[],wclaim:false,stat:{ans:0,ok:0,prac:0,perfect:0,dl:0},d:{day:'',ans:0,ok:0,prac:0,claim:{}}});
+let G=defG();
+function normG(){
+  if(G.d.day!==dayKey())G.d={day:dayKey(),ans:0,ok:0,prac:0,claim:{}};
+  if(G.wk!==weekKey()){G.wk=weekKey();G.days=[];G.wclaim=false}
+}
+function loadG(){try{G=Object.assign(defG(),JSON.parse(localStorage.getItem('nihongoGame')||'{}'))}catch(_){G=defG()}normG()}
+function saveG(){try{localStorage.setItem('nihongoGame',JSON.stringify(G))}catch(_){}try{scheduleCloudSave()}catch(_){}}
+const toast=m=>{try{showAppToast(m)}catch(_){}};
+function addXP(n,msg){const b=lvl(G.xp);G.xp+=n;if(lvl(G.xp)>b)toast('🎊 Level up! Kamu sekarang Level '+lvl(G.xp));else if(msg)toast('⭐ +'+n+' XP · '+msg);saveG()}
+function touch(){
+  normG();const t=dayKey();
+  if(G.last!==t){const y=new Date();y.setDate(y.getDate()-1);G.streak=G.last===dayKey(y)?G.streak+1:1;G.best=Math.max(G.best,G.streak);G.last=t}
+  if(!G.days.includes(t))G.days.push(t);
+}
+const DQ=[
+ {id:'a',t:'Jawab 10 soal (kuis/latihan)',n:()=>G.d.ans,max:10,xp:20},
+ {id:'b',t:'Raih 7 jawaban benar',n:()=>G.d.ok,max:7,xp:25},
+ {id:'c',t:'5 benar di Latihan Kanji/Bunpou',n:()=>G.d.prac,max:5,xp:25}];
+function checkQuests(){
+  DQ.forEach(q=>{if(q.n()>=q.max&&!G.d.claim[q.id]){G.d.claim[q.id]=1;addXP(q.xp,'Quest selesai: '+q.t)}});
+  if(DQ.every(q=>G.d.claim[q.id])&&!G.d.claim.all){G.d.claim.all=1;addXP(30,'Bonus semua quest harian! 🎉')}
+  if(G.days.length>=5&&!G.wclaim){G.wclaim=true;addXP(100,'Quest mingguan: belajar 5 hari!')}
+}
+const cnt=o=>Object.keys(o).filter(k=>o[k]>=2).length;
+const BD=[
+ {id:'f',i:'🌱',t:'Langkah Pertama',ok:()=>G.stat.ans>=1},
+ {id:'h',i:'💯',t:'100 Jawaban',ok:()=>G.stat.ans>=100},
+ {id:'t',i:'🏹',t:'500 Jawaban',ok:()=>G.stat.ans>=500},
+ {id:'s3',i:'🔥',t:'Streak 3 hari',ok:()=>G.best>=3},
+ {id:'s7',i:'☄️',t:'Streak 7 hari',ok:()=>G.best>=7},
+ {id:'l5',i:'🏯',t:'Level 5',ok:()=>lvl(G.xp)>=5},
+ {id:'k',i:'🈁',t:'25 Kanji Hafal',ok:()=>cnt(G.seen.k)>=25},
+ {id:'b',i:'📖',t:'15 Bunpou Hafal',ok:()=>cnt(G.seen.b)>=15},
+ {id:'p',i:'🎯',t:'Latihan Sempurna',ok:()=>G.stat.perfect>=1},
+ {id:'d',i:'☁️',t:'Data GitHub',ok:()=>G.stat.dl>=1}];
+function checkBadges(){BD.forEach(b=>{if(!G.badges[b.id]&&b.ok()){G.badges[b.id]=dayKey();toast('🏅 Badge baru: '+b.t);saveG()}})}
+function onAnswer(kind,ok){
+  touch();G.stat.ans++;G.d.ans++;
+  if(ok){G.stat.ok++;G.d.ok++;if(kind==='prac'){G.d.prac++;G.stat.prac++}}
+  if(kind==='quiz'&&ok)addXP(5);
+  checkQuests();checkBadges();saveG();renderGame();
+}
+window.trackDailyQuestAnswer=ok=>onAnswer('quiz',!!ok);
+window.updateDailyQuest=()=>{loadG();renderGame()};
+
+/* ---------- render home / quest ---------- */
+const bar=(p)=>'<div class="g-track"><i style="width:'+Math.min(100,p)+'%"></i></div>';
+function questRows(){return DQ.map(q=>{const n=Math.min(q.n(),q.max);return '<div class="g-q'+(G.d.claim[q.id]?' done':'')+'"><div class="g-q-row"><span>'+q.t+'</span><em>'+n+'/'+q.max+' · +'+q.xp+' XP</em></div>'+bar(n/q.max*100)+'</div>'}).join('')}
+function pickOfDay(arr){return arr.length?arr[Math.floor(Date.now()/864e5)%arr.length]:null}
+function renderGame(){
+  const x=G.xp,l=lvl(x),a=base(l),b=base(l+1),h=$('gHero');if(!h)return;
+  const acc=G.stat.ans?Math.round(G.stat.ok/G.stat.ans*100):0;
+  h.innerHTML='<div class="g-hero-top"><div><div class="g-lv">Level '+l+'</div><div class="g-name">'+esc(profile&&profile.name||'Pelajar')+'</div></div><div class="g-pts">⭐ '+x+' XP</div></div><div class="g-bar"><i style="width:'+((x-a)/(b-a)*100)+'%"></i></div><div class="g-meta"><span>🔥 Streak '+G.streak+' hari</span><span>🏅 '+Object.keys(G.badges).length+'/'+BD.length+' badge</span><span>🎯 Akurasi '+acc+'%</span><span>'+(b-x)+' XP ke Lv '+(l+1)+'</span></div>';
+  const done=DQ.filter(q=>G.d.claim[q.id]).length;
+  $('gMini').innerHTML='<h3>⚡ Quest Hari Ini <small>'+done+'/'+DQ.length+' selesai</small></h3>'+questRows();
+  const dq=$('gQuestDesc');if(dq)dq.textContent=done+'/'+DQ.length+' quest · Lv '+l;
+  const k=pickOfDay(kanjiData),p=pickOfDay(bunpouData);
+  $('gDaily').innerHTML='<h3>🌸 Belajar Hari Ini</h3><div class="g-daily">'
+   +(k?'<div class="g-pick" onclick="openKanjiModal(kanjiData['+kanjiData.indexOf(k)+'])"><b>'+esc(k.kanji)+'</b><span>'+esc((k.meaning||'').split(';')[0])+'</span></div>':'<div class="g-pick"><span>Kanji hari ini muncul setelah data diunduh</span></div>')
+   +(p?'<div class="g-pick" onclick="showSection(\'bunpouSection\')"><b style="font-size:1.25em;padding:8px 0">'+esc(p.pattern)+'</b><span>'+esc((p.meaning||'').split(';')[0])+'</span></div>':'<div class="g-pick"><span>Bunpou hari ini muncul setelah data diunduh</span></div>')+'</div>';
+  const bn=$('gBanner');if(bn)bn.classList.toggle('show',!bunpouData.length||!kanjiData.length);
+  renderGh();if(_currentSection==='questSection')renderQuest();
+}
+function renderQuest(){
+  const el=$('questSection');if(!el)return;
+  const dn=['Sen','Sel','Rab','Kam','Jum','Sab','Min'],m=new Date(weekKey()+'T00:00:00');
+  const days=dn.map((n,i)=>{const d=new Date(m);d.setDate(m.getDate()+i);return '<div class="g-day'+(G.days.includes(dayKey(d))?' on':'')+'"><i>'+(G.days.includes(dayKey(d))?'✓':d.getDate())+'</i>'+n+'</div>'}).join('');
+  const prog=(arr,seen,key,lk)=>LV.map(L=>{const t=arr.filter(i=>(i[lk]||'')===L),n=t.filter(i=>(seen[i[key]]||0)>=2).length;return '<div class="g-q"><div class="g-q-row"><span>'+L+'</span><em>'+n+'/'+t.length+'</em></div>'+bar(t.length?n/t.length*100:0)+'</div>'}).join('');
+  el.innerHTML='<h2 style="margin-bottom:12px;color:var(--primary)">⚡ Quest &amp; Badge</h2>'
+  +'<div class="g-card"><h3>Quest Harian <small>reset tiap hari</small></h3>'+questRows()+'<div class="p-fb" style="margin:12px 0 0">🎁 Selesaikan ketiganya: bonus +30 XP</div></div>'
+  +'<div class="g-card"><h3>Quest Mingguan <small>+100 XP</small></h3><div class="g-days">'+days+'</div><div class="g-q" style="margin-top:12px"><div class="g-q-row"><span>Belajar 5 hari minggu ini</span><em>'+Math.min(G.days.length,5)+'/5</em></div>'+bar(G.days.length/5*100)+'</div></div>'
+  +'<div class="g-card"><h3>Badge <small>'+Object.keys(G.badges).length+'/'+BD.length+'</small></h3><div class="g-badges">'+BD.map(b=>'<div class="g-badge'+(G.badges[b.id]?'':' lock')+'"><i>'+b.i+'</i>'+b.t+'</div>').join('')+'</div></div>'
+  +'<div class="g-card"><h3>Kemajuan Kanji <small>hafal = benar 2×</small></h3>'+(kanjiData.length?prog(kanjiData,G.seen.k,'kanji','jlpt'):'<div class="p-sub">Download data kanji dulu.</div>')+'</div>'
+  +'<div class="g-card"><h3>Kemajuan Bunpou</h3>'+(bunpouData.length?prog(bunpouData,G.seen.b,'id','level'):'<div class="p-sub">Download data bunpou dulu.</div>')+'</div>'
+  +'<div class="g-card"><h3>Cara Dapat Poin</h3><div style="font-size:.84em;line-height:1.8">Kuis benar +5 XP · Latihan benar +10 XP<br>Latihan ≥80% +20 XP · Sempurna +30 XP<br>Quest harian, bonus, dan mingguan = XP ekstra</div></div>'
+  +'<div style="text-align:center"><button class="back-btn" onclick="showSection(\'mainMenu\')">← Kembali</button></div>';
+}
+
+/* ---------- Latihan ---------- */
+let cfg={kind:'kanji',mode:'meaning',level:''},P=null;
+const short=s=>String(s||'').split(';').slice(0,2).join(';').trim();
+function readingOf(k){const t=String(k.kunYomi||k.onYomi||'').split(/[,、]/).map(s=>s.trim().replace(/\./g,'')).filter(Boolean);return (t.find(x=>!x.startsWith('-'))||t[0]||'').replace(/^-|-$/g,'')}
+window.openPractice=function(kind){if(kind)cfg.kind=kind;cfg.mode=cfg.kind==='kanji'?cfg.mode:'meaning';P=null;showSection('practiceSection');renderSetup()};
+function renderSetup(){
+  const data=cfg.kind==='kanji'?kanjiData:bunpouData,lk=cfg.kind==='kanji'?'jlpt':'level';
+  const ch=(on,fn,txt)=>'<button class="g-chip'+(on?' on':'')+'" onclick="'+fn+'">'+txt+'</button>';
+  let h='<h2 style="margin-bottom:12px;color:var(--primary)">🎯 Latihan</h2><div class="g-card"><h3>Materi</h3><div class="g-chips">'+ch(cfg.kind==='kanji',"pSet('kind','kanji')",'🈁 Kanji')+ch(cfg.kind==='bunpou',"pSet('kind','bunpou')",'📖 Bunpou')+'</div>';
+  if(cfg.kind==='kanji')h+='<h3>Tipe soal</h3><div class="g-chips">'+ch(cfg.mode==='meaning',"pSet('mode','meaning')",'Kanji → Arti')+ch(cfg.mode==='reading',"pSet('mode','reading')",'Kanji → Cara baca')+'</div>';
+  h+='<h3>Level JLPT</h3><div class="g-chips">'+ch(!cfg.level,"pSet('level','')",'Semua')+LV.map(L=>ch(cfg.level===L,"pSet('level','"+L+"')",L+' <small>('+data.filter(i=>i[lk]===L).length+')</small>')).join('')+'</div>';
+  h+=data.length?'<button class="g-btn block" onclick="pStart()">▶ Mulai 10 soal</button>':'<div class="p-sub">Data belum ada.</div><button class="g-btn block" data-gh onclick="githubDownload(\''+cfg.kind+'\').then(function(){renderSetupG()})">⬇️ Download dari GitHub</button>';
+  $('practiceSection').innerHTML=h+'</div>';
+}
+window.pSet=(k,v)=>{cfg[k]=v;renderSetup()};
+window.pStart=function(){
+  const kk=cfg.kind==='kanji',data=kk?kanjiData:bunpouData,lk=kk?'jlpt':'level';
+  let pool=data.filter(i=>(!cfg.level||i[lk]===cfg.level)&&(kk?(cfg.mode==='reading'?readingOf(i):i.meaning):i.meaning));
+  if(pool.length<4){toast('Data terlalu sedikit untuk level ini.');return}
+  const val=i=>kk?(cfg.mode==='reading'?readingOf(i):short(i.meaning)):short(i.meaning);
+  const qs=shuffleArray(pool.slice()).slice(0,10).map(it=>{
+    const ans=val(it),ds=[...new Set(shuffleArray(pool.slice()).map(val))].filter(v=>v&&v!==ans).slice(0,3);
+    return {it,ans,opts:shuffleArray([ans,...ds])}});
+  P={qs,i:0,ok:0,xp:0,done:false};renderQ();
+};
+function renderQ(){
+  const q=P.qs[P.i],kk=cfg.kind==='kanji',it=q.it;
+  const big=kk?'<div class="p-big">'+esc(it.kanji)+'</div>':'<div class="p-big sm">'+esc(it.pattern)+'</div>'+(it.formation?'<div class="p-sub">'+esc(it.formation)+'</div>':'');
+  $('practiceSection').innerHTML='<div class="g-q-row"><span>Soal '+(P.i+1)+'/'+P.qs.length+'</span><em>✅ '+P.ok+' · ⭐ '+P.xp+' XP</em></div>'+bar(P.i/P.qs.length*100)
+   +big+'<div class="p-sub">'+(kk?(cfg.mode==='reading'?'Bagaimana cara bacanya?':'Apa artinya?'):'Apa arti pola ini?')+'</div>'
+   +q.opts.map((o,n)=>'<button class="p-opt" onclick="pAns('+n+')">'+esc(o)+'</button>').join('')+'<div id="pFb"></div>';
+}
+window.pAns=function(n){
+  const q=P.qs[P.i];if(q.locked)return;q.locked=1;
+  const ok=q.opts[n]===q.ans,btns=document.querySelectorAll('.p-opt'),kk=cfg.kind==='kanji';
+  btns.forEach((b,i)=>{b.disabled=true;if(q.opts[i]===q.ans)b.classList.add('ok');else if(i===n)b.classList.add('no')});
+  try{(ok?playCorrectSound:playWrongSound)()}catch(_){}
+  const key=kk?q.it.kanji:q.it.id||q.it.pattern,S=kk?G.seen.k:G.seen.b;
+  S[key]=ok?(S[key]||0)+1:0;
+  if(ok){P.ok++;P.xp+=10;G.xp+=10}
+  onAnswer('prac',ok);
+  const ex=(q.it.examples||[])[0]||{};
+  const info=kk?'<b>'+esc(q.it.kanji)+'</b> · On: '+esc(q.it.onYomi||'-')+' · Kun: '+esc(q.it.kunYomi||'-')+'<br>'+esc(short(q.it.meaning))+(ex.word?'<br>例: '+esc(ex.word)+' ('+esc(ex.reading||'')+') = '+esc(ex.meaning||''):'')
+   :'<b>'+esc(q.it.pattern)+'</b> = '+esc(q.it.meaning)+(ex.ja?'<br>例: '+esc(ex.ja)+'<br><i>'+esc(ex.en||'')+'</i>':'');
+  $('pFb').innerHTML='<div class="p-fb">'+(ok?'✅ Benar! +10 XP':'❌ Belum tepat')+'<br>'+info+'</div><button class="g-btn block" onclick="pNext()">'+(P.i+1<P.qs.length?'Lanjut →':'Lihat hasil')+'</button>';
+};
+window.pNext=function(){
+  if(P.i+1<P.qs.length){P.i++;renderQ();return}
+  const acc=P.ok/P.qs.length;let bonus=0;
+  if(acc>=.8)bonus+=20;if(P.ok===P.qs.length){bonus+=30;G.stat.perfect++}
+  if(bonus)addXP(bonus,'Bonus hasil latihan');checkBadges();saveG();renderGame();
+  $('practiceSection').innerHTML='<div class="g-card" style="text-align:center"><div class="p-big">'+(acc>=.8?'🎉':acc>=.5?'👍':'💪')+'</div><h3 style="justify-content:center">'+P.ok+' / '+P.qs.length+' benar</h3><div class="p-sub">Total +'+(P.xp+bonus)+' XP (bonus '+bonus+')</div><button class="g-btn block" onclick="pStart()" style="margin-bottom:8px">🔁 Main lagi</button><button class="g-btn alt block" onclick="renderSetupG()">⚙️ Ubah pengaturan</button></div>';
+};
+window.renderSetupG=renderSetup;
+
+/* ---------- Download GitHub + auto impor ---------- */
+const flag=()=>{try{return JSON.parse(localStorage.getItem('nihongoGh')||'{}')}catch(_){return{}}};
+function renderGh(){
+  const f=flag(),el=$('ghStatus');if(!el)return;
+  const t=k=>f[k]?new Date(f[k]).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'belum';
+  el.textContent='Bunpou: '+bunpouData.length+' pola ('+t('bunpou_at')+') · Kanji: '+kanjiData.length+' ('+t('kanji_at')+')';
+}
+async function fetchGH(kind){
+  const errs=[];
+  for(const base of GH_BASES){
+    try{
+      const r=await fetch(base+GH_FILES[kind]);
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      const txt=await r.text();
+      return JSON.parse(txt.replace(/^\uFEFF/,''));
+    }catch(e){errs.push((base==='./'?'situs ini':base.split('/')[2])+': '+(e.message||e))}
+  }
+  throw new Error(errs.join(' | '));
+}
+window.githubDownload=async function(kind){
+  const list=kind==='all'?['bunpou','kanji']:[kind],btns=document.querySelectorAll('[data-gh]'),f=flag();
+  if(!navigator.onLine){toast('📴 Tidak ada koneksi internet.');return false}
+  btns.forEach(b=>{b.disabled=true;b._t=b.innerHTML;b.innerHTML='⏳ Mengunduh…'});
+  try{
+    const res=[];
+    for(const k of list){
+      const data=await fetchGH(k);
+      if(k==='bunpou'){const a=normalizeBunpou(extractBunpouLevels(data));if(!a.length)throw new Error('Data bunpou kosong');bunpouData=a;res.push(a.length+' bunpou')}
+      else{const a=normalizeKanji(extractArray(data,['kanji','kanjis','items','data']));if(!a.length)throw new Error('Data kanji kosong');kanjiData=a;res.push(a.length+' kanji')}
+      f[k]=true;f[k+'_at']=Date.now();
+    }
+    localStorage.setItem('nihongoGh',JSON.stringify(f));
+    saveAllDataToStorage();updateCounts();G.stat.dl++;checkBadges();saveG();renderGame();
+    toast('✅ Terunduh & otomatis diimpor: '+res.join(', '));return true;
+  }catch(e){console.error(e);const el=$('ghStatus');if(el)el.textContent='Gagal: '+(e.message||e);alert('❌ Gagal mengunduh.\n\n'+(e.message||e)+'\n\nSemua server tidak bisa dijangkau dari perangkat ini. Kemungkinan diblokir ISP/DNS, VPN, adblock, atau halaman dibuka di preview yang membatasi internet. Coba ganti jaringan/DNS (mis. 1.1.1.1), atau unduh file JSON manual lalu pakai tombol Import.');return false}
+  finally{btns.forEach(b=>{b.disabled=false;if(b._t)b.innerHTML=b._t})}
+};
+
+/* ---------- wrap fungsi lama ---------- */
+const _show=window.showSection,NAV={mainMenu:'home',questSection:'quest',practiceSection:'prac',kanjiSection:'kanji',bunpouSection:'bunpou'};
+window.showSection=function(id,h){
+  ['questSection','practiceSection'].forEach(s=>{const e=$(s);if(e&&s!==id)e.style.display='none'});
+  _show(id,h);
+  document.body.classList.toggle('no-nav',['questionContainer','flashcardSection','spinSection'].includes(id));
+  document.querySelectorAll('#gNav button').forEach(b=>b.classList.toggle('on',b.dataset.n===NAV[id]));
+  if(id==='questSection'){loadG();renderQuest()}else if(id==='mainMenu')renderGame();
+};
+const _ob=window.openBunpou,_ok=window.openKanjiList;
+const need=(kind,len,fn,label)=>function(){
+  if(!len()){if(confirm('Data '+label+' belum ada. Download dari GitHub sekarang?'))githubDownload(kind).then(ok=>ok&&fn());return}
+  fn();
+};
+window.openBunpou=function(){need('bunpou',()=>bunpouData.length,_ob,'bunpou')()};
+window.openKanjiList=function(){need('kanji',()=>kanjiData.length,_ok,'kanji')()};
+['handleBunpouImport','handleKanjiImport'].forEach(n=>{const o=window[n],k=n.includes('Bunpou')?'bunpou':'kanji';window[n]=function(e){const f=flag();f[k]=false;localStorage.setItem('nihongoGh',JSON.stringify(f));return o(e)}});
+const _pp=window.currentProgressPayload;
+window.currentProgressPayload=function(){
+  const p=_pp(),f=flag();
+  if(f.bunpou&&bunpouData.length)delete p.bunpou;   // bisa diunduh ulang dari GitHub → cloud jadi ringan
+  if(f.kanji&&kanjiData.length)delete p.kanji;
+  p.dailyQuest=Object.assign({},p.dailyQuest,{game:G});return p;
+};
+const _rc=window.restoreCloudProgress;
+window.restoreCloudProgress=async function(){
+  await _rc();
+  try{const g=(JSON.parse(localStorage.getItem('nihongoDailyQuest')||'{}')||{}).game;if(g&&g.xp>=G.xp){G=Object.assign(defG(),g);normG();localStorage.setItem('nihongoGame',JSON.stringify(G))}}catch(_){}
+  renderGame();
+};
+const _uc=window.updateCounts;window.updateCounts=function(){_uc();renderGh()};
+loadG();renderGame();
+if(!G.last)setTimeout(()=>{if(!bunpouData.length&&!kanjiData.length)toast('👋 Ketuk "Download & Impor" untuk mengambil data Bunpou & Kanji')},1500);
+})();
+</script>
+
 <div id="appToast" role="status" aria-live="polite"></div>
 </body>
 </html>

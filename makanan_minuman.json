@@ -1,0 +1,85 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "m01",
+   "emoji": "🍜",
+   "nama": "Hakata Ramen",
+   "jepang": "博多ラーメン",
+   "tipe": "Makanan",
+   "daerah": "Fukuoka",
+   "deskripsi": "Ramen kuah tonkotsu putih pekat dengan mie tipis.",
+   "tips": "Tambah kaedama (mie ekstra) saat kuah masih banyak."
+  },
+  {
+   "id": "m02",
+   "emoji": "🐙",
+   "nama": "Takoyaki",
+   "jepang": "たこ焼き",
+   "tipe": "Makanan",
+   "daerah": "Osaka",
+   "deskripsi": "Bola adonan isi gurita dengan saus, mayones, dan katsuobushi.",
+   "tips": "Tunggu sebentar, bagian dalam sangat panas."
+  },
+  {
+   "id": "m03",
+   "emoji": "🥞",
+   "nama": "Okonomiyaki Hiroshima",
+   "jepang": "広島風お好み焼き",
+   "tipe": "Makanan",
+   "daerah": "Hiroshima",
+   "deskripsi": "Dibuat berlapis dengan yakisoba, bukan dicampur seperti versi Osaka.",
+   "tips": "Pesan dengan telur dan tambahan negi."
+  },
+  {
+   "id": "m04",
+   "emoji": "🍣",
+   "nama": "Edomae Sushi",
+   "jepang": "江戸前寿司",
+   "tipe": "Makanan",
+   "daerah": "Tokyo",
+   "deskripsi": "Sushi gaya klasik Tokyo dengan ikan segar atau diawetkan.",
+   "tips": "Kaiten-zushi lebih murah untuk pemula."
+  },
+  {
+   "id": "m05",
+   "emoji": "🍖",
+   "nama": "Jingisukan",
+   "jepang": "ジンギスカン",
+   "tipe": "Makanan",
+   "daerah": "Hokkaido",
+   "deskripsi": "Daging domba panggang di atas wajan cembung.",
+   "tips": "Pakaian akan berbau asap; hindari baju bagus."
+  },
+  {
+   "id": "m06",
+   "emoji": "🍵",
+   "nama": "Matcha Uji",
+   "jepang": "宇治抹茶",
+   "tipe": "Minuman",
+   "daerah": "Kyoto",
+   "deskripsi": "Teh hijau bubuk berkualitas tinggi dari Uji.",
+   "tips": "Coba parfait matcha di kafe Uji."
+  },
+  {
+   "id": "m07",
+   "emoji": "🍶",
+   "nama": "Sake",
+   "jepang": "日本酒",
+   "tipe": "Minuman",
+   "daerah": "Niigata",
+   "deskripsi": "Minuman beralkohol dari fermentasi beras; Niigata terkenal bersih dan kering.",
+   "tips": "Hanya untuk usia legal; minta rekomendasi 'karakuchi' (kering) atau 'amakuchi' (manis)."
+  },
+  {
+   "id": "m08",
+   "emoji": "🥤",
+   "nama": "Ramune",
+   "jepang": "ラムネ",
+   "tipe": "Minuman",
+   "daerah": "Seluruh Jepang",
+   "deskripsi": "Soda botol kaca dengan kelereng penutup.",
+   "tips": "Tekan kelereng ke bawah dengan pembuka yang tersedia."
+  }
+ ]
+}

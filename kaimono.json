@@ -1,0 +1,93 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "k01",
+   "emoji": "🛒",
+   "nama": "Don Quijote (Donki)",
+   "jepang": "ドン・キホーテ",
+   "kategori": "Serba ada",
+   "kota": "Seluruh Jepang",
+   "harga": "Murah–sedang",
+   "deskripsi": "Toko diskon buka hingga larut: kosmetik, camilan, elektronik kecil.",
+   "tips": "Gunakan fasilitas tax-free dengan paspor (min. belanja ¥5.000 sebelum pajak)."
+  },
+  {
+   "id": "k02",
+   "emoji": "📚",
+   "nama": "Book Off",
+   "jepang": "ブックオフ",
+   "kategori": "Buku & game bekas",
+   "kota": "Seluruh Jepang",
+   "harga": "Sangat murah",
+   "deskripsi": "Buku, manga, CD, dan game bekas; rak ¥110 berlimpah.",
+   "tips": "Cari rak 'Hyaku-en' (¥100) untuk manga murah."
+  },
+  {
+   "id": "k03",
+   "emoji": "🔌",
+   "nama": "Hard Off",
+   "jepang": "ハードオフ",
+   "kategori": "Elektronik bekas",
+   "kota": "Seluruh Jepang",
+   "harga": "Murah",
+   "deskripsi": "Elektronik, kamera, audio, dan alat musik bekas.",
+   "tips": "Barang 'junk' dijual murah tanpa garansi; cek kondisi dulu."
+  },
+  {
+   "id": "k04",
+   "emoji": "👕",
+   "nama": "2nd STREET",
+   "jepang": "セカンドストリート",
+   "kategori": "Pakaian bekas",
+   "kota": "Seluruh Jepang",
+   "harga": "Murah–sedang",
+   "deskripsi": "Pakaian dan tas bekas merek lokal maupun luar negeri.",
+   "tips": "Ada cabang yang menyediakan tax-free."
+  },
+  {
+   "id": "k05",
+   "emoji": "🕹️",
+   "nama": "Akihabara",
+   "jepang": "秋葉原",
+   "kategori": "Elektronik & retro game",
+   "kota": "Tokyo",
+   "harga": "Bervariasi",
+   "deskripsi": "Pusat elektronik, anime, dan game retro; banyak toko bekas.",
+   "tips": "Cek toko lantai atas untuk barang bekas lebih murah."
+  },
+  {
+   "id": "k06",
+   "emoji": "🪙",
+   "nama": "Daiso / Seria",
+   "jepang": "ダイソー・セリア",
+   "kategori": "Toko 100 yen",
+   "kota": "Seluruh Jepang",
+   "harga": "¥110 (sekitar)",
+   "deskripsi": "Perlengkapan rumah, alat tulis, dan suvenir murah.",
+   "tips": "Cari produk 'Made in Japan' di rak alat tulis."
+  },
+  {
+   "id": "k07",
+   "emoji": "🧸",
+   "nama": "Mandarake Nakano Broadway",
+   "jepang": "まんだらけ 中野ブロードウェイ",
+   "kategori": "Koleksi & merchandise",
+   "kota": "Tokyo",
+   "harga": "Bervariasi",
+   "deskripsi": "Figur, manga langka, dan barang koleksi bekas.",
+   "tips": "Bandingkan harga antar toko dalam gedung yang sama."
+  },
+  {
+   "id": "k08",
+   "emoji": "🧥",
+   "nama": "Shimokitazawa & Koenji",
+   "jepang": "下北沢・高円寺",
+   "kategori": "Thrift/vintage",
+   "kota": "Tokyo",
+   "harga": "Murah–sedang",
+   "deskripsi": "Area toko pakaian vintage dan bekas bergaya.",
+   "tips": "Banyak toko tutup Senin/Selasa; datang sore hari."
+  }
+ ]
+}

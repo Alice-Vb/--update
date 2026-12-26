@@ -1,93 +1,191 @@
 {
- "version": 1,
+ "version": 2,
+ "catatan": "Isi 'foto' dengan URL gambar sendiri untuk menimpa foto otomatis Wikipedia (field 'wiki').",
  "items": [
   {
-   "id": "k01",
+   "id": "k001",
    "emoji": "🛒",
    "nama": "Don Quijote (Donki)",
    "jepang": "ドン・キホーテ",
    "kategori": "Serba ada",
    "kota": "Seluruh Jepang",
    "harga": "Murah–sedang",
-   "deskripsi": "Toko diskon buka hingga larut: kosmetik, camilan, elektronik kecil.",
-   "tips": "Gunakan fasilitas tax-free dengan paspor (min. belanja ¥5.000 sebelum pajak)."
+   "deskripsi": "Toko diskon 24 jam: kosmetik, camilan, elektronik.",
+   "tips": "Tax-free dengan paspor.",
+   "wiki": "Don Quijote (store)",
+   "foto": ""
   },
   {
-   "id": "k02",
+   "id": "k002",
    "emoji": "📚",
    "nama": "Book Off",
    "jepang": "ブックオフ",
    "kategori": "Buku & game bekas",
    "kota": "Seluruh Jepang",
    "harga": "Sangat murah",
-   "deskripsi": "Buku, manga, CD, dan game bekas; rak ¥110 berlimpah.",
-   "tips": "Cari rak 'Hyaku-en' (¥100) untuk manga murah."
+   "deskripsi": "Manga, CD, game bekas.",
+   "tips": "Cari rak ¥110.",
+   "wiki": "Book Off",
+   "foto": ""
   },
   {
-   "id": "k03",
+   "id": "k003",
    "emoji": "🔌",
    "nama": "Hard Off",
    "jepang": "ハードオフ",
    "kategori": "Elektronik bekas",
    "kota": "Seluruh Jepang",
    "harga": "Murah",
-   "deskripsi": "Elektronik, kamera, audio, dan alat musik bekas.",
-   "tips": "Barang 'junk' dijual murah tanpa garansi; cek kondisi dulu."
+   "deskripsi": "Elektronik, kamera, audio bekas.",
+   "tips": "Cek kondisi barang 'junk'.",
+   "foto": ""
   },
   {
-   "id": "k04",
+   "id": "k004",
    "emoji": "👕",
    "nama": "2nd STREET",
    "jepang": "セカンドストリート",
    "kategori": "Pakaian bekas",
    "kota": "Seluruh Jepang",
    "harga": "Murah–sedang",
-   "deskripsi": "Pakaian dan tas bekas merek lokal maupun luar negeri.",
-   "tips": "Ada cabang yang menyediakan tax-free."
+   "deskripsi": "Pakaian dan tas bekas bermerek.",
+   "foto": ""
   },
   {
-   "id": "k05",
+   "id": "k005",
    "emoji": "🕹️",
    "nama": "Akihabara",
    "jepang": "秋葉原",
    "kategori": "Elektronik & retro game",
    "kota": "Tokyo",
    "harga": "Bervariasi",
-   "deskripsi": "Pusat elektronik, anime, dan game retro; banyak toko bekas.",
-   "tips": "Cek toko lantai atas untuk barang bekas lebih murah."
+   "deskripsi": "Pusat elektronik, anime, game retro.",
+   "tips": "Toko lantai atas lebih murah.",
+   "wiki": "Akihabara",
+   "foto": ""
   },
   {
-   "id": "k06",
+   "id": "k006",
    "emoji": "🪙",
    "nama": "Daiso / Seria",
    "jepang": "ダイソー・セリア",
    "kategori": "Toko 100 yen",
    "kota": "Seluruh Jepang",
-   "harga": "¥110 (sekitar)",
-   "deskripsi": "Perlengkapan rumah, alat tulis, dan suvenir murah.",
-   "tips": "Cari produk 'Made in Japan' di rak alat tulis."
+   "harga": "¥110",
+   "deskripsi": "Alat rumah, alat tulis, suvenir.",
+   "wiki": "Daiso",
+   "foto": ""
   },
   {
-   "id": "k07",
+   "id": "k007",
    "emoji": "🧸",
    "nama": "Mandarake Nakano Broadway",
-   "jepang": "まんだらけ 中野ブロードウェイ",
-   "kategori": "Koleksi & merchandise",
+   "jepang": "まんだらけ",
+   "kategori": "Koleksi",
    "kota": "Tokyo",
    "harga": "Bervariasi",
-   "deskripsi": "Figur, manga langka, dan barang koleksi bekas.",
-   "tips": "Bandingkan harga antar toko dalam gedung yang sama."
+   "deskripsi": "Figur dan manga langka bekas.",
+   "wiki": "Mandarake",
+   "foto": ""
   },
   {
-   "id": "k08",
+   "id": "k008",
    "emoji": "🧥",
    "nama": "Shimokitazawa & Koenji",
    "jepang": "下北沢・高円寺",
    "kategori": "Thrift/vintage",
    "kota": "Tokyo",
    "harga": "Murah–sedang",
-   "deskripsi": "Area toko pakaian vintage dan bekas bergaya.",
-   "tips": "Banyak toko tutup Senin/Selasa; datang sore hari."
+   "deskripsi": "Distrik toko vintage.",
+   "tips": "Banyak tutup Senin/Selasa.",
+   "wiki": "Shimokitazawa",
+   "foto": ""
+  },
+  {
+   "id": "k009",
+   "emoji": "📷",
+   "nama": "Yodobashi Camera",
+   "jepang": "ヨドバシカメラ",
+   "kategori": "Elektronik",
+   "kota": "Tokyo/Osaka",
+   "harga": "Sedang",
+   "deskripsi": "Elektronik lengkap, poin loyalitas.",
+   "tips": "Tax-free tersedia.",
+   "wiki": "Yodobashi Camera",
+   "foto": ""
+  },
+  {
+   "id": "k010",
+   "emoji": "📷",
+   "nama": "Bic Camera",
+   "jepang": "ビックカメラ",
+   "kategori": "Elektronik",
+   "kota": "Seluruh Jepang",
+   "harga": "Sedang",
+   "deskripsi": "Elektronik dan kosmetik, harga bersaing.",
+   "wiki": "Bic Camera",
+   "foto": ""
+  },
+  {
+   "id": "k011",
+   "emoji": "👚",
+   "nama": "Uniqlo / GU",
+   "jepang": "ユニクロ・GU",
+   "kategori": "Pakaian",
+   "kota": "Seluruh Jepang",
+   "harga": "Murah–sedang",
+   "deskripsi": "Pakaian dasar berkualitas; cek rak sale.",
+   "wiki": "Uniqlo",
+   "foto": ""
+  },
+  {
+   "id": "k012",
+   "emoji": "🏡",
+   "nama": "MUJI",
+   "jepang": "無印良品",
+   "kategori": "Perlengkapan rumah",
+   "kota": "Seluruh Jepang",
+   "harga": "Sedang",
+   "deskripsi": "Perabot, pakaian, dan alat tulis minimalis.",
+   "wiki": "Muji",
+   "foto": ""
+  },
+  {
+   "id": "k013",
+   "emoji": "🔧",
+   "nama": "Workman",
+   "jepang": "ワークマン",
+   "kategori": "Pakaian kerja",
+   "kota": "Seluruh Jepang",
+   "harga": "Murah",
+   "deskripsi": "Pakaian kerja tahan air, kini populer buat outdoor.",
+   "wiki": "Workman (company)",
+   "foto": ""
+  },
+  {
+   "id": "k014",
+   "emoji": "📱",
+   "nama": "Mercari",
+   "jepang": "メルカリ",
+   "kategori": "Online bekas",
+   "kota": "Online",
+   "harga": "Murah",
+   "deskripsi": "Aplikasi jual-beli barang bekas terbesar Jepang.",
+   "tips": "Butuh alamat Jepang.",
+   "wiki": "Mercari",
+   "foto": ""
+  },
+  {
+   "id": "k015",
+   "emoji": "☕",
+   "nama": "Kaldi Coffee Farm",
+   "jepang": "カルディ",
+   "kategori": "Makanan impor",
+   "kota": "Seluruh Jepang",
+   "harga": "Murah–sedang",
+   "deskripsi": "Kopi, camilan, dan bahan makanan unik.",
+   "wiki": "Kaldi Coffee Farm",
+   "foto": ""
   }
  ]
 }

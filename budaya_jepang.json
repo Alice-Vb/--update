@@ -1,85 +1,246 @@
 {
- "version": 1,
+ "version": 2,
+ "catatan": "Isi 'foto' dengan URL gambar sendiri untuk menimpa foto otomatis Wikipedia (field 'wiki').",
  "items": [
   {
-   "id": "b01",
+   "id": "b001",
    "emoji": "🙇",
    "judul": "Ojigi (Membungkuk)",
    "jepang": "お辞儀",
    "kategori": "Etika",
-   "ringkas": "Cara memberi salam dan hormat khas Jepang.",
-   "isi": "Membungkuk ±15° untuk salam biasa, ±30° untuk rasa hormat/terima kasih, ±45° untuk permintaan maaf resmi. Punggung lurus, tangan di samping (pria) atau di depan (wanita).",
-   "tips": "Jangan berjabat tangan duluan dengan orang Jepang; balas bungkukan secukupnya."
+   "ringkas": "Salam hormat khas Jepang.",
+   "isi": "Bungkuk ±15° salam biasa, ±30° terima kasih/hormat, ±45° permintaan maaf resmi. Punggung lurus.",
+   "tips": "Balas bungkukan secukupnya; jabat tangan tidak wajib.",
+   "wiki": "Bowing in Japan",
+   "foto": ""
   },
   {
-   "id": "b02",
+   "id": "b002",
    "emoji": "♨️",
    "judul": "Etiket Onsen",
    "jepang": "温泉マナー",
    "kategori": "Etika",
-   "ringkas": "Aturan mandi di pemandian air panas.",
-   "isi": "Cuci badan bersih di area shower sebelum masuk bak. Handuk kecil tidak boleh dicelup ke bak. Masuk tanpa pakaian renang. Tato bisa dilarang di sebagian onsen.",
-   "tips": "Ikat rambut panjang ke atas dan bawa handuk kecil sendiri."
+   "ringkas": "Aturan mandi air panas.",
+   "isi": "Cuci badan dulu di shower, handuk kecil tidak dicelup ke bak, masuk tanpa pakaian renang. Sebagian onsen melarang tato.",
+   "tips": "Ikat rambut panjang.",
+   "wiki": "Onsen",
+   "foto": ""
   },
   {
-   "id": "b03",
+   "id": "b003",
    "emoji": "🌸",
    "judul": "Hanami",
    "jepang": "花見",
    "kategori": "Musim",
-   "ringkas": "Piknik menikmati bunga sakura.",
-   "isi": "Tradisi duduk di bawah pohon sakura bersama keluarga atau teman sambil makan bento dan dango. Puncaknya akhir Maret–awal April, tergantung wilayah.",
-   "tips": "Bawa alas (blue sheet) dan bawa pulang sampahmu."
+   "ringkas": "Piknik melihat sakura.",
+   "isi": "Duduk di bawah sakura bersama keluarga/teman sambil makan bento dan dango. Puncak: akhir Maret–awal April.",
+   "tips": "Bawa alas dan bawa pulang sampah.",
+   "wiki": "Hanami",
+   "foto": ""
   },
   {
-   "id": "b04",
+   "id": "b004",
    "emoji": "🏮",
    "judul": "Matsuri",
    "jepang": "祭り",
    "kategori": "Festival",
-   "ringkas": "Festival kuil/musiman di seluruh Jepang.",
-   "isi": "Biasanya ada mikoshi (tandu suci), warung yatai, kembang api, dan tarian Bon Odori di musim panas. Contoh: Gion Matsuri (Kyoto), Nebuta (Aomori), Awa Odori (Tokushima).",
-   "tips": "Pakai yukata untuk suasana festival; cek tanggal resmi tiap tahun."
+   "ringkas": "Festival kuil/musiman.",
+   "isi": "Ada mikoshi, yatai, kembang api, Bon Odori. Contoh: Gion Matsuri, Nebuta, Awa Odori.",
+   "tips": "Pakai yukata agar lebih meriah.",
+   "wiki": "Matsuri",
+   "foto": ""
   },
   {
-   "id": "b05",
+   "id": "b005",
    "emoji": "🍵",
    "judul": "Upacara Minum Teh",
-   "jepang": "茶道 (さどう)",
+   "jepang": "茶道",
    "kategori": "Tradisi",
-   "ringkas": "Seni menyajikan dan menikmati matcha.",
-   "isi": "Berfokus pada empat prinsip: harmoni (和), hormat (敬), kemurnian (清), ketenangan (寂). Tamu memakan manisan dulu lalu menerima mangkuk dengan memutarnya sedikit.",
-   "tips": "Banyak tempat di Kyoto menyediakan pengalaman singkat untuk turis."
+   "ringkas": "Seni menyajikan matcha.",
+   "isi": "Prinsip: harmoni 和, hormat 敬, murni 清, tenang 寂. Tamu makan manisan dulu, lalu memutar mangkuk sebelum minum.",
+   "tips": "Banyak workshop singkat di Kyoto.",
+   "wiki": "Japanese tea ceremony",
+   "foto": ""
   },
   {
-   "id": "b06",
+   "id": "b006",
    "emoji": "🍚",
    "judul": "Etiket Makan",
    "jepang": "食事のマナー",
    "kategori": "Etika",
-   "ringkas": "Itadakimasu, gochisousama, dan aturan sumpit.",
-   "isi": "Ucapkan いただきます sebelum dan ごちそうさまでした setelah makan. Jangan menancapkan sumpit di nasi atau mengoper makanan sumpit-ke-sumpit (mirip ritual pemakaman). Menyeruput mie dianggap wajar.",
-   "tips": "Tidak ada tip di Jepang; ucapan terima kasih sudah cukup."
+   "ringkas": "Itadakimasu dan aturan sumpit.",
+   "isi": "Ucapkan いただきます / ごちそうさま. Jangan menancapkan sumpit di nasi atau oper makanan sumpit ke sumpit.",
+   "tips": "Tidak ada tip di Jepang.",
+   "foto": ""
   },
   {
-   "id": "b07",
+   "id": "b007",
    "emoji": "⛩️",
    "judul": "Ibadah di Jinja",
    "jepang": "神社の参拝",
    "kategori": "Spiritual",
-   "ringkas": "Urutan berdoa di kuil Shinto.",
-   "isi": "Bungkuk di torii, bersihkan tangan dan mulut di temizuya, lempar koin, bungkuk 2x, tepuk tangan 2x, berdoa, bungkuk 1x lagi (二礼二拍手一礼).",
-   "tips": "Jangan berjalan di tengah jalur utama (seichu) karena itu jalur para dewa."
+   "ringkas": "Urutan berdoa Shinto.",
+   "isi": "Bungkuk di torii, bersihkan tangan di temizuya, lempar koin, bungkuk 2x, tepuk 2x, doa, bungkuk 1x.",
+   "tips": "Hindari berjalan di tengah jalur.",
+   "wiki": "Shinto shrine",
+   "foto": ""
   },
   {
-   "id": "b08",
+   "id": "b008",
    "emoji": "👘",
    "judul": "Kimono & Yukata",
    "jepang": "着物・浴衣",
    "kategori": "Pakaian",
-   "ringkas": "Pakaian tradisional untuk acara formal dan musim panas.",
-   "isi": "Kimono dipakai di upacara resmi; yukata (katun, lebih santai) di festival dan onsen. Sisi kiri ditumpangkan di atas sisi kanan; kebalikannya hanya untuk jenazah.",
-   "tips": "Sewa kimono di Kyoto/Asakusa biasanya termasuk penataan rambut."
+   "ringkas": "Pakaian tradisional.",
+   "isi": "Kimono untuk acara resmi, yukata untuk festival/onsen. Sisi kiri di atas sisi kanan.",
+   "tips": "Sewa di Kyoto/Asakusa umumnya termasuk tata rambut.",
+   "wiki": "Kimono",
+   "foto": ""
+  },
+  {
+   "id": "b009",
+   "emoji": "🤼",
+   "judul": "Sumo",
+   "jepang": "相撲",
+   "kategori": "Olahraga",
+   "ringkas": "Olahraga nasional Jepang.",
+   "isi": "Turnamen resmi (honbasho) 6x setahun: Tokyo, Osaka, Nagoya, Fukuoka. Ritual: lempar garam, shiko, tachiai.",
+   "tips": "Tiket tribun murah bisa dibeli di hari H untuk kursi bebas.",
+   "wiki": "Sumo",
+   "foto": ""
+  },
+  {
+   "id": "b010",
+   "emoji": "💐",
+   "judul": "Ikebana",
+   "jepang": "生け花",
+   "kategori": "Seni",
+   "ringkas": "Seni merangkai bunga.",
+   "isi": "Menekankan garis, ruang kosong, dan musim. Aliran terkenal: Ikenobo, Ohara, Sogetsu.",
+   "wiki": "Ikebana",
+   "foto": ""
+  },
+  {
+   "id": "b011",
+   "emoji": "🦢",
+   "judul": "Origami",
+   "jepang": "折り紙",
+   "kategori": "Seni",
+   "ringkas": "Seni melipat kertas.",
+   "isi": "Bangau kertas (orizuru) melambangkan harapan dan umur panjang; 1000 bangau untuk permohonan.",
+   "wiki": "Origami",
+   "foto": ""
+  },
+  {
+   "id": "b012",
+   "emoji": "🎭",
+   "judul": "Kabuki",
+   "jepang": "歌舞伎",
+   "kategori": "Seni",
+   "ringkas": "Teater klasik dengan riasan dramatis.",
+   "isi": "Semua peran dimainkan pria (onnagata untuk peran wanita). Teater utama: Kabukiza, Tokyo.",
+   "tips": "Beli tiket satu babak (makumi) agar hemat.",
+   "wiki": "Kabuki",
+   "foto": ""
+  },
+  {
+   "id": "b013",
+   "emoji": "🤲",
+   "judul": "Omotenashi",
+   "jepang": "おもてなし",
+   "kategori": "Etika",
+   "ringkas": "Keramahan tulus tanpa pamrih.",
+   "isi": "Prinsip pelayanan Jepang: mengantisipasi kebutuhan tamu sebelum diminta.",
+   "wiki": "Omotenashi",
+   "foto": ""
+  },
+  {
+   "id": "b014",
+   "emoji": "🏠",
+   "judul": "Genkan & Rumah Jepang",
+   "jepang": "玄関",
+   "kategori": "Kehidupan",
+   "ringkas": "Lepas sepatu sebelum masuk.",
+   "isi": "Genkan adalah area lepas sepatu. Lantai tatami tidak boleh diinjak dengan sandal; ada sandal khusus toilet.",
+   "wiki": "Genkan",
+   "foto": ""
+  },
+  {
+   "id": "b015",
+   "emoji": "🏮",
+   "judul": "Obon",
+   "jepang": "お盆",
+   "kategori": "Festival",
+   "ringkas": "Menyambut arwah leluhur.",
+   "isi": "Sekitar 13–15 Agustus. Keluarga pulang kampung, menyalakan lentera, dan menari Bon Odori.",
+   "wiki": "Obon",
+   "foto": ""
+  },
+  {
+   "id": "b016",
+   "emoji": "🎍",
+   "judul": "Oshogatsu",
+   "jepang": "お正月",
+   "kategori": "Musim",
+   "ringkas": "Tahun Baru Jepang.",
+   "isi": "Makan osechi, hatsumode (kunjungan kuil pertama), kartu nengajo, dan otoshidama untuk anak-anak.",
+   "wiki": "Japanese New Year",
+   "foto": ""
+  },
+  {
+   "id": "b017",
+   "emoji": "👹",
+   "judul": "Setsubun",
+   "jepang": "節分",
+   "kategori": "Musim",
+   "ringkas": "Melempar kacang mengusir setan.",
+   "isi": "3 Februari: lempar kacang sambil berseru 鬼は外！福は内！",
+   "wiki": "Setsubun",
+   "foto": ""
+  },
+  {
+   "id": "b018",
+   "emoji": "🎋",
+   "judul": "Tanabata",
+   "jepang": "七夕",
+   "kategori": "Festival",
+   "ringkas": "Festival bintang.",
+   "isi": "7 Juli: menulis permohonan di kertas warna dan menggantungnya di bambu.",
+   "wiki": "Tanabata",
+   "foto": ""
+  },
+  {
+   "id": "b019",
+   "emoji": "👶",
+   "judul": "Shichi-Go-San",
+   "jepang": "七五三",
+   "kategori": "Tradisi",
+   "ringkas": "Perayaan anak umur 3, 5, dan 7.",
+   "isi": "15 November: anak berkimono ke kuil mendoakan kesehatan; dapat permen chitose-ame.",
+   "wiki": "Shichi-Go-San",
+   "foto": ""
+  },
+  {
+   "id": "b020",
+   "emoji": "🎓",
+   "judul": "Seijin no Hi",
+   "jepang": "成人の日",
+   "kategori": "Tradisi",
+   "ringkas": "Hari Kedewasaan.",
+   "isi": "Senin kedua Januari untuk yang berusia 20 (kini dewasa 18). Memakai furisode/hakama.",
+   "wiki": "Coming of Age Day",
+   "foto": ""
+  },
+  {
+   "id": "b021",
+   "emoji": "🗑️",
+   "judul": "Aturan Sampah",
+   "jepang": "ゴミの分別",
+   "kategori": "Kehidupan",
+   "ringkas": "Pemilahan sampah ketat.",
+   "isi": "Kategori: terbakar, tidak terbakar, plastik, botol/kaleng, kertas. Jadwal berbeda tiap area.",
+   "tips": "Tong sampah umum jarang ada; bawa kantong sendiri.",
+   "foto": ""
   }
  ]
 }

@@ -1,85 +1,332 @@
 {
- "version": 1,
+ "version": 2,
+ "catatan": "Isi 'foto' dengan URL gambar sendiri untuk menimpa foto otomatis Wikipedia (field 'wiki').",
  "items": [
   {
-   "id": "m01",
+   "id": "m001",
    "emoji": "🍜",
    "nama": "Hakata Ramen",
    "jepang": "博多ラーメン",
    "tipe": "Makanan",
    "daerah": "Fukuoka",
-   "deskripsi": "Ramen kuah tonkotsu putih pekat dengan mie tipis.",
-   "tips": "Tambah kaedama (mie ekstra) saat kuah masih banyak."
+   "deskripsi": "Kuah tonkotsu putih, mie tipis.",
+   "tips": "Tambah kaedama.",
+   "wiki": "Hakata ramen",
+   "foto": ""
   },
   {
-   "id": "m02",
+   "id": "m002",
+   "emoji": "🍜",
+   "nama": "Miso Ramen",
+   "jepang": "味噌ラーメン",
+   "tipe": "Makanan",
+   "daerah": "Hokkaido",
+   "deskripsi": "Kuah miso kental, jagung dan mentega.",
+   "wiki": "Ramen",
+   "foto": ""
+  },
+  {
+   "id": "m003",
    "emoji": "🐙",
    "nama": "Takoyaki",
    "jepang": "たこ焼き",
    "tipe": "Makanan",
    "daerah": "Osaka",
-   "deskripsi": "Bola adonan isi gurita dengan saus, mayones, dan katsuobushi.",
-   "tips": "Tunggu sebentar, bagian dalam sangat panas."
+   "deskripsi": "Bola adonan isi gurita.",
+   "tips": "Panas di dalam!",
+   "wiki": "Takoyaki",
+   "foto": ""
   },
   {
-   "id": "m03",
+   "id": "m004",
    "emoji": "🥞",
    "nama": "Okonomiyaki Hiroshima",
    "jepang": "広島風お好み焼き",
    "tipe": "Makanan",
    "daerah": "Hiroshima",
-   "deskripsi": "Dibuat berlapis dengan yakisoba, bukan dicampur seperti versi Osaka.",
-   "tips": "Pesan dengan telur dan tambahan negi."
+   "deskripsi": "Berlapis dengan yakisoba.",
+   "wiki": "Okonomiyaki",
+   "foto": ""
   },
   {
-   "id": "m04",
+   "id": "m005",
+   "emoji": "🍢",
+   "nama": "Kushikatsu",
+   "jepang": "串カツ",
+   "tipe": "Makanan",
+   "daerah": "Osaka",
+   "deskripsi": "Sate goreng tepung. Dilarang celup dua kali!",
+   "wiki": "Kushikatsu",
+   "foto": ""
+  },
+  {
+   "id": "m006",
    "emoji": "🍣",
    "nama": "Edomae Sushi",
    "jepang": "江戸前寿司",
    "tipe": "Makanan",
    "daerah": "Tokyo",
-   "deskripsi": "Sushi gaya klasik Tokyo dengan ikan segar atau diawetkan.",
-   "tips": "Kaiten-zushi lebih murah untuk pemula."
+   "deskripsi": "Sushi klasik Tokyo.",
+   "tips": "Kaiten-zushi lebih murah.",
+   "wiki": "Sushi",
+   "foto": ""
   },
   {
-   "id": "m05",
+   "id": "m007",
+   "emoji": "🍳",
+   "nama": "Monjayaki",
+   "jepang": "もんじゃ焼き",
+   "tipe": "Makanan",
+   "daerah": "Tokyo",
+   "deskripsi": "Adonan cair dipanggang, dimakan dengan spatula kecil.",
+   "wiki": "Monjayaki",
+   "foto": ""
+  },
+  {
+   "id": "m008",
    "emoji": "🍖",
    "nama": "Jingisukan",
    "jepang": "ジンギスカン",
    "tipe": "Makanan",
    "daerah": "Hokkaido",
-   "deskripsi": "Daging domba panggang di atas wajan cembung.",
-   "tips": "Pakaian akan berbau asap; hindari baju bagus."
+   "deskripsi": "Domba panggang wajan cembung.",
+   "wiki": "Jingisukan",
+   "foto": ""
   },
   {
-   "id": "m06",
+   "id": "m009",
+   "emoji": "🦀",
+   "nama": "Kaisendon",
+   "jepang": "海鮮丼",
+   "tipe": "Makanan",
+   "daerah": "Hokkaido",
+   "deskripsi": "Nasi dengan seafood segar.",
+   "wiki": "Donburi",
+   "foto": ""
+  },
+  {
+   "id": "m010",
+   "emoji": "🍲",
+   "nama": "Kiritanpo Nabe",
+   "jepang": "きりたんぽ鍋",
+   "tipe": "Makanan",
+   "daerah": "Akita",
+   "deskripsi": "Nasi tumbuk panggang dalam kaldu ayam.",
+   "wiki": "Kiritanpo",
+   "foto": ""
+  },
+  {
+   "id": "m011",
+   "emoji": "🍜",
+   "nama": "Wanko Soba",
+   "jepang": "わんこそば",
+   "tipe": "Makanan",
+   "daerah": "Iwate",
+   "deskripsi": "Soba porsi kecil yang terus ditambah.",
+   "wiki": "Wanko soba",
+   "foto": ""
+  },
+  {
+   "id": "m012",
+   "emoji": "🍜",
+   "nama": "Sanuki Udon",
+   "jepang": "讃岐うどん",
+   "tipe": "Makanan",
+   "daerah": "Kagawa",
+   "deskripsi": "Udon kenyal tebal khas Kagawa.",
+   "wiki": "Udon",
+   "foto": ""
+  },
+  {
+   "id": "m013",
+   "emoji": "🍜",
+   "nama": "Shinshu Soba",
+   "jepang": "信州そば",
+   "tipe": "Makanan",
+   "daerah": "Nagano",
+   "deskripsi": "Soba dari pegunungan Nagano.",
+   "wiki": "Soba",
+   "foto": ""
+  },
+  {
+   "id": "m014",
+   "emoji": "🍜",
+   "nama": "Hoto",
+   "jepang": "ほうとう",
+   "tipe": "Makanan",
+   "daerah": "Yamanashi",
+   "deskripsi": "Mie tebal rebus dengan labu dan miso.",
+   "wiki": "Hōtō (noodles)",
+   "foto": ""
+  },
+  {
+   "id": "m015",
+   "emoji": "🐍",
+   "nama": "Hitsumabushi",
+   "jepang": "ひつまぶし",
+   "tipe": "Makanan",
+   "daerah": "Aichi",
+   "deskripsi": "Unagi di atas nasi dimakan dengan tiga cara.",
+   "wiki": "Hitsumabushi",
+   "foto": ""
+  },
+  {
+   "id": "m016",
+   "emoji": "🍖",
+   "nama": "Miso Katsu",
+   "jepang": "味噌カツ",
+   "tipe": "Makanan",
+   "daerah": "Aichi",
+   "deskripsi": "Tonkatsu dengan saus miso hatcho.",
+   "wiki": "Tonkatsu",
+   "foto": ""
+  },
+  {
+   "id": "m017",
+   "emoji": "🥩",
+   "nama": "Kobe Beef",
+   "jepang": "神戸ビーフ",
+   "tipe": "Makanan",
+   "daerah": "Hyogo",
+   "deskripsi": "Daging sapi wagyu marmer premium.",
+   "wiki": "Kobe beef",
+   "foto": ""
+  },
+  {
+   "id": "m018",
+   "emoji": "🍲",
+   "nama": "Motsunabe",
+   "jepang": "もつ鍋",
+   "tipe": "Makanan",
+   "daerah": "Fukuoka",
+   "deskripsi": "Rebusan jeroan sapi dengan bawang putih dan kucai.",
+   "wiki": "Motsunabe",
+   "foto": ""
+  },
+  {
+   "id": "m019",
+   "emoji": "🍜",
+   "nama": "Champon",
+   "jepang": "ちゃんぽん",
+   "tipe": "Makanan",
+   "daerah": "Nagasaki",
+   "deskripsi": "Mie kuah seafood dan sayur ala Tionghoa-Jepang.",
+   "wiki": "Champon",
+   "foto": ""
+  },
+  {
+   "id": "m020",
+   "emoji": "🥒",
+   "nama": "Goya Champuru",
+   "jepang": "ゴーヤーチャンプルー",
+   "tipe": "Makanan",
+   "daerah": "Okinawa",
+   "deskripsi": "Tumis pare, tahu, dan telur.",
+   "wiki": "Gōyā chanpurū",
+   "foto": ""
+  },
+  {
+   "id": "m021",
+   "emoji": "🍩",
+   "nama": "Sata Andagi",
+   "jepang": "サーターアンダギー",
+   "tipe": "Makanan",
+   "daerah": "Okinawa",
+   "deskripsi": "Donat goreng manis ala Okinawa.",
+   "wiki": "Sata andagi",
+   "foto": ""
+  },
+  {
+   "id": "m022",
    "emoji": "🍵",
    "nama": "Matcha Uji",
    "jepang": "宇治抹茶",
    "tipe": "Minuman",
    "daerah": "Kyoto",
-   "deskripsi": "Teh hijau bubuk berkualitas tinggi dari Uji.",
-   "tips": "Coba parfait matcha di kafe Uji."
+   "deskripsi": "Teh hijau bubuk premium.",
+   "wiki": "Matcha",
+   "foto": ""
   },
   {
-   "id": "m07",
+   "id": "m023",
+   "emoji": "🍵",
+   "nama": "Ocha Shizuoka",
+   "jepang": "静岡茶",
+   "tipe": "Minuman",
+   "daerah": "Shizuoka",
+   "deskripsi": "Teh hijau terbesar di Jepang.",
+   "wiki": "Japanese tea",
+   "foto": ""
+  },
+  {
+   "id": "m024",
    "emoji": "🍶",
    "nama": "Sake",
    "jepang": "日本酒",
    "tipe": "Minuman",
    "daerah": "Niigata",
-   "deskripsi": "Minuman beralkohol dari fermentasi beras; Niigata terkenal bersih dan kering.",
-   "tips": "Hanya untuk usia legal; minta rekomendasi 'karakuchi' (kering) atau 'amakuchi' (manis)."
+   "deskripsi": "Minuman fermentasi beras, Niigata kering dan bersih.",
+   "tips": "Hanya usia legal.",
+   "wiki": "Sake",
+   "foto": ""
   },
   {
-   "id": "m08",
+   "id": "m025",
+   "emoji": "🥃",
+   "nama": "Shochu",
+   "jepang": "焼酎",
+   "tipe": "Minuman",
+   "daerah": "Kagoshima",
+   "deskripsi": "Minuman suling dari ubi jalar/gandum.",
+   "tips": "Hanya usia legal.",
+   "wiki": "Shōchū",
+   "foto": ""
+  },
+  {
+   "id": "m026",
+   "emoji": "🍷",
+   "nama": "Umeshu",
+   "jepang": "梅酒",
+   "tipe": "Minuman",
+   "daerah": "Wakayama",
+   "deskripsi": "Liqueur plum manis dari ume Kishu.",
+   "tips": "Hanya usia legal.",
+   "wiki": "Umeshu",
+   "foto": ""
+  },
+  {
+   "id": "m027",
    "emoji": "🥤",
    "nama": "Ramune",
    "jepang": "ラムネ",
    "tipe": "Minuman",
    "daerah": "Seluruh Jepang",
-   "deskripsi": "Soda botol kaca dengan kelereng penutup.",
-   "tips": "Tekan kelereng ke bawah dengan pembuka yang tersedia."
+   "deskripsi": "Soda botol kaca berkelereng.",
+   "wiki": "Ramune",
+   "foto": ""
+  },
+  {
+   "id": "m028",
+   "emoji": "🥛",
+   "nama": "Calpis",
+   "jepang": "カルピス",
+   "tipe": "Minuman",
+   "daerah": "Seluruh Jepang",
+   "deskripsi": "Minuman susu fermentasi asam manis.",
+   "wiki": "Calpis",
+   "foto": ""
+  },
+  {
+   "id": "m029",
+   "emoji": "🍺",
+   "nama": "Awamori",
+   "jepang": "泡盛",
+   "tipe": "Minuman",
+   "daerah": "Okinawa",
+   "deskripsi": "Minuman suling beras khas Okinawa.",
+   "tips": "Hanya usia legal.",
+   "wiki": "Awamori",
+   "foto": ""
   }
  ]
 }

@@ -1,85 +1,298 @@
 {
- "version": 1,
+ "version": 2,
+ "catatan": "Isi 'foto' dengan URL gambar sendiri untuk menimpa foto otomatis Wikipedia (field 'wiki').",
  "items": [
   {
-   "id": "o01",
-   "emoji": "🍪",
+   "id": "o001",
    "nama": "Shiroi Koibito",
    "jepang": "白い恋人",
    "prefektur": "Hokkaido",
    "jenis": "Kue kering",
-   "deskripsi": "Kue langue de chat berisi cokelat putih.",
-   "tips": "Ada pabrik wisata di Sapporo."
+   "deskripsi": "Langue de chat isi cokelat putih.",
+   "wiki": "Shiroi Koibito",
+   "foto": ""
   },
   {
-   "id": "o02",
-   "emoji": "🍰",
+   "id": "o002",
+   "nama": "Apple Pie",
+   "jepang": "アップルパイ",
+   "prefektur": "Aomori",
+   "jenis": "Kue",
+   "deskripsi": "Pai apel dari apel terbaik Jepang.",
+   "foto": ""
+  },
+  {
+   "id": "o003",
+   "nama": "Nambu Senbei",
+   "jepang": "南部せんべい",
+   "prefektur": "Iwate",
+   "jenis": "Senbei",
+   "deskripsi": "Rengginang gandum renyah khas Nambu.",
+   "foto": ""
+  },
+  {
+   "id": "o004",
    "nama": "Hagi no Tsuki",
    "jepang": "萩の月",
    "prefektur": "Miyagi",
    "jenis": "Kue lembut",
-   "deskripsi": "Sponge cake berisi custard khas Sendai.",
-   "tips": "Habiskan dalam beberapa hari; cocok sebagai oleh-oleh."
+   "deskripsi": "Sponge cake isi custard.",
+   "foto": ""
   },
   {
-   "id": "o03",
-   "emoji": "🍌",
+   "id": "o005",
+   "nama": "Morokoshi",
+   "jepang": "諸越",
+   "prefektur": "Akita",
+   "jenis": "Wagashi",
+   "deskripsi": "Manisan kacang dan gula berbentuk pipih.",
+   "foto": ""
+  },
+  {
+   "id": "o006",
+   "nama": "Hoshi Imo",
+   "jepang": "干し芋",
+   "prefektur": "Ibaraki",
+   "jenis": "Camilan",
+   "deskripsi": "Ubi jalar kering manis alami.",
+   "foto": ""
+  },
+  {
+   "id": "o007",
+   "nama": "Age Manju",
+   "jepang": "揚げまんじゅう",
+   "prefektur": "Gunma",
+   "jenis": "Manju",
+   "deskripsi": "Manju goreng berbalut gula.",
+   "foto": ""
+  },
+  {
+   "id": "o008",
+   "nama": "Juman-goku Manju",
+   "jepang": "十万石まんじゅう",
+   "prefektur": "Saitama",
+   "jenis": "Manju",
+   "deskripsi": "Manju kulit tipis isi pasta kacang.",
+   "foto": ""
+  },
+  {
+   "id": "o009",
    "nama": "Tokyo Banana",
    "jepang": "東京ばな奈",
    "prefektur": "Tokyo",
    "jenis": "Kue lembut",
-   "deskripsi": "Sponge cake berbentuk pisang berisi krim pisang.",
-   "tips": "Ada edisi terbatas di stasiun tertentu."
+   "deskripsi": "Sponge cake isi krim pisang.",
+   "wiki": "Tokyo Banana",
+   "foto": ""
   },
   {
-   "id": "o04",
-   "emoji": "🍡",
-   "nama": "Yatsuhashi",
-   "jepang": "八つ橋",
-   "prefektur": "Kyoto",
-   "jenis": "Mochi/Wagashi",
-   "deskripsi": "Mochi beras segitiga dengan kayu manis; versi nama-yatsuhashi berisi pasta kacang.",
-   "tips": "Coba rasa matcha dan cokelat."
+   "id": "o010",
+   "nama": "Hato Sablé",
+   "jepang": "鳩サブレー",
+   "prefektur": "Kanagawa",
+   "jenis": "Kue kering",
+   "deskripsi": "Biskuit mentega berbentuk merpati dari Kamakura.",
+   "foto": ""
   },
   {
-   "id": "o05",
-   "emoji": "🍁",
-   "nama": "Momiji Manju",
-   "jepang": "もみじ饅頭",
-   "prefektur": "Hiroshima",
-   "jenis": "Wagashi",
-   "deskripsi": "Kue berbentuk daun maple berisi pasta kacang merah.",
-   "tips": "Di Miyajima ada versi goreng (age-momiji)."
+   "id": "o011",
+   "nama": "Kaki no Tane",
+   "jepang": "柿の種",
+   "prefektur": "Niigata",
+   "jenis": "Camilan",
+   "deskripsi": "Rengginang pedas pasangan kacang.",
+   "wiki": "Kaki no tane",
+   "foto": ""
   },
   {
-   "id": "o06",
-   "emoji": "🍘",
+   "id": "o012",
+   "nama": "Habutae Mochi",
+   "jepang": "羽二重餅",
+   "prefektur": "Fukui",
+   "jenis": "Mochi",
+   "deskripsi": "Mochi lembut seperti sutra.",
+   "foto": ""
+  },
+  {
+   "id": "o013",
    "nama": "Shingen Mochi",
    "jepang": "信玄餅",
    "prefektur": "Yamanashi",
    "jenis": "Mochi",
-   "deskripsi": "Mochi dengan kinako dan sirup gula hitam.",
-   "tips": "Buka hati-hati: bubuk kinako mudah tumpah."
+   "deskripsi": "Mochi kinako dengan sirup gula hitam.",
+   "wiki": "Shingen mochi",
+   "foto": ""
   },
   {
-   "id": "o07",
-   "emoji": "🥮",
-   "nama": "Chinsuko",
-   "jepang": "ちんすこう",
-   "prefektur": "Okinawa",
+   "id": "o014",
+   "nama": "Kuri Kinton",
+   "jepang": "栗きんとん",
+   "prefektur": "Gifu",
+   "jenis": "Wagashi",
+   "deskripsi": "Manisan kastanye dari Nakatsugawa.",
+   "foto": ""
+  },
+  {
+   "id": "o015",
+   "nama": "Unagi Pie",
+   "jepang": "うなぎパイ",
+   "prefektur": "Shizuoka",
    "jenis": "Kue kering",
-   "deskripsi": "Biskuit renyah dari tepung dan lard, rasa beragam.",
-   "tips": "Rasa beni-imo (ubi ungu) populer."
+   "deskripsi": "Pai renyah dengan ekstrak belut dan mentega.",
+   "wiki": "Unagi Pie",
+   "foto": ""
   },
   {
-   "id": "o08",
-   "emoji": "🍮",
+   "id": "o016",
+   "nama": "Uiro",
+   "jepang": "外郎",
+   "prefektur": "Aichi",
+   "jenis": "Wagashi",
+   "deskripsi": "Kue kukus kenyal ala Nagoya.",
+   "wiki": "Uirō (confection)",
+   "foto": ""
+  },
+  {
+   "id": "o017",
+   "nama": "Akafuku",
+   "jepang": "赤福",
+   "prefektur": "Mie",
+   "jenis": "Mochi",
+   "deskripsi": "Mochi dengan pasta kacang merah di Ise.",
+   "wiki": "Akafuku",
+   "foto": ""
+  },
+  {
+   "id": "o018",
+   "nama": "Yatsuhashi",
+   "jepang": "八つ橋",
+   "prefektur": "Kyoto",
+   "jenis": "Mochi",
+   "deskripsi": "Mochi kayu manis segitiga.",
+   "wiki": "Yatsuhashi",
+   "foto": ""
+  },
+  {
+   "id": "o019",
+   "nama": "Kuzu Mochi",
+   "jepang": "葛餅",
+   "prefektur": "Nara",
+   "jenis": "Wagashi",
+   "deskripsi": "Kue dari pati kudzu Yoshino.",
+   "foto": ""
+  },
+  {
+   "id": "o020",
+   "nama": "Wakakusa",
+   "jepang": "若草",
+   "prefektur": "Shimane",
+   "jenis": "Wagashi",
+   "deskripsi": "Wagashi hijau berlapis gula dari Matsue.",
+   "foto": ""
+  },
+  {
+   "id": "o021",
+   "nama": "Kibi Dango",
+   "jepang": "きび団子",
+   "prefektur": "Okayama",
+   "jenis": "Dango",
+   "deskripsi": "Dango ketan manis ala Momotaro.",
+   "wiki": "Kibi dango",
+   "foto": ""
+  },
+  {
+   "id": "o022",
+   "nama": "Momiji Manju",
+   "jepang": "もみじ饅頭",
+   "prefektur": "Hiroshima",
+   "jenis": "Wagashi",
+   "deskripsi": "Kue daun maple isi kacang merah.",
+   "wiki": "Momiji manjū",
+   "foto": ""
+  },
+  {
+   "id": "o023",
+   "nama": "Wasanbon",
+   "jepang": "和三盆",
+   "prefektur": "Kagawa",
+   "jenis": "Gula",
+   "deskripsi": "Gula halus tradisional Shikoku untuk wagashi.",
+   "wiki": "Wasanbon",
+   "foto": ""
+  },
+  {
+   "id": "o024",
+   "nama": "Ichiroku Tart",
+   "jepang": "一六タルト",
+   "prefektur": "Ehime",
+   "jenis": "Kue",
+   "deskripsi": "Gulungan sponge isi pasta kacang dan yuzu.",
+   "foto": ""
+  },
+  {
+   "id": "o025",
+   "nama": "Imo Kenpi",
+   "jepang": "芋けんぴ",
+   "prefektur": "Kochi",
+   "jenis": "Camilan",
+   "deskripsi": "Ubi jalar goreng tipis berlapis gula.",
+   "foto": ""
+  },
+  {
+   "id": "o026",
    "nama": "Hakata Torimon",
    "jepang": "博多通りもん",
    "prefektur": "Fukuoka",
    "jenis": "Manju",
-   "deskripsi": "Manju putih berisi pasta kacang putih dan susu.",
-   "tips": "Tersedia di bandara Fukuoka."
+   "deskripsi": "Manju kacang putih dan susu.",
+   "foto": ""
+  },
+  {
+   "id": "o027",
+   "nama": "Marubolo",
+   "jepang": "丸ぼうろ",
+   "prefektur": "Saga",
+   "jenis": "Kue kering",
+   "deskripsi": "Kue telur lembut-krispi khas Saga.",
+   "foto": ""
+  },
+  {
+   "id": "o028",
+   "nama": "Castella",
+   "jepang": "カステラ",
+   "prefektur": "Nagasaki",
+   "jenis": "Kue lembut",
+   "deskripsi": "Sponge cake manis gaya Portugis.",
+   "wiki": "Castella",
+   "foto": ""
+  },
+  {
+   "id": "o029",
+   "nama": "Ikinari Dango",
+   "jepang": "いきなり団子",
+   "prefektur": "Kumamoto",
+   "jenis": "Dango",
+   "deskripsi": "Ubi jalar dan kacang dalam adonan kenyal.",
+   "foto": ""
+  },
+  {
+   "id": "o030",
+   "nama": "Karukan",
+   "jepang": "かるかん",
+   "prefektur": "Kagoshima",
+   "jenis": "Wagashi",
+   "deskripsi": "Kue kukus dari yamaimo yang ringan.",
+   "foto": ""
+  },
+  {
+   "id": "o031",
+   "nama": "Chinsuko",
+   "jepang": "ちんすこう",
+   "prefektur": "Okinawa",
+   "jenis": "Kue kering",
+   "deskripsi": "Biskuit renyah khas Ryukyu.",
+   "wiki": "Chinsukō",
+   "foto": ""
   }
  ]
 }

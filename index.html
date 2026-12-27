@@ -3992,22 +3992,11 @@ function renderGh(){
   const t=k=>f[k]?new Date(f[k]).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'belum';
   el.textContent='Bunpou: '+bunpouData.length+' pola ('+t('bunpou_at')+') · Kanji: '+kanjiData.length+' ('+t('kanji_at')+')';
 }
-async function fetchGH(kind){
-  const errs=[];
-  for(const base of GH_BASES){
-    try{
-      const r=await fetch(base+GH_FILES[kind]);
-      if(!r.ok)throw new Error('HTTP '+r.status);
-      const txt=await r.text();
-      return JSON.parse(txt.replace(/^\uFEFF/,''));
-    }catch(e){errs.push((base==='./'?'situs ini':base.split('/')[2])+': '+(e.message||e))}
-  }
-  throw new Error(errs.join(' | '));
-}
+async function fetchGH(kind){return ghRace(GH_BASES.map(b=>b+GH_FILES[kind]))}
 window.githubDownload=async function(kind,silent){
   const list=kind==='all'?['bunpou','kanji']:[kind],btns=document.querySelectorAll('[data-gh]'),f=flag();
   if(!navigator.onLine){toast('📴 Tidak ada koneksi internet.');return false}
-  btns.forEach(b=>{b.disabled=true;b._t=b.innerHTML;b.innerHTML='⏳ Mengunduh…'});
+  window.__gb=(window.__gb||0)+1;btns.forEach(b=>{b.disabled=true;if(!b._t)b._t=b.innerHTML;b.innerHTML='⏳ Mengunduh…'});
   try{
     const res=[];
     for(const k of list){
@@ -4020,7 +4009,7 @@ window.githubDownload=async function(kind,silent){
     saveAllDataToStorage();updateCounts();G.stat.dl++;checkBadges();saveG();renderGame();
     toast('✅ Terunduh & otomatis diimpor: '+res.join(', '));return true;
   }catch(e){console.error(e);const el=$('ghStatus');if(el)el.textContent='Gagal: '+(e.message||e);if(silent){toast('❌ Auto update gagal: '+String(e.message||e).slice(0,80));return false}alert('❌ Gagal mengunduh.\n\n'+(e.message||e)+'\n\nSemua server tidak bisa dijangkau dari perangkat ini. Kemungkinan diblokir ISP/DNS, VPN, adblock, atau halaman dibuka di preview yang membatasi internet. Coba ganti jaringan/DNS (mis. 1.1.1.1), atau unduh file JSON manual lalu pakai tombol Import.');return false}
-  finally{btns.forEach(b=>{b.disabled=false;if(b._t)b.innerHTML=b._t})}
+  finally{if(--window.__gb<=0){window.__gb=0;btns.forEach(b=>{b.disabled=false;if(b._t){b.innerHTML=b._t;b._t=null}})}}
 };
 
 /* ---------- wrap fungsi lama ---------- */
@@ -4075,26 +4064,19 @@ const toast=m=>{try{showAppToast(m)}catch(_){}};
 let store=ls('nihongoExplore',{}),my=ls('nihongoExploreMy',{fav:{},vis:{}}),cur='budaya',flt='',q='',tried={};
 const saveMy=()=>{try{localStorage.setItem('nihongoExploreMy',JSON.stringify(my))}catch(_){}};
 
-async function fetchJSON(file){
-  const errs=[];
-  for(const b of BASES){
-    try{const r=await fetch(b+file);if(!r.ok)throw new Error('HTTP '+r.status);return JSON.parse((await r.text()).replace(/^\uFEFF/,''))}
-    catch(e){errs.push((b==='./'?'situs ini':b.split('/')[2])+': '+(e.message||e))}
-  }
-  throw new Error(errs.join(' | '));
-}
+async function fetchJSON(file){return ghRace(BASES.map(b=>b+file))}
 const itemsOf=d=>Array.isArray(d)?d:(d&&(d.items||d.data||d.list))||[];
 window.exDownload=async function(kind){
   const list=kind==='all'?Object.keys(K):[kind],btns=document.querySelectorAll('[data-gh]');
   if(!navigator.onLine){toast('📴 Tidak ada koneksi internet.');return false}
-  btns.forEach(b=>{b.disabled=true;b._t=b.innerHTML;b.innerHTML='⏳ Mengunduh…'});
+  window.__gb=(window.__gb||0)+1;btns.forEach(b=>{b.disabled=true;if(!b._t)b._t=b.innerHTML;b.innerHTML='⏳ Mengunduh…'});
   let ok=0,fail=[];
   for(const k of list){
     try{const a=itemsOf(await fetchJSON(K[k].file));if(!a.length)throw new Error('kosong');store[k]=a;ok++}
     catch(e){fail.push(K[k].file+' ('+(e.message||e).toString().slice(0,60)+')')}
   }
   try{localStorage.setItem('nihongoExplore',JSON.stringify(store));localStorage.setItem('nihongoExploreAt',String(Date.now()))}catch(_){}
-  btns.forEach(b=>{b.disabled=false;if(b._t)b.innerHTML=b._t});
+  if(--window.__gb<=0){window.__gb=0;btns.forEach(b=>{b.disabled=false;if(b._t){b.innerHTML=b._t;b._t=null}})}
   exStatus();
   toast(fail.length?(ok?'⚠️ Sebagian gagal: ':'❌ Gagal: ')+fail.join(', '):'✅ Konten terunduh & diimpor ('+ok+' file)');
   if($('exploreSection').style.display==='block')renderExplore();
@@ -4222,6 +4204,28 @@ exStatus();
 </script>
 
 
+<script>
+/* ===== perbaikan: scroll & unduhan GitHub ===== */
+(function(){
+  if(!Promise.any)Promise.any=function(ps){return new Promise((res,rej)=>{const er=[];let n=ps.length;if(!n)rej(new AggregateError([],'kosong'));ps.forEach((p,i)=>Promise.resolve(p).then(res,e=>{er[i]=e;if(--n===0){const a=new Error('Semua gagal');a.errors=er;rej(a)}}))})};
+  /* unduh paralel + timeout: server yang diblokir tidak lagi membuat aplikasi menggantung */
+  window.ghRace=function(urls,ms){
+    ms=ms||10000;
+    const one=u=>{
+      const c=new AbortController(),t=setTimeout(()=>c.abort(),ms),q=u+(u.includes('?')?'&':'?')+'_='+Date.now();
+      return fetch(q,{signal:c.signal,cache:'no-store'})
+        .then(async r=>{if(!r.ok)throw new Error('HTTP '+r.status);return JSON.parse((await r.text()).replace(/^\uFEFF/,''))})
+        .catch(e=>{throw new Error((u.startsWith('./')?'situs ini':u.split('/')[2])+': '+(e.name==='AbortError'?'timeout':(e.message||e)))})
+        .finally(()=>clearTimeout(t));
+    };
+    return Promise.any(urls.map(one)).catch(e=>{throw new Error((e.errors||[e]).map(x=>x&&x.message||x).join(' | '))});
+  };
+  /* selalu mulai dari atas saat pindah halaman */
+  const _sh=window.showSection;
+  window.showSection=function(id,h){_sh(id,h);try{window.scrollTo(0,0)}catch(_){}};
+})();
+</script>
+
 <div id="appToast" role="status" aria-live="polite"></div>
 <button id="scrollTopBtn" class="scroll-top-btn" type="button" aria-label="Kembali ke atas" title="Kembali ke atas">↑</button>
 <div id="celebrationLayer" class="celebration-layer" aria-hidden="true"></div>
@@ -4232,15 +4236,7 @@ const $=id=>document.getElementById(id),esc=s=>escapeHtml(String(s==null?'':s));
 const BASES=['https://raw.githubusercontent.com/Alice-Vb/--update/main/','https://raw.githubusercontent.com/Alice-Vb/--update/refs/heads/main/','https://cdn.jsdelivr.net/gh/Alice-Vb/--update@main/','https://alice-vb.github.io/--update/','./'];
 const toast=m=>{try{showAppToast(m)}catch(_){}};
 const st=m=>{const e=$('auStatus');if(e)e.textContent=m};
-async function fetchVersion(){
-  const errs=[];
-  for(const b of BASES){
-    try{const r=await fetch(b+'version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
-      const j=JSON.parse((await r.text()).replace(/^\uFEFF/,''));if(j&&j.version!=null)return j;throw new Error('format salah')}
-    catch(e){errs.push((b==='./'?'situs ini':b.split('/')[2])+': '+(e.message||e))}
-  }
-  throw new Error(errs.join(' | '));
-}
+async function fetchVersion(){const j=await ghRace(BASES.map(b=>b+'version.json'),8000);if(j&&j.version!=null)return j;throw new Error('format version.json salah')}
 const exCount=()=>{try{const o=JSON.parse(localStorage.getItem('nihongoExplore')||'{}');return Object.values(o).filter(a=>a&&a.length).length}catch(_){return 0}};
 function showNotes(v){
   const o=document.createElement('div');
@@ -4254,11 +4250,12 @@ let busy=false;
 window.autoUpdate=async function(force){
   if(busy)return;
   if(!force&&localStorage.getItem('nihongoAutoUpd')==='0')return;
+  if(!force&&Date.now()-(+localStorage.getItem('nihongoAutoFail')||0)<3e5)return;
   if(!navigator.onLine){if(force)toast('📴 Tidak ada koneksi internet.');return}
   busy=true;st('⏳ Memeriksa version.json…');
   try{
     let v;try{v=await fetchVersion()}catch(e){
-      st('Gagal cek versi: '+String(e.message||e).slice(0,120));toast('⚠️ Gagal cek update (version.json). Cek internet.');
+      st('Gagal cek versi: '+String(e.message||e).slice(0,120));if(force)toast('⚠️ Gagal cek update (version.json). Cek internet.');
       if(force)toast('❌ Tidak bisa membaca version.json');
       if(!bunpouData.length||!kanjiData.length||!exCount()){v={version:0}}else return}
     const hs=t=>{let h=0;for(const c of String(t||''))h=(h*31+c.charCodeAt(0))|0;return h},sig=[v.version,v.versionName||'',hs(v.notes)].join('|'),cur=localStorage.getItem('nihongoDataSig')||'',empty=!bunpouData.length||!kanjiData.length||exCount()<5;
@@ -4270,7 +4267,7 @@ window.autoUpdate=async function(force){
         localStorage.setItem('nihongoAutoAt',String(Date.now()));
         st('✅ Data versi '+(v.versionName||v.version)+' terpasang');
         if(v.notes&&localStorage.getItem('nihongoNotesSeen')!==sig){localStorage.setItem('nihongoNotesSeen',sig);showNotes(v)}
-      }else st('⚠️ Sebagian data gagal diunduh');
+      }else{localStorage.setItem('nihongoAutoFail',String(Date.now()));st('⚠️ Sebagian data gagal diunduh. Coba lagi nanti.')}
     }else st('✅ Sudah versi terbaru ('+(v.versionName||v.version)+')');
   }finally{busy=false}
 };
@@ -4618,6 +4615,12 @@ body.dark-mode .v3-hero-art{box-shadow:0 12px 28px rgba(0,0,0,.32)}
 .v3-skeleton-line:nth-child(1){width:46%;height:13px}.v3-skeleton-line:nth-child(2){width:88%}.v3-skeleton-line:nth-child(3){width:66%}
 @keyframes skeletonSweep{to{background-position:-220% 0}}
 @media(prefers-reduced-motion:reduce){.v3-skeleton-line{animation:none}}
+/* ===== perbaikan scroll ===== */
+.content{overflow:visible!important;overscroll-behavior-y:auto!important}
+body{background-attachment:scroll!important}
+.g-bottomnav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--g-card)!important}
+.page-enter{will-change:auto!important}
+@media(max-width:719px){.v3-hero-art>img,.g-bar>i:after{animation:none!important}.overlay{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 </style>
 <script id="v3-enhanced-interactions">
 (function(){
@@ -4723,7 +4726,7 @@ body.dark-mode .v3-hero-art{box-shadow:0 12px 28px rgba(0,0,0,.32)}
     if(!e.touches||e.touches.length!==1)return;
     const t=e.touches[0];gestureStart={x:t.clientX,y:t.clientY,target:e.target,at:Date.now()};
     const content=document.querySelector('.content');
-    if(content&&e.target.closest('.content')&&content.scrollTop<=1&&activeSection()==='mainMenu')pullStart={y:t.clientY,x:t.clientX,content,shown:false};
+    if(content&&e.target.closest('.content')&&(window.scrollY||document.documentElement.scrollTop||0)<=1&&content.scrollTop<=1&&activeSection()==='mainMenu')pullStart={y:t.clientY,x:t.clientX,content,shown:false};
   },{passive:true});
   document.addEventListener('touchmove',e=>{
     if(!e.touches||e.touches.length!==1)return;
@@ -4748,7 +4751,7 @@ body.dark-mode .v3-hero-art{box-shadow:0 12px 28px rgba(0,0,0,.32)}
     if(pullStart){
       const t=e.changedTouches&&e.changedTouches[0],dy=t?t.clientY-pullStart.y:0,hint=$('pullRefreshHint');
       if(hint){hint.classList.remove('show');hint.textContent='↓ Tarik untuk cek pembaruan';}
-      if(dy>82&&pullStart.shown&&!refreshBusy){
+      if(dy>82&&pullStart.shown&&!refreshBusy&&(window.scrollY||document.documentElement.scrollTop||0)<=1){
         refreshBusy=true;
         if(typeof window.showAppToast==='function')window.showAppToast('⏳ Memeriksa pembaruan…');
         const task=typeof window.autoUpdate==='function'?window.autoUpdate(true):
@@ -4762,8 +4765,8 @@ body.dark-mode .v3-hero-art{box-shadow:0 12px 28px rgba(0,0,0,.32)}
   // A small scroll-to-top control for long content on phones.
   const content=document.querySelector('.content'),topBtn=$('scrollTopBtn');
   if(content&&topBtn){
-    content.addEventListener('scroll',()=>topBtn.classList.toggle('show',content.scrollTop>420),{passive:true});
-    topBtn.addEventListener('click',()=>content.scrollTo({top:0,behavior:reduced?'auto':'smooth'}));
+    const upd=()=>topBtn.classList.toggle('show',Math.max(window.scrollY||0,content.scrollTop||0)>420);content.addEventListener('scroll',upd,{passive:true});window.addEventListener('scroll',upd,{passive:true});
+    topBtn.addEventListener('click',()=>{const o={top:0,behavior:reduced?'auto':'smooth'};content.scrollTo(o);window.scrollTo(o)});
   }
 
   // Animate gained XP and celebrate level-ups. Data is still saved by the original app code.

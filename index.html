@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#667eea">
-<title>日本語 Nihonggo no Vin v5.0</title>
+<title>日本語 Nihonggo no Vin v5.3</title>
 <style>
     :root {
         --primary: #667eea;
@@ -1102,7 +1102,7 @@ html[data-size=s]{font-size:14px}html[data-size=m]{font-size:16px}html[data-size
 <div class="container">
     <div class="header">
         <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
-        <h1>📚 Nihonggo no Vin <small class="v5-ver-badge">v5.0</small></h1>
+        <h1>📚 Nihonggo no Vin <small class="v5-ver-badge">v5.3</small></h1>
         <p>Kanji · Bunpou · Kosakata</p>
         <button class="hdr-act" id="hdrBack" onclick="hdrBack()" aria-label="Kembali">←</button>
         <button class="hdr-act" id="hdrSearch" onclick="hdrSearch()" aria-label="Cari">🔍</button>
@@ -1215,6 +1215,7 @@ html[data-size=s]{font-size:14px}html[data-size=m]{font-size:16px}html[data-size
         <div class="g-sec" id="kanaSection"></div>
         <div class="g-sec" id="statSection"></div>
         <div class="g-sec" id="bushuSection"></div>
+        <div class="g-sec" id="kanjiDetailSection" style="display:none"></div>
         <div class="g-sec" id="ankiSection"></div>
         <div class="g-sec" id="exploreSection"></div>
         <div class="g-sec" id="tvSection"></div>
@@ -6267,7 +6268,7 @@ input:focus,select:focus,textarea:focus{
       } else if(id === 'mainMenu'){
         updateHomeHero();
         const t = document.querySelector('.header h1');
-        if(t) t.innerHTML = '📚 Nihonggo no Vin <small class="v5-ver-badge">v5.0</small>';
+        if(t) t.innerHTML = '📚 Nihonggo no Vin <small class="v5-ver-badge">v5.3</small>';
       } else if(id === 'settingsSection'){
         injectAccentSettings();
       } else if(id === 'kanjiSection'){
@@ -6286,6 +6287,979 @@ input:focus,select:focus,textarea:focus{
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+})();
+</script>
+
+
+<style id="v51-kanji-detail">
+/* ===== v5.1: Todaii JLPT Level Colors ===== */
+:root{
+  --jlpt-n5:#16a34a; --jlpt-n5-soft:rgba(22,163,74,.16);
+  --jlpt-n4:#0284c7; --jlpt-n4-soft:rgba(2,132,199,.16);
+  --jlpt-n3:#7c3aed; --jlpt-n3-soft:rgba(124,58,237,.16);
+  --jlpt-n2:#d97706; --jlpt-n2-soft:rgba(217,119,6,.18);
+  --jlpt-n1:#dc2626; --jlpt-n1-soft:rgba(220,38,38,.16);
+}
+.jlpt-badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:2px 8px;border-radius:7px;font-size:.72rem;font-weight:800;
+  letter-spacing:.02em;color:#fff!important;line-height:1.35;white-space:nowrap;
+}
+.jlpt-N5{background:var(--jlpt-n5)!important}
+.jlpt-N4{background:var(--jlpt-n4)!important}
+.jlpt-N3{background:var(--jlpt-n3)!important}
+.jlpt-N2{background:var(--jlpt-n2)!important}
+.jlpt-N1{background:var(--jlpt-n1)!important}
+.jlpt-OTHER{background:var(--v5-ink-3)!important}
+
+/* Color kanji grid cards by JLPT level */
+.kanji-card[data-jlpt="N5"]{border-top:3px solid var(--jlpt-n5)!important}
+.kanji-card[data-jlpt="N4"]{border-top:3px solid var(--jlpt-n4)!important}
+.kanji-card[data-jlpt="N3"]{border-top:3px solid var(--jlpt-n3)!important}
+.kanji-card[data-jlpt="N2"]{border-top:3px solid var(--jlpt-n2)!important}
+.kanji-card[data-jlpt="N1"]{border-top:3px solid var(--jlpt-n1)!important}
+.kanji-card[data-jlpt="N5"] .kanji-jlpt-small{background:var(--jlpt-n5)!important;color:#fff!important;font-weight:800!important}
+.kanji-card[data-jlpt="N4"] .kanji-jlpt-small{background:var(--jlpt-n4)!important;color:#fff!important;font-weight:800!important}
+.kanji-card[data-jlpt="N3"] .kanji-jlpt-small{background:var(--jlpt-n3)!important;color:#fff!important;font-weight:800!important}
+.kanji-card[data-jlpt="N2"] .kanji-jlpt-small{background:var(--jlpt-n2)!important;color:#fff!important;font-weight:800!important}
+.kanji-card[data-jlpt="N1"] .kanji-jlpt-small{background:var(--jlpt-n1)!important;color:#fff!important;font-weight:800!important}
+
+/* Safety padding for any remaining popups */
+.modal-content{padding-top:52px!important;padding-bottom:28px!important;max-height:86vh!important;overflow-y:auto!important}
+
+/* ===== v5.1 Full-Page Kanji Detail (kanjikana.com style, ZERO clipping) ===== */
+#kanjiDetailSection{padding-bottom:140px}
+.kd-topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-bottom:12px;flex-wrap:wrap;
+}
+.kd-back{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 14px;
+  border-radius:999px;background:var(--v5-card);border:1px solid var(--v5-line);
+  color:var(--v5-ink-1);font-size:.86rem;font-weight:700;cursor:pointer;min-height:44px;
+}
+.kd-hero{
+  background:var(--v5-card);border:1px solid var(--v5-line);
+  border-radius:var(--v5-radius-lg);padding:18px 14px;margin-bottom:12px;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+}
+.kd-hero[data-jlpt="N5"]{border-top:4px solid var(--jlpt-n5)}
+.kd-hero[data-jlpt="N4"]{border-top:4px solid var(--jlpt-n4)}
+.kd-hero[data-jlpt="N3"]{border-top:4px solid var(--jlpt-n3)}
+.kd-hero[data-jlpt="N2"]{border-top:4px solid var(--jlpt-n2)}
+.kd-hero[data-jlpt="N1"]{border-top:4px solid var(--jlpt-n1)}
+.kd-glyph{
+  font-size:4.6rem;font-weight:800;line-height:1.1;color:var(--v5-ink-1);
+  margin:2px 0 8px;user-select:text;
+}
+.kd-meaning{font-size:1.08rem;font-weight:800;color:var(--v5-ink-1);line-height:1.35;margin-bottom:8px}
+.kd-badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
+.kd-pill{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;
+  font-size:.74rem;font-weight:700;background:var(--v5-elev);border:1px solid var(--v5-line);
+  color:var(--v5-ink-2);
+}
+.kd-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%}
+.kd-meta{
+  background:var(--v5-card);border:1px solid var(--v5-line);
+  border-radius:var(--v5-radius);padding:12px 14px;margin-bottom:14px;
+}
+.kd-meta-row{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  padding:8px 0;border-bottom:1px solid var(--v5-line);
+}
+.kd-meta-row:last-child{border-bottom:none}
+.kd-meta-lbl{font-size:.82rem;font-weight:700;color:var(--v5-ink-2);flex:0 0 88px}
+.kd-meta-val{font-size:.92rem;font-weight:600;color:var(--v5-ink-1);text-align:right;flex:1;line-height:1.45;user-select:text}
+.kd-rad-btn{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:10px;
+  background:var(--v5-accent-soft);border:1px solid var(--v5-accent-line);
+  color:var(--v5-accent);font-weight:800;font-size:.88rem;cursor:pointer;min-height:36px;
+}
+
+/* Kotoba list inside Kanji Detail */
+.kd-kotoba-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin:14px 0 8px;flex-wrap:wrap;
+}
+.kd-kotoba-head h3{margin:0;font-size:1rem;font-weight:800;color:var(--v5-ink-1)}
+.kd-lv-bar{
+  display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;
+}
+.kd-lv-chip{
+  display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;
+  background:var(--v5-elev);border:1px solid var(--v5-line);color:var(--v5-ink-2);
+  font-size:.78rem;font-weight:800;cursor:pointer;min-height:38px;
+  font-variant-numeric:tabular-nums;
+}
+.kd-lv-chip.on{color:#fff!important;border-color:transparent!important}
+.kd-lv-chip[data-lv=""].on{background:var(--v5-accent)!important}
+.kd-lv-chip[data-lv="N5"]{border-color:var(--jlpt-n5-soft)}
+.kd-lv-chip[data-lv="N5"].on{background:var(--jlpt-n5)!important}
+.kd-lv-chip[data-lv="N4"]{border-color:var(--jlpt-n4-soft)}
+.kd-lv-chip[data-lv="N4"].on{background:var(--jlpt-n4)!important}
+.kd-lv-chip[data-lv="N3"]{border-color:var(--jlpt-n3-soft)}
+.kd-lv-chip[data-lv="N3"].on{background:var(--jlpt-n3)!important}
+.kd-lv-chip[data-lv="N2"]{border-color:var(--jlpt-n2-soft)}
+.kd-lv-chip[data-lv="N2"].on{background:var(--jlpt-n2)!important}
+.kd-lv-chip[data-lv="N1"]{border-color:var(--jlpt-n1-soft)}
+.kd-lv-chip[data-lv="N1"].on{background:var(--jlpt-n1)!important}
+.kd-lv-chip[data-lv="OTHER"].on{background:var(--v5-ink-3)!important}
+
+.kd-word-list{display:flex;flex-direction:column;gap:8px}
+.kd-word{
+  background:var(--v5-card);border:1px solid var(--v5-line);border-left:4px solid var(--v5-line);
+  border-radius:14px;padding:11px 12px;
+}
+.kd-word[data-lv="N5"]{border-left-color:var(--jlpt-n5)}
+.kd-word[data-lv="N4"]{border-left-color:var(--jlpt-n4)}
+.kd-word[data-lv="N3"]{border-left-color:var(--jlpt-n3)}
+.kd-word[data-lv="N2"]{border-left-color:var(--jlpt-n2)}
+.kd-word[data-lv="N1"]{border-left-color:var(--jlpt-n1)}
+.kd-word-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.kd-word-jp{font-size:1.12rem;font-weight:800;color:var(--v5-ink-1);user-select:text}
+.kd-word-read{font-size:.86rem;font-weight:600;color:var(--v5-ink-2);margin-left:2px}
+.kd-word-right{display:flex;align-items:center;gap:6px}
+.kd-tts{
+  width:34px;height:34px;border-radius:999px;border:1px solid var(--v5-line);
+  background:var(--v5-elev);color:var(--v5-ink-1);font-size:.92rem;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;min-height:34px!important;
+}
+.kd-word-mean{font-size:.88rem;color:var(--v5-ink-2);margin-top:4px;line-height:1.4;user-select:text}
+.kd-word-deck{font-size:.7rem;color:var(--v5-ink-3);margin-top:3px}
+.kd-more-btn{width:100%;margin-top:10px}
+</style>
+
+
+<script id="v51-kanji-detail-js">
+/* ===== v5.1: Full-Page Kanji Detail + Kotoba Matcher + Todaii JLPT Colors ===== */
+(function(){
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s==null?'':s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const LV_ORDER = ['N5','N4','N3','N2','N1','OTHER'];
+
+  function detectLevel(obj, fallback){
+    const raw = [obj.jlpt, obj.level, obj.deck, obj.category, fallback].filter(Boolean).join(' ');
+    const m = raw.match(/\b(N[1-5])\b/i);
+    if(m) return m[1].toUpperCase();
+    const m2 = raw.match(/N([1-5])/i);
+    if(m2) return 'N' + m2[1];
+    return 'OTHER';
+  }
+
+  function normKanjiStr(s){ return String(s||'').trim(); }
+
+  /* Build full kotoba list containing kanji k */
+  function collectKotoba(k){
+    const ch = normKanjiStr(k && k.kanji);
+    if(!ch) return [];
+    const out = [];
+    const seen = new Set();
+
+    function pushItem(word, reading, romaji, meaning, lv, sourceLabel){
+      const w = String(word||'').trim();
+      if(!w || w.indexOf(ch) === -1) return;
+      const key = w + '|' + String(reading||'').trim();
+      if(seen.has(key)) return;
+      seen.add(key);
+      out.push({word:w, reading:String(reading||'').trim(), romaji:String(romaji||'').trim(), meaning:String(meaning||'').trim(), lv:lv||'OTHER', src:sourceLabel||''});
+    }
+
+    // 1. All kotoba from allQuestions (primary!)
+    if(typeof allQuestions !== 'undefined' && Array.isArray(allQuestions)){
+      for(let i=0;i<allQuestions.length;i++){
+        const q = allQuestions[i];
+        if(!q || !q.word) continue;
+        if(q.word.indexOf(ch) === -1) continue;
+        const lv = detectLevel(q, '');
+        const src = [q.deck, q.category].filter(Boolean).join(' · ');
+        pushItem(q.word, q.reading||q.hiragana||'', q.romaji||'', q.meaning||'', lv, src);
+      }
+    }
+
+    // 2. Also include k.examples if any are not yet in allQuestions
+    if(Array.isArray(k.examples)){
+      const kLv = detectLevel(k, '');
+      k.examples.forEach(ex => {
+        const w = ex.word || ex.kanji || '';
+        pushItem(w, ex.reading||'', ex.romaji||'', ex.meaning||'', detectLevel(ex, kLv), 'Contoh Kanji');
+      });
+    }
+
+    // Sort by JLPT level (N5 -> N4 -> N3 -> N2 -> N1 -> OTHER), then shorter words first
+    out.sort((a,b)=>{
+      const la = LV_ORDER.indexOf(a.lv), lb = LV_ORDER.indexOf(b.lv);
+      if(la !== lb) return la - lb;
+      return a.word.length - b.word.length;
+    });
+    return out;
+  }
+
+  let KD = {k:null, list:[], lv:'', showLimit:60, from:'kanjiSection'};
+
+  function renderKanjiDetail(){
+    const sec = $('kanjiDetailSection');
+    if(!sec || !KD.k) return;
+    const k = KD.k;
+    const kLv = detectLevel(k, '');
+    const key = 'k:' + (k.kanji||'');
+    const marked = typeof window.v5IsHard === 'function' ? window.v5IsHard(key) : false;
+    const sayText = (k.kanji||'') + (k.kunYomi ? '。' + k.kunYomi.split(/[、,\s]/)[0] : '');
+
+    // Count per JLPT level
+    const counts = {ALL: KD.list.length, N5:0, N4:0, N3:0, N2:0, N1:0, OTHER:0};
+    KD.list.forEach(item => { counts[item.lv] = (counts[item.lv]||0) + 1; });
+
+    const filtered = KD.lv ? KD.list.filter(x => x.lv === KD.lv) : KD.list;
+    const visible = filtered.slice(0, KD.showLimit);
+    const remain = filtered.length - visible.length;
+
+    let h = '<div class="kd-topbar">'
+      + '<button type="button" class="kd-back" onclick="v51CloseKanjiDetail()">← Kembali</button>'
+      + '<div style="display:flex;gap:6px;align-items:center">'
+      + (kLv!=='OTHER' ? '<span class="jlpt-badge jlpt-'+kLv+'" style="font-size:.82rem;padding:4px 10px">JLPT '+kLv+'</span>' : '')
+      + (k.strokes ? '<span class="kd-pill">'+esc(k.strokes)+' goresan</span>' : '')
+      + '</div></div>';
+
+    h += '<div class="kd-hero" data-jlpt="'+kLv+'">'
+      + '<div class="kd-glyph">'+esc(k.kanji)+'</div>'
+      + '<div class="kd-meaning">'+esc(k.meaning||'-')+'</div>'
+      + '<div class="kd-actions">'
+      + '<button type="button" class="v5-util-btn" onclick="v5Speak(\''+esc(sayText)+'\')">🔊 Audio</button>'
+      + '<button type="button" class="v5-util-btn'+(marked?' marked':'')+'" onclick="v5ToggleHard(\''+esc(key)+'\', this)">'+(marked?'★ Ditandai Sulit':'☆ Tandai Sulit')+'</button>'
+      + '</div></div>';
+
+    h += '<div class="kd-meta">'
+      + '<div class="kd-meta-row"><div class="kd-meta-lbl">On-yomi</div><div class="kd-meta-val">'+esc(k.onYomi||'—')+'</div></div>'
+      + '<div class="kd-meta-row"><div class="kd-meta-lbl">Kun-yomi</div><div class="kd-meta-val">'+esc(k.kunYomi||'—')+'</div></div>'
+      + (k.radical
+          ? '<div class="kd-meta-row"><div class="kd-meta-lbl">Radikal</div><div class="kd-meta-val"><button type="button" class="kd-rad-btn" onclick="showSection(\'bushuSection\')">漢 '+esc(k.radical)+' →</button></div></div>'
+          : '')
+      + '</div>';
+
+    // Kotoba section
+    h += '<div class="kd-kotoba-head"><h3>📚 Kotoba Memakai '+esc(k.kanji)+'</h3>'
+      + '<span class="kd-pill">'+filtered.length+' kata</span></div>';
+
+    // Level filter chips
+    h += '<div class="kd-lv-bar">'
+      + '<button type="button" class="kd-lv-chip'+(KD.lv===''?' on':'')+'" data-kd-lv="">Semua ('+counts.ALL+')</button>'
+      + LV_ORDER.filter(lv => counts[lv] > 0).map(lv =>
+          '<button type="button" class="kd-lv-chip'+(KD.lv===lv?' on':'')+'" data-kd-lv="'+lv+'">'+(lv==='OTHER'?'Lain':lv)+' ('+counts[lv]+')</button>'
+        ).join('')
+      + '</div>';
+
+    if(visible.length){
+      h += '<div class="kd-word-list">'
+        + visible.map(item => {
+            const label = item.lv==='OTHER' ? 'Lain' : item.lv;
+            return '<div class="kd-word" data-lv="'+item.lv+'">'
+              + '<div class="kd-word-top">'
+              + '<div><span class="kd-word-jp">'+esc(item.word)+'</span>'
+              + (item.reading && item.reading!==item.word ? ' <span class="kd-word-read">【'+esc(item.reading)+'】</span>' : '')
+              + '</div>'
+              + '<div class="kd-word-right">'
+              + '<span class="jlpt-badge jlpt-'+item.lv+'">'+label+'</span>'
+              + '<button type="button" class="kd-tts" title="Putar suara" onclick="v5Speak(\''+esc(item.word)+'\')">🔊</button>'
+              + '</div></div>'
+              + '<div class="kd-word-mean">'+esc(item.meaning||'-')+'</div>'
+              + (item.src ? '<div class="kd-word-deck">'+esc(item.src)+'</div>' : '')
+              + '</div>';
+          }).join('')
+        + '</div>';
+      if(remain > 0){
+        h += '<button type="button" class="g-btn alt kd-more-btn" data-kd-more="1">Tampilkan '+Math.min(remain, 100)+' kata lagi ('+remain+' tersisa)</button>';
+      }
+    } else {
+      h += '<div class="g-card" style="padding:16px;text-align:center"><div class="p-sub">'
+        + (KD.list.length ? 'Tidak ada kotoba di level ini.' : 'Belum ada kotoba lokal yang memakai kanji ini. Pastikan deck kotoba sudah di-download di Settings.')
+        + '</div></div>';
+    }
+
+    sec.innerHTML = h;
+    sec.onclick = function(e){
+      const lvBtn = e.target.closest('[data-kd-lv]');
+      if(lvBtn){
+        KD.lv = lvBtn.dataset.kdLv;
+        KD.showLimit = 60;
+        renderKanjiDetail();
+        return;
+      }
+      const more = e.target.closest('[data-kd-more]');
+      if(more){
+        KD.showLimit += 100;
+        renderKanjiDetail();
+      }
+    };
+  }
+
+  window.v51CloseKanjiDetail = function(){
+    if(typeof window.showSection === 'function'){
+      window.showSection(KD.from || 'kanjiSection');
+    }
+  };
+
+  window.openKanjiDetail = function(k, fromSec){
+    if(!k) return;
+    // Detect current visible section to return to
+    let ret = fromSec || 'kanjiSection';
+    if(!fromSec){
+      const bs = $('bushuSection');
+      if(bs && bs.style.display === 'block') ret = 'bushuSection';
+    }
+    KD = {k, list: collectKotoba(k), lv:'', showLimit:60, from:ret};
+    if(typeof closeKanjiModal === 'function'){ try{ closeKanjiModal(); }catch(e){} }
+    renderKanjiDetail();
+    if(typeof window.showSection === 'function'){
+      window.showSection('kanjiDetailSection');
+    }
+    window.scrollTo(0, 0);
+  };
+
+  /* Redirect openKanjiModal to full-page tab so nothing ever gets clipped */
+  window.openKanjiModal = function(k){
+    window.openKanjiDetail(k);
+  };
+
+  /* Ensure showSection toggles #kanjiDetailSection cleanly */
+  const _prevShow = window.showSection;
+  if(typeof _prevShow === 'function'){
+    window.showSection = function(id, h){
+      const kd = $('kanjiDetailSection');
+      if(kd) kd.style.display = 'none';
+      _prevShow(id, h);
+      if(id === 'kanjiDetailSection' && kd){
+        kd.style.display = 'block';
+        const t = document.querySelector('.header h1');
+        if(t && KD.k) t.innerHTML = esc(KD.k.kanji) + ' <small class="v5-ver-badge">Detail Kanji</small>';
+        const nav = $('gNav');
+        if(nav) nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.n==='kanji'));
+      }
+    };
+  }
+
+  /* Tag kanji cards with data-jlpt for Todaii colors */
+  function tagKanjiCards(){
+    const grid = $('kanjiGrid');
+    if(!grid) return;
+    grid.querySelectorAll('.kanji-card').forEach(card => {
+      if(card.hasAttribute('data-jlpt')) return;
+      const badge = card.querySelector('.kanji-jlpt-small');
+      if(!badge) return;
+      const m = (badge.textContent||'').match(/N[1-5]/i);
+      if(m) card.setAttribute('data-jlpt', m[0].toUpperCase());
+    });
+  }
+  const kg = $('kanjiGrid');
+  if(kg){
+    new MutationObserver(tagKanjiCards).observe(kg, {childList:true});
+    tagKanjiCards();
+  }
+})();
+</script>
+
+
+<style id="v52-upgrades">
+/* ===== v5.2: Bunpou Overhaul + Kesan/Nuansa + Persamaan Kanji + Kotoba Sync Badge ===== */
+#bunpouSection{padding-top:14px!important;padding-bottom:150px!important}
+#bunpouSection h2{margin-top:4px!important;margin-bottom:12px!important;font-size:1.25rem!important;line-height:1.3!important}
+.bp-toolbar{display:flex;gap:8px;margin-bottom:12px;align-items:stretch}
+.bp-toolbar input{flex:1;min-width:0;padding:11px 13px;font-size:.92rem;min-height:46px}
+.bp-toolbar select{flex:0 0 92px;padding:8px 10px;font-weight:800;min-height:46px}
+
+.bunpou-card{
+  background:var(--v5-card)!important;
+  border:1px solid var(--v5-line)!important;
+  border-left:4px solid var(--v5-accent)!important;
+  border-radius:var(--v5-radius)!important;
+  padding:14px!important;
+  margin-bottom:10px!important;
+  box-shadow:none!important;
+}
+.bunpou-card[data-lv="N5"]{border-left-color:var(--jlpt-n5)!important}
+.bunpou-card[data-lv="N4"]{border-left-color:var(--jlpt-n4)!important}
+.bunpou-card[data-lv="N3"]{border-left-color:var(--jlpt-n3)!important}
+.bunpou-card[data-lv="N2"]{border-left-color:var(--jlpt-n2)!important}
+.bunpou-card[data-lv="N1"]{border-left-color:var(--jlpt-n1)!important}
+.bunpou-pattern{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;
+  flex-wrap:wrap!important;font-size:1.18rem!important;font-weight:800!important;color:var(--v5-ink-1)!important;
+  margin-bottom:4px!important;
+}
+.bunpou-meaning{font-size:.95rem!important;font-weight:750!important;color:var(--v5-ink-1)!important;margin-bottom:8px!important}
+.bunpou-explanation{
+  background:var(--v5-elev)!important;border:1px solid var(--v5-line)!important;
+  border-radius:12px!important;padding:10px 12px!important;margin-top:8px!important;
+  font-size:.86rem!important;line-height:1.55!important;color:var(--v5-ink-2)!important;
+}
+.bp-nuance{
+  background:var(--v5-accent-soft)!important;
+  border:1px solid var(--v5-accent-line)!important;
+  border-radius:12px!important;padding:10px 12px!important;margin-top:8px!important;
+  font-size:.84rem!important;line-height:1.5!important;color:var(--v5-ink-1)!important;
+}
+.bp-nuance-head{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
+  margin-bottom:4px;font-size:.76rem;font-weight:800;color:var(--v5-accent);
+}
+.bp-tone-pill{
+  padding:2px 8px;border-radius:999px;background:var(--v5-card);
+  border:1px solid var(--v5-accent-line);font-size:.7rem;font-weight:750;color:var(--v5-accent);
+}
+.bp-ex-row{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:8px;
+  padding:8px 10px;border-radius:10px;background:var(--v5-elev);border:1px solid var(--v5-line);
+  margin-top:6px;
+}
+
+/* Kanji Kotoba Sync Count Badge on Kanji Grid Cards */
+.k-kotoba-cnt{
+  margin-top:3px;font-size:.62rem;font-weight:700;color:var(--v5-accent);
+  font-variant-numeric:tabular-nums;
+}
+
+/* Persamaan Kanji Box inside Kanji Detail */
+.kd-sim-box{
+  background:var(--v5-card);border:1px solid var(--v5-line);
+  border-radius:var(--v5-radius);padding:12px 14px;margin-bottom:14px;
+}
+.kd-sim-title{font-size:.94rem;font-weight:800;color:var(--v5-ink-1);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.kd-sim-sub{font-size:.74rem;font-weight:700;color:var(--v5-ink-2);margin:8px 0 5px}
+.kd-sim-hint{font-size:.74rem;color:var(--v5-ink-3);margin-bottom:6px;line-height:1.4}
+.kd-sim-row{display:flex;flex-wrap:wrap;gap:6px}
+.kd-sim-chip{
+  display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:11px;
+  background:var(--v5-elev);border:1px solid var(--v5-line);color:var(--v5-ink-1);
+  font-size:.82rem;font-weight:700;cursor:pointer;min-height:40px;
+}
+.kd-sim-chip b{font-size:1.25rem;line-height:1}
+.kd-sim-chip span{font-size:.72rem;color:var(--v5-ink-2)}
+</style>
+
+
+<script id="v52-upgrade-js">
+/* ===== v5.2: Auto Kotoba->Kanji Index + Persamaan Kanji + Bunpou Kesan & Nuansa ===== */
+(function(){
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s==null?'':s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+  /* Built-in offline nuance & similar kanji (can also auto-load from GitHub JSON!) */
+  let NUANCE_LIST = [{"pattern": "～わけだ", "level": "N3", "tone": "Lisan & Netral", "kesan": "Aha / Pantas saja", "nuance": "Menyimpulkan sesuatu secara logis dari fakta yang baru diketahui. Ada kesan lega atau sadar ('oh, ternyata itu sebabnya'). Berbeda dengan ～はずだ yang lebih menekankan ekspektasi."}, {"pattern": "～わけではない", "level": "N3", "tone": "Netral / Sopan", "kesan": "Bukan berarti", "nuance": "Melunakkan penyangkalan (parsial). Terdengar lebih halus dan diplomatis daripada menolak mentah-mentah."}, {"pattern": "～はずだ", "level": "N4", "tone": "Netral", "kesan": "Seharusnya / Yakin", "nuance": "Keyakinan pembicara berdasarkan alasan atau jadwal yang kuat. Bisa memberi kesan sedikit kaget jika kenyataan tidak sesuai."}, {"pattern": "～べきだ", "level": "N3", "tone": "Tegas / Formal", "kesan": "Sebaiknya / Wajib moral", "nuance": "Saran kuat bernuansa moral atau tanggung jawab. Terdengar menggurui jika dipakai langsung ke atasan."}, {"pattern": "～てしまう", "level": "N4", "tone": "Lisan & Netral", "kesan": "Tuntas / Tidak sengaja", "nuance": "Dua nuansa: (1) menyelesaikan sampai habis, (2) penyesalan/ketidaksengajaan ('terlanjur/waduh'). Dalam obrolan santai sering disingkat ～ちゃう / ～じゃう."}, {"pattern": "～ようにする", "level": "N4", "tone": "Netral / Sopan", "kesan": "Berusaha membiasakan", "nuance": "Fokus pada usaha bertahap dan kebiasaan jangka panjang, bukan satu kali aksi instan."}, {"pattern": "～ことになる", "level": "N4", "tone": "Sopan / Tidak langsung", "kesan": "Diputuskan / Jadi begini", "nuance": "Keputusan berasal dari luar diri pembicara (aturan, keadaan, pihak lain). Memberi kesan rendah hati dan tidak memaksakan kehendak."}, {"pattern": "～ことにする", "level": "N4", "tone": "Netral", "kesan": "Memutuskan sendiri", "nuance": "Keputusan sadar langsung dari keinginan pembicara sendiri."}, {"pattern": "～らしい", "level": "N4", "tone": "Lisan / Netral", "kesan": "Kabarnya / Khas", "nuance": "Dugaan berdasarkan informasi tidak langsung (dengar dari orang/berita), bukan tebakan subjektif. Jika menempel pada kata benda, memberi kesan 'ciri khas sejati'."}, {"pattern": "～そうだ", "level": "N4", "tone": "Netral", "kesan": "Kelihatannya / Katanya", "nuance": "Dugaan visual langsung (sebentar lagi terjadi) saat menempel pada stem kata kerja, atau menyampaikan kutipan berita saat menempel pada bentuk biasa."}, {"pattern": "～みたい", "level": "N4", "tone": "Santai / Lisan", "kesan": "Sepertinya / Mirip", "nuance": "Versi kasual dari ～ようだ. Terdengar akrab untuk percakapan sehari-hari dengan teman, hindari di laporan resmi."}, {"pattern": "～っぽい", "level": "N3", "tone": "Kasual / Akrab", "kesan": "Agak / Mudah / Kekanakan", "nuance": "Sering bernuansa sedikit kurang ideal atau penilaian subjektif santai (mis. 子供っぽい = kekanakan, 怒りっぽい = gampang marah)."}, {"pattern": "～ながら", "level": "N4", "tone": "Netral", "kesan": "Sambil (aksi utama di belakang)", "nuance": "Dua aksi dilakukan bersamaan oleh subjek yang sama; aksi setelah ながら adalah fokus utamanya."}, {"pattern": "～のに", "level": "N4", "tone": "Emosional / Lisan", "kesan": "Padahal (kecewa/heran)", "nuance": "Menunjukkan pertentangan yang disertai emosi kaget, kesal, atau tidak puas. Jangan dipakai untuk menyatakan fakta netral tanpa emosi."}, {"pattern": "～ので", "level": "N4", "tone": "Sopan / Objektif", "kesan": "Karena (halus)", "nuance": "Alasan terasa lebih lembut, objektif, dan sopan dibanding ～から. Aman untuk situasi kantor atau meminta maaf."}, {"pattern": "～から", "level": "N5", "tone": "Santai & Netral", "kesan": "Karena (langsung)", "nuance": "Lebih subjektif dan langsung; cocok untuk alasan pribadi, opini, atau ajakan."}, {"pattern": "～てもいい", "level": "N5", "tone": "Netral", "kesan": "Boleh", "nuance": "Izin santai–netral. Untuk atasan/situasi formal gunakan ～てもよろしいですか."}, {"pattern": "～てはいけない", "level": "N5", "tone": "Tegas / Aturan", "kesan": "Tidak boleh / Dilarang", "nuance": "Larangan tegas bernuansa aturan. Untuk obrolan akrab biasanya disingkat ～ちゃダメ."}, {"pattern": "～てみる", "level": "N4", "tone": "Ramah / Lisan", "kesan": "Mencoba", "nuance": "Nada ringan dan penasaran — mencoba sesuatu untuk melihat hasilnya seperti apa."}, {"pattern": "～ておく", "level": "N4", "tone": "Netral / Praktis", "kesan": "Persiapan sebelumnya", "nuance": "Melakukan sesuatu lebih awal demi kemudahan nanti (atau membiarkan kondisi tetap apa adanya). Kasual: ～とく."}, {"pattern": "～てくる", "level": "N4", "tone": "Netral", "kesan": "Mendekat / Mulai terasa", "nuance": "Gerakan mendekat ke pembicara atau perubahan keadaan dari masa lalu hingga sekarang."}, {"pattern": "～ていく", "level": "N4", "tone": "Netral", "kesan": "Menjauh / Terus berlanjut", "nuance": "Gerakan menjauh dari pembicara atau proses yang berlanjut ke masa depan."}, {"pattern": "～てもらう", "level": "N4", "tone": "Netral / Bersyukur", "kesan": "Menerima bantuan", "nuance": "Menekankan bahwa pembicara merasa terbantu atau berterima kasih atas tindakan orang lain."}, {"pattern": "～てくれる", "level": "N4", "tone": "Hangat / Berterima kasih", "kesan": "Orang lain berbaik hati", "nuance": "Menyoroti kebaikan hati si pemberi aksi kepada kita."}, {"pattern": "～てあげる", "level": "N4", "tone": "Hati-hati / Akrab", "kesan": "Memberi bantuan", "nuance": "Bisa terdengar sombong/merasa berjasa jika diucapkan langsung ke orang yang lebih tua atau atasan."}, {"pattern": "～ばかり", "level": "N3", "tone": "Lisan / Kritis", "kesan": "Melulu / Baru saja", "nuance": "Jika dipakai pada kebiasaan, sering bernuansa keluhan ('itu-itu saja terus!')."}, {"pattern": "～おかげで", "level": "N3", "tone": "Positif / Bersyukur", "kesan": "Berkat", "nuance": "Penyebab untuk hasil yang baik/menguntungkan. Kebalikannya adalah ～せいで (gara-gara)."}, {"pattern": "～せいで", "level": "N3", "tone": "Negatif / Menyalahkan", "kesan": "Gara-gara", "nuance": "Penyebab untuk hasil buruk; nada agak menyalahkan atau mengeluh."}, {"pattern": "～うちに", "level": "N3", "tone": "Netral", "kesan": "Selagi sempat / Tanpa sadar", "nuance": "Kesempatan yang terbatas sebelum situasi berubah ('mumpung masih...')."}, {"pattern": "～ざるを得ない", "level": "N2", "tone": "Formal / Tulisan", "kesan": "Terpaksa harus", "nuance": "Nuansa berat dan enggan, tetapi tidak ada pilihan lain."}];
+  let SIM_GROUPS = [{"group": "待持特時詩", "hint": "Sama-sama punya 寺 (kuil); perhatikan radikal kiri!"}, {"group": "右左石", "hint": "Cek arah goresan pertama dan kotak 口 di dalam."}, {"group": "大太犬天夫", "hint": "Beda satu titik atau satu garis di atas/bawah."}, {"group": "人入八", "hint": "Bentuk atap/kaki mirip; perhatikan mana yang lebih panjang."}, {"group": "日目白自百", "hint": "Jumlah garis horizontal di dalam kotak berbeda."}, {"group": "未末本木", "hint": "Panjang garis atas vs bawah (未 pendek atas, 末 panjang atas)."}, {"group": "牛午千干", "hint": "Perhatikan apakah garis tengah menembus ke atas."}, {"group": "士土工王玉", "hint": "Bandingkan panjang garis atas dan bawah."}, {"group": "貝見頁", "hint": "Bagian bawah kerang/mata/kepala hampir sama."}, {"group": "鳥烏島鳴", "hint": "烏 (gagak) kehilangan 1 garis 'mata' dibanding 鳥 (burung)."}, {"group": "問間聞開閉", "hint": "Semua memakai gerbang 門; fokus pada isi di tengah."}, {"group": "力刀万方", "hint": "Perhatikan ujung garis yang menembus ke atas."}, {"group": "田由甲申", "hint": "Posisi tiang vertikal yang menembus kotak."}, {"group": "晴清情精請", "hint": "Keluarga 青 (sei/shō); radikal kiri menentukan makna."}, {"group": "買売読続", "hint": "Bentuk bagian atas mirip; bedakan beli/jual/baca/lanjut."}, {"group": "運連軍車", "hint": "Semua memakai 車 (kendaraan/roda)."}, {"group": "休体", "hint": "Orang + pohon = istirahat; orang + akar = tubuh."}, {"group": "近遠違", "hint": "Semua memakai 辶 (jalan); fokus pada komponen dalam."}, {"group": "飲飯館", "hint": "Semua memakai 食 (makan/makanan)."}, {"group": "銀行往", "hint": "Radikal 彳 (langkah kaki) sering muncul di kata gerak."}, {"group": "語話記計読", "hint": "Keluarga 言 (bicara/kata) di sebelah kiri."}, {"group": "海毎母", "hint": "Mirip di bagian kanan; cek jumlah titik & garis."}, {"group": "茶薬草花", "hint": "Semua memakai 艹 (tanaman/rumput) di atas."}, {"group": "校交絞効", "hint": "Berbagi fonetik 交 (kō)."}, {"group": "線泉原", "hint": "Komponen 白+水 sering berhubungan dengan air/sumber."}, {"group": "微徴", "hint": "Bagian tengah bawah berbeda (几 vs 王)."}, {"group": "壁璧", "hint": "Dinding memakai tanah (土), permata memakai raja (玉)."}, {"group": "末未朱", "hint": "Hati-hati saat membaca 未来 (masa depan) vs 週末 (akhir pekan)."}, {"group": "今令冷", "hint": "Titik di bawah atap membedakan 今 (sekarang) vs 令 (perintah)."}, {"group": "鳴鶏鴨", "hint": "Semua punya 鳥 (burung)."}];
+
+  /* Try gentle background refresh from Alice-Vb/--update GitHub repo (non-blocking) */
+  const GH_BASE = 'https://raw.githubusercontent.com/Alice-Vb/--update/main/';
+  function tryFetchGitHubExtras(){
+    try{
+      fetch(GH_BASE + 'bunpou_nuance.json').then(r=>r.ok?r.json():null).then(d=>{
+        if(d && Array.isArray(d.items) && d.items.length){
+          NUANCE_LIST = d.items;
+          if($('bunpouSection') && $('bunpouSection').style.display==='block' && typeof window.renderBunpou==='function') window.renderBunpou();
+        }
+      }).catch(()=>{});
+      fetch(GH_BASE + 'kanji_similar.json').then(r=>r.ok?r.json():null).then(d=>{
+        if(d && Array.isArray(d.groups) && d.groups.length){ SIM_GROUPS = d.groups; }
+      }).catch(()=>{});
+    }catch(e){}
+  }
+  setTimeout(tryFetchGitHubExtras, 1800);
+
+  /* ---------- 1. Auto Kotoba -> Kanji Indexer ---------- */
+  let KOTOBA_COUNT_MAP = Object.create(null);
+  const KANJI_RE = /[\u4E00-\u9FFF\u3400-\u4DBF]/g;
+
+  window.v52BuildKotobaIndex = function(){
+    const map = Object.create(null);
+    if(typeof allQuestions !== 'undefined' && Array.isArray(allQuestions)){
+      const seenPerKanji = Object.create(null);
+      for(let i=0;i<allQuestions.length;i++){
+        const q = allQuestions[i];
+        if(!q || !q.word) continue;
+        const hits = q.word.match(KANJI_RE);
+        if(!hits) continue;
+        const uniq = new Set(hits);
+        uniq.forEach(ch => {
+          if(!seenPerKanji[ch]) seenPerKanji[ch] = new Set();
+          if(!seenPerKanji[ch].has(q.word)){
+            seenPerKanji[ch].add(q.word);
+            map[ch] = (map[ch]||0) + 1;
+          }
+        });
+      }
+    }
+    KOTOBA_COUNT_MAP = map;
+    decorateKanjiGridCounts();
+  };
+
+  function decorateKanjiGridCounts(){
+    const grid = $('kanjiGrid');
+    if(!grid) return;
+    grid.querySelectorAll('.kanji-card').forEach(card => {
+      const chEl = card.querySelector('.kanji-char,.kanji-glyph') || card.firstElementChild;
+      const ch = chEl ? (chEl.textContent||'').trim() : '';
+      if(!ch || ch.length > 2) return;
+      const cnt = KOTOBA_COUNT_MAP[ch] || 0;
+      let badge = card.querySelector('.k-kotoba-cnt');
+      if(cnt > 0){
+        if(!badge){
+          badge = document.createElement('div');
+          badge.className = 'k-kotoba-cnt';
+          card.appendChild(badge);
+        }
+        badge.textContent = cnt + ' kata';
+      } else if(badge){
+        badge.remove();
+      }
+    });
+  }
+
+  /* Add Sync button in Kanji Section */
+  function injectKanjiSyncBar(){
+    const ks = $('kanjiSection');
+    if(!ks || $('v52SyncBtn')) return;
+    const btn = document.createElement('button');
+    btn.id = 'v52SyncBtn';
+    btn.type = 'button';
+    btn.className = 'g-btn alt';
+    btn.style.cssText = 'width:100%;margin:0 0 10px';
+    btn.textContent = '🔄 Sinkronkan Semua Kotoba Flashcard ke Kanji';
+    btn.onclick = () => {
+      window.v52BuildKotobaIndex();
+      const total = typeof allQuestions!=='undefined' ? allQuestions.length : 0;
+      if(typeof showAppToast==='function') showAppToast('Tersinkron! '+total+' kotoba dianalisis untuk Kanji.');
+    };
+    const radBtn = $('v5KanjiRadBtn');
+    if(radBtn && radBtn.parentNode) radBtn.parentNode.insertBefore(btn, radBtn.nextSibling);
+  }
+
+  /* Hook saveData / persist functions so newly added kotoba auto-indexes */
+  ['saveData','persistData','saveAllData'].forEach(fn => {
+    if(typeof window[fn] === 'function'){
+      const orig = window[fn];
+      window[fn] = function(){
+        const res = orig.apply(this, arguments);
+        try{ window.v52BuildKotobaIndex(); }catch(e){}
+        return res;
+      };
+    }
+  });
+
+  /* ---------- 2. Persamaan Kanji Finder ---------- */
+  function splitMeaningTokens(m){
+    return String(m||'').toLowerCase().split(/[;,\/()]+/).map(x=>x.trim()).filter(x=>x.length>=3);
+  }
+  function splitOnTokens(on){
+    return String(on||'').split(/[、,\s]+/).map(x=>x.trim()).filter(Boolean);
+  }
+
+  function buildSimilarKanjiHtml(k){
+    const ch = String(k.kanji||'').trim();
+    if(!ch) return '';
+    const hasKD = typeof kanjiData !== 'undefined' && Array.isArray(kanjiData) && kanjiData.length;
+    const byChar = ch2 => hasKD ? kanjiData.find(x=>x.kanji===ch2) : null;
+
+    // A. Bentuk Mirip (curated)
+    const lookGroups = SIM_GROUPS.filter(g => g.group && g.group.indexOf(ch) >= 0);
+    const lookChars = [];
+    const lookSeen = new Set([ch]);
+    const hints = [];
+    lookGroups.forEach(g => {
+      if(g.hint) hints.push(g.hint);
+      for(const c of g.group){
+        if(!lookSeen.has(c)){ lookSeen.add(c); lookChars.push(c); }
+      }
+    });
+
+    // B. Sama Arti
+    const myMean = new Set(splitMeaningTokens(k.meaning));
+    const sameMean = [];
+    if(hasKD && myMean.size){
+      for(const other of kanjiData){
+        if(other.kanji === ch) continue;
+        const toks = splitMeaningTokens(other.meaning);
+        if(toks.some(t => myMean.has(t))){
+          sameMean.push(other);
+          if(sameMean.length >= 12) break;
+        }
+      }
+    }
+
+    // C. Sama On-yomi
+    const myOn = new Set(splitOnTokens(k.onYomi));
+    const sameOn = [];
+    if(hasKD && myOn.size){
+      for(const other of kanjiData){
+        if(other.kanji === ch) continue;
+        const toks = splitOnTokens(other.onYomi);
+        if(toks.some(t => myOn.has(t))){
+          sameOn.push(other);
+          if(sameOn.length >= 12) break;
+        }
+      }
+    }
+
+    if(!lookChars.length && !sameMean.length && !sameOn.length) return '';
+
+    const chipFor = (c, infoObj) => {
+      const obj = infoObj || byChar(c);
+      const shortM = obj && obj.meaning ? obj.meaning.split(/[;,]/)[0].trim() : '';
+      return '<button type="button" class="kd-sim-chip" data-sim-k="'+esc(c)+'"><b>'+esc(c)+'</b>'+(shortM?'<span>'+esc(shortM)+'</span>':'')+'</button>';
+    };
+
+    let h = '<div class="kd-sim-box"><div class="kd-sim-title">🔀 Persamaan &amp; Kanji Mirip</div>';
+    if(lookChars.length){
+      h += '<div class="kd-sim-sub">Bentuk Mirip (sering tertukar)</div>';
+      if(hints.length) h += '<div class="kd-sim-hint">'+esc(hints[0])+'</div>';
+      h += '<div class="kd-sim-row">'+lookChars.map(c=>chipFor(c,null)).join('')+'</div>';
+    }
+    if(sameMean.length){
+      h += '<div class="kd-sim-sub">Sama / Mirip Arti</div>';
+      h += '<div class="kd-sim-row">'+sameMean.map(o=>chipFor(o.kanji,o)).join('')+'</div>';
+    }
+    if(sameOn.length){
+      h += '<div class="kd-sim-sub">Sama On-yomi (homofon)</div>';
+      h += '<div class="kd-sim-row">'+sameOn.map(o=>chipFor(o.kanji,o)).join('')+'</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  /* Inject Persamaan Kanji right into #kanjiDetailSection after opening */
+  const _origOpenKD = window.openKanjiDetail;
+  if(typeof _origOpenKD === 'function'){
+    window.openKanjiDetail = function(k, fromSec){
+      _origOpenKD(k, fromSec);
+      const sec = $('kanjiDetailSection');
+      if(!sec || !k) return;
+      const simHtml = buildSimilarKanjiHtml(k);
+      if(!simHtml) return;
+      const meta = sec.querySelector('.kd-meta');
+      if(meta){
+        const wrap = document.createElement('div');
+        wrap.innerHTML = simHtml;
+        meta.parentNode.insertBefore(wrap.firstElementChild, meta.nextSibling);
+      }
+      sec.addEventListener('click', function onSimClick(e){
+        const btn = e.target.closest('[data-sim-k]');
+        if(!btn) return;
+        const c = btn.dataset.simK;
+        const found = (typeof kanjiData!=='undefined' && Array.isArray(kanjiData)) ? kanjiData.find(x=>x.kanji===c) : null;
+        if(found) window.openKanjiDetail(found, fromSec||'kanjiSection');
+        else if(typeof showAppToast==='function') showAppToast('Kanji '+c+' belum ada di koleksi lokal.');
+      });
+    };
+  }
+
+  /* ---------- 3. Bunpou Overhaul + Kesan & Nuansa ---------- */
+  function findNuance(pattern, explanation){
+    const p = String(pattern||'').replace(/^[~～\s]+/, '').trim();
+    if(!p) return null;
+    for(const item of NUANCE_LIST){
+      const ip = String(item.pattern||'').replace(/^[~～\s]+/, '').trim();
+      if(ip === p || (p && ip && (p.indexOf(ip)>=0 || ip.indexOf(p)>=0))) return item;
+    }
+    // Smart tone detection fallback from explanation text
+    const ex = String(explanation||'').toLowerCase();
+    let tone = 'Netral';
+    if(/formal|tulisan|resmi|berita/.test(ex)) tone = 'Formal / Tulisan';
+    else if(/kasual|santai|akrab|percakapan|lisan|gaul/.test(ex)) tone = 'Santai / Lisan';
+    else if(/sopan|halus|hormat/.test(ex)) tone = 'Sopan';
+    let kesan = 'Nuansa Pemakaian';
+    if(/menyesal|tidak sengaja|terlanjur|buruk|negatif|keluhan/.test(ex)) kesan = 'Nuansa Negatif / Penyesalan';
+    else if(/bersyukur|positif|menguntungkan|untung/.test(ex)) kesan = 'Nuansa Positif';
+    else if(/kesimpulan|logis|pantas|berarti/.test(ex)) kesan = 'Kesimpulan Logis';
+    else if(/kabar|dengar|katanya|konon/.test(ex)) kesan = 'Informasi Tidak Langsung';
+    else if(/wajib|harus|larangan|dilarang/.test(ex)) kesan = 'Kewajiban / Larangan';
+    if(kesan === 'Nuansa Pemakaian' && tone === 'Netral') return null;
+    return {tone, kesan, nuance:'Perhatikan konteks dan tingkat kesopanan saat memakai pola ini dalam kalimat.'};
+  }
+
+  window.renderBunpou = function(){
+    const list = $('bunpouList');
+    if(!list || typeof bunpouData === 'undefined') return;
+    const query = ($('bunpouSearch')?.value || '').toLowerCase();
+    const lvFilter = $('bunpouLevelFilter')?.value || '';
+
+    const filtered = bunpouData.filter(b => {
+      if(lvFilter && b.level !== lvFilter) return false;
+      if(!query) return true;
+      return (String(b.pattern||'')+' '+String(b.meaning||'')+' '+String(b.explanation||'')+' '+String(b.nuance||b.kesan||'')).toLowerCase().indexOf(query)>=0;
+    });
+
+    if(!filtered.length){
+      list.innerHTML = '<p class="empty-state">Tidak ada pola bunpou yang cocok.</p>';
+      return;
+    }
+
+    const renderOne = b => {
+      const card = document.createElement('div');
+      card.className = 'bunpou-card';
+      const lv = String(b.level||'').toUpperCase();
+      const lvKey = /^N[1-5]$/.test(lv) ? lv : 'OTHER';
+      card.setAttribute('data-lv', lvKey);
+
+      const badge = b.level ? '<span class="jlpt-badge jlpt-'+lvKey+'">'+esc(b.level)+'</span>' : '';
+      const nu = (b.nuance || b.kesan)
+        ? {kesan: b.kesan||'Kesan & Nuansa', tone: b.tone||'Catatan', nuance: b.nuance||''}
+        : findNuance(b.pattern, b.explanation);
+
+      const nuanceHtml = nu
+        ? '<div class="bp-nuance">'
+          + '<div class="bp-nuance-head"><span>💭 '+esc(nu.kesan)+'</span>'
+          + (nu.tone?'<span class="bp-tone-pill">'+esc(nu.tone)+'</span>':'')+'</div>'
+          + (nu.nuance?'<div>'+esc(nu.nuance)+'</div>':'')
+          + '</div>'
+        : '';
+
+      const exList = (Array.isArray(b.examples)&&b.examples.length) ? b.examples : (b.example?[{ja:b.example, furigana:b.exampleReading, en:b.exampleMeaning}]:[]);
+      const exHtml = exList.length
+        ? '<div style="margin-top:8px">'+exList.slice(0,3).map(ex => {
+            const jp = ex.ja || ex.jp || ex.word || '';
+            const idm = ex.id || ex.en || ex.meaning || '';
+            return '<div class="bp-ex-row"><div style="flex:1;min-width:0">'
+              + '<div style="font-weight:700;color:var(--v5-ink-1);font-size:.92rem">'+esc(jp)+'</div>'
+              + (idm?'<div style="font-size:.78rem;color:var(--v5-ink-2);margin-top:2px">'+esc(idm)+'</div>':'')
+              + '</div>'
+              + (jp?'<button type="button" class="kd-tts" data-say="'+esc(jp)+'" onclick="v5Speak(this.dataset.say)">🔊</button>':'')
+              + '</div>';
+          }).join('')+'</div>'
+        : '';
+
+      card.innerHTML = ''
+        + '<div class="bunpou-pattern"><span>'+esc(b.pattern)+'</span>'+badge+'</div>'
+        + '<div class="bunpou-meaning">'+esc(b.meaning)+'</div>'
+        + (b.formation?'<div class="bunpou-explanation"><strong>Formation:</strong> '+esc(b.formation)+'</div>':'')
+        + (b.explanation?'<div class="bunpou-explanation">'+esc(b.explanation)+'</div>':'')
+        + nuanceHtml
+        + exHtml;
+      return card;
+    };
+
+    list.innerHTML = '';
+    if(typeof renderChunked === 'function') renderChunked(list, filtered, renderOne);
+    else filtered.forEach(b => list.appendChild(renderOne(b)));
+  };
+
+  /* Boot hooks */
+  const _prevShow52 = window.showSection;
+  if(typeof _prevShow52 === 'function'){
+    window.showSection = function(id, h){
+      _prevShow52(id, h);
+      if(id === 'kanjiSection'){
+        injectKanjiSyncBar();
+        window.v52BuildKotobaIndex();
+      } else if(id === 'bunpouSection'){
+        window.renderBunpou();
+      }
+    };
+  }
+
+  const kg = $('kanjiGrid');
+  if(kg){ new MutationObserver(decorateKanjiGridCounts).observe(kg, {childList:true}); }
+
+  function boot52(){
+    injectKanjiSyncBar();
+    window.v52BuildKotobaIndex();
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot52);
+  else boot52();
+})();
+</script>
+
+
+<style id="v53-fixes">
+/* ===== v5.3: Fix Semua chip contrast in Light Mode + Diagnostic Hint ===== */
+.kd-lv-chip.on{
+  background:var(--v5-accent,#5b6ef5)!important;
+  color:#ffffff!important;
+  border-color:transparent!important;
+}
+.kd-lv-chip[data-lv="ALL"].on{background:#4f46e5!important;color:#fff!important}
+.kd-lv-chip[data-lv="N5"].on{background:#16a34a!important;color:#fff!important}
+.kd-lv-chip[data-lv="N4"].on{background:#0284c7!important;color:#fff!important}
+.kd-lv-chip[data-lv="N3"].on{background:#7c3aed!important;color:#fff!important}
+.kd-lv-chip[data-lv="N2"].on{background:#d97706!important;color:#fff!important}
+.kd-lv-chip[data-lv="N1"].on{background:#dc2626!important;color:#fff!important}
+.kd-lv-chip[data-lv="OTHER"].on{background:#64748b!important;color:#fff!important}
+.kd-lv-chip:not(.on){
+  background:var(--v5-elev,#eef1f8)!important;
+  color:var(--v5-ink-1,#141722)!important;
+}
+.kd-diag{
+  margin-top:8px;padding:10px 12px;border-radius:12px;
+  background:rgba(217,119,6,.12);border:1px solid rgba(217,119,6,.35);
+  color:var(--v5-ink-1);font-size:.78rem;line-height:1.45;
+}
+</style>
+
+
+<script id="v53-fixes-js">
+/* ===== v5.3: Multi-source Kotoba->Kanji Finder + Offline localStorage Cache for GitHub JSONs ===== */
+(function(){
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s==null?'':s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const LV_ORDER = ['N5','N4','N3','N2','N1','OTHER'];
+
+  /* Cache full bunpou_nuance.json & kanji_similar.json in localStorage for 100% offline */
+  const GH_BASE = 'https://raw.githubusercontent.com/Alice-Vb/--update/main/';
+  function syncExtrasToCache(){
+    try{
+      fetch(GH_BASE + 'bunpou_nuance.json', {cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+        if(d && Array.isArray(d.items) && d.items.length){
+          localStorage.setItem('nihongoNuanceCache', JSON.stringify(d.items));
+        }
+      }).catch(()=>{});
+      fetch(GH_BASE + 'kanji_similar.json', {cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+        if(d && Array.isArray(d.groups) && d.groups.length){
+          localStorage.setItem('nihongoSimCache', JSON.stringify(d.groups));
+        }
+      }).catch(()=>{});
+    }catch(e){}
+  }
+  setTimeout(syncExtrasToCache, 1200);
+
+  function getAllKotobaPool(){
+    let pool = [];
+    if(typeof allQuestions !== 'undefined' && Array.isArray(allQuestions) && allQuestions.length){
+      pool = allQuestions;
+    } else {
+      try{
+        const raw = localStorage.getItem('vocabQuizDecks');
+        if(raw){
+          const parsed = JSON.parse(raw);
+          if(Array.isArray(parsed)) pool = parsed;
+        }
+      }catch(e){}
+    }
+    return pool;
+  }
+
+  function extractWord(q){
+    return String(q.word || q.kanji || q.japanese || q.term || q.front || q.vocab || q.expression || '').trim();
+  }
+  function extractReading(q){
+    return String(q.reading || q.hiragana || q.kana || q.furigana || '').trim();
+  }
+  function extractMeaning(q){
+    return String(q.meaning || q.translation || q.indonesian || q.en || q.back || '').trim();
+  }
+  function detectLv(obj, fallback){
+    const raw = [obj.jlpt, obj.level, obj.deck, obj.category, fallback].filter(Boolean).join(' ');
+    const m = raw.match(/\b(N[1-5])\b/i) || raw.match(/N([1-5])/i);
+    if(m) return m[0].length===2 ? m[0].toUpperCase() : ('N'+m[1]);
+    return 'OTHER';
+  }
+
+  /* Patch openKanjiDetail to show ALL kotoba across multiple field names + clear diagnostic if localStorage empty */
+  const _prevKD = window.openKanjiDetail;
+  window.openKanjiDetail = function(k, fromSec){
+    if(typeof _prevKD === 'function') _prevKD(k, fromSec);
+    const sec = $('kanjiDetailSection');
+    if(!sec || !k) return;
+    const ch = String(k.kanji||'').trim();
+    const pool = getAllKotobaPool();
+
+    // Collect every matching kotoba cleanly
+    const matches = [];
+    const seen = new Set();
+    const pushM = (word, reading, meaning, lv, src) => {
+      const w = String(word||'').trim();
+      if(!w || w.indexOf(ch)===-1) return;
+      const key = w + '|' + String(reading||'').trim();
+      if(seen.has(key)) return;
+      seen.add(key);
+      matches.push({word:w, reading:String(reading||'').trim(), meaning:String(meaning||'').trim(), lv:lv||'OTHER', src:src||''});
+    };
+
+    for(let i=0;i<pool.length;i++){
+      const q = pool[i];
+      if(!q) continue;
+      const w = extractWord(q);
+      if(!w || w.indexOf(ch)===-1) continue;
+      pushM(w, extractReading(q), extractMeaning(q), detectLv(q,''), [q.deck, q.category].filter(Boolean).join(' · '));
+    }
+    if(Array.isArray(k.examples)){
+      const kLv = detectLv(k,'');
+      k.examples.forEach(ex => pushM(ex.word||ex.kanji||'', ex.reading||'', ex.meaning||'', detectLv(ex,kLv), 'Contoh Kanji'));
+    }
+
+    matches.sort((a,b)=>{
+      const la = LV_ORDER.indexOf(a.lv), lb = LV_ORDER.indexOf(b.lv);
+      if(la !== lb) return la - lb;
+      return a.word.length - b.word.length;
+    });
+
+    // Replace kotoba block inside kanjiDetailSection cleanly with fixed ALL chip + diagnostic
+    const head = sec.querySelector('.kd-kotoba-head');
+    if(!head) return;
+    const parent = head.parentNode;
+    // Remove old lv-bar, word-list, more-btn, diag
+    ['.kd-lv-bar','.kd-word-list','.kd-more-btn','.kd-diag'].forEach(sel=>{
+      sec.querySelectorAll(sel).forEach(el=>el.remove());
+    });
+
+    let activeLv = 'ALL';
+    let showLim = 60;
+
+    function drawList(){
+      ['.kd-lv-bar','.kd-word-list','.kd-more-btn','.kd-diag'].forEach(sel=>{
+        sec.querySelectorAll(sel).forEach(el=>el.remove());
+      });
+      const counts = {ALL:matches.length, N5:0, N4:0, N3:0, N2:0, N1:0, OTHER:0};
+      matches.forEach(x=>{ counts[x.lv] = (counts[x.lv]||0)+1; });
+      const filtered = activeLv==='ALL' ? matches : matches.filter(x=>x.lv===activeLv);
+      const vis = filtered.slice(0, showLim);
+      const rem = filtered.length - vis.length;
+
+      const pill = head.querySelector('.kd-pill');
+      if(pill) pill.textContent = filtered.length + ' kata';
+
+      const wrap = document.createElement('div');
+      let html = '<div class="kd-lv-bar">'
+        + '<button type="button" class="kd-lv-chip'+(activeLv==='ALL'?' on':'')+'" data-v53lv="ALL">Semua ('+counts.ALL+')</button>'
+        + LV_ORDER.filter(lv=>counts[lv]>0).map(lv=>
+            '<button type="button" class="kd-lv-chip'+(activeLv===lv?' on':'')+'" data-v53lv="'+lv+'">'+(lv==='OTHER'?'Lain':lv)+' ('+counts[lv]+')</button>'
+          ).join('')
+        + '</div>';
+
+      if(pool.length === 0){
+        html += '<div class="kd-diag"><b>Info:</b> Database kotoba lokal (<code>vocabQuizDecks</code>) masih <b>0 kata</b> di browser/viewer ini, jadi hanya menampilkan contoh bawaan kanji. Buka <b>Menu → Settings → Import/Download Deck</b> (atau pastikan dibuka di browser/APK yang sama tempat kotoba disimpan).</div>';
+      }
+
+      if(vis.length){
+        html += '<div class="kd-word-list">'
+          + vis.map(it=>{
+              const label = it.lv==='OTHER' ? 'Lain' : it.lv;
+              return '<div class="kd-word" data-lv="'+it.lv+'">'
+                + '<div class="kd-word-top"><div><span class="kd-word-jp">'+esc(it.word)+'</span>'
+                + (it.reading && it.reading!==it.word ? ' <span class="kd-word-read">【'+esc(it.reading)+'】</span>' : '')
+                + '</div><div class="kd-word-right">'
+                + '<span class="jlpt-badge jlpt-'+it.lv+'">'+label+'</span>'
+                + '<button type="button" class="kd-tts" data-say="'+esc(it.word)+'" onclick="v5Speak(this.dataset.say)">🔊</button>'
+                + '</div></div>'
+                + '<div class="kd-word-mean">'+esc(it.meaning||'-')+'</div>'
+                + (it.src ? '<div class="kd-word-deck">'+esc(it.src)+'</div>' : '')
+                + '</div>';
+            }).join('')
+          + '</div>';
+        if(rem > 0){
+          html += '<button type="button" class="g-btn alt kd-more-btn" data-v53more="1">Tampilkan '+Math.min(rem,100)+' kata lagi ('+rem+' tersisa)</button>';
+        }
+      }
+      wrap.innerHTML = html;
+      Array.from(wrap.children).forEach(chEl => parent.appendChild(chEl));
+
+      sec.querySelectorAll('[data-v53lv]').forEach(btn=>{
+        btn.onclick = ()=>{ activeLv = btn.dataset.v53lv; showLim = 60; drawList(); };
+      });
+      const moreBtn = sec.querySelector('[data-v53more]');
+      if(moreBtn){
+        moreBtn.onclick = ()=>{ showLim += 100; drawList(); };
+      }
+    }
+
+    drawList();
+  };
 })();
 </script>
 

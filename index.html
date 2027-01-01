@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#667eea">
-<title>日本語 Nihonggo no Vin v5.3</title>
+<title>日本語 Nihonggo no Vin v5.4</title>
 <style>
     :root {
         --primary: #667eea;
@@ -1102,7 +1102,7 @@ html[data-size=s]{font-size:14px}html[data-size=m]{font-size:16px}html[data-size
 <div class="container">
     <div class="header">
         <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
-        <h1>📚 Nihonggo no Vin <small class="v5-ver-badge">v5.3</small></h1>
+        <h1>📚 Nihonggo no Vin <small class="v5-ver-badge">v5.4</small></h1>
         <p>Kanji · Bunpou · Kosakata</p>
         <button class="hdr-act" id="hdrBack" onclick="hdrBack()" aria-label="Kembali">←</button>
         <button class="hdr-act" id="hdrSearch" onclick="hdrSearch()" aria-label="Cari">🔍</button>
@@ -1803,6 +1803,11 @@ html[data-size=s]{font-size:14px}html[data-size=m]{font-size:16px}html[data-size
         </div>
         <div class="side-menu-item" onclick="showSection('accountSection'); toggleMenu()">
             <div class="side-menu-item-icon">☁️</div><div class="side-menu-item-text">Akun & Cloud</div>
+        </div>
+        <div class="side-menu-item" id="sideUpdateBtn" onclick="window.manualCheckUpdate && window.manualCheckUpdate()">
+            <div class="side-menu-item-icon">🔄</div>
+            <div class="side-menu-item-text">Cek Update</div>
+            <span class="side-update-badge" id="sideUpdateBadge">v5.5</span>
         </div>
         <div class="side-menu-item" onclick="showSection('settingsSection'); toggleMenu()">
             <div class="side-menu-item-icon">⚙️</div>
@@ -4344,7 +4349,94 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now(
 })();
 </script>
 <!-- ===== PATCH FOTO: foto besar di atas deskripsi + klik untuk memperbesar =====
-     Tempel BLOK INI persis sebelum </body> di HTML kamu (setelah semua tag script lain).
+     Tempel BLOK INI persis sebelum 
+<style id="v55-update-css">
+.side-update-badge {
+    margin-left: auto;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--primary, #6366f1);
+    color: #fff;
+    white-space: nowrap;
+}
+#sideUpdateBtn {
+    border-top: 1px solid var(--border, rgba(148,163,184,0.2));
+    border-bottom: 1px solid var(--border, rgba(148,163,184,0.2));
+}
+#sideUpdateBtn.is-updating {
+    opacity: 0.7;
+    pointer-events: none;
+}
+</style>
+<script id="v55-update-btn">
+(function(){
+    var GH_RAW = 'https://raw.githubusercontent.com/Alice-Vb/--update/main/';
+
+    function refreshUpdateBadge(){
+        var el = document.getElementById('sideUpdateBadge');
+        if (!el) return;
+        var ver = localStorage.getItem('nihongoDataVer');
+        el.textContent = ver ? ('v' + ver) : 'v5.5';
+    }
+
+    async function refreshCompanionCaches(){
+        if (!navigator.onLine) return;
+        var pairs = [
+            ['bunpou_nuance.json', 'nihongoNuanceCache'],
+            ['kanji_similar.json', 'nihongoSimCache']
+        ];
+        for (var i = 0; i < pairs.length; i++){
+            var file = pairs[i][0];
+            var key = pairs[i][1];
+            try {
+                var r = await fetch(GH_RAW + file + '?t=' + Date.now(), { cache: 'no-store' });
+                if (r.ok){
+                    var txt = await r.text();
+                    JSON.parse(txt);
+                    localStorage.setItem(key, txt);
+                }
+            } catch (e) {
+                // optional companion file; ignore if not yet uploaded
+            }
+        }
+    }
+
+    window.manualCheckUpdate = async function(){
+        var btn = document.getElementById('sideUpdateBtn');
+        var badge = document.getElementById('sideUpdateBadge');
+        if (typeof window.toggleMenu === 'function') {
+            window.toggleMenu(false);
+        }
+        if (!navigator.onLine) {
+            if (typeof window.toast === 'function') window.toast('📴 Tidak ada koneksi internet.');
+            else alert('Tidak ada koneksi internet.');
+            return;
+        }
+        if (btn) btn.classList.add('is-updating');
+        if (badge) badge.textContent = 'Cek...';
+        try {
+            if (typeof window.autoUpdate === 'function') {
+                await window.autoUpdate(true);
+            } else if (typeof window.toast === 'function') {
+                window.toast('⚠️ Modul auto-update tidak ditemukan.');
+            }
+            await refreshCompanionCaches();
+        } catch (err) {
+            if (typeof window.toast === 'function') window.toast('❌ Gagal cek update.');
+        } finally {
+            if (btn) btn.classList.remove('is-updating');
+            refreshUpdateBadge();
+        }
+    };
+
+    document.addEventListener('DOMContentLoaded', refreshUpdateBadge);
+    setTimeout(refreshUpdateBadge, 600);
+})();
+</script>
+
+</body> di HTML kamu (setelah semua tag script lain).
      Tidak mengubah kode lain; bekerja lewat class: .ex-card, .ex-img, .ex-body -->
 <style>
 .ex-hero{display:block;width:calc(100% + 28px);max-width:none;margin:0 -14px 10px;aspect-ratio:16/9;object-fit:cover;background:var(--g-soft,#eee);cursor:zoom-in}
@@ -6268,7 +6360,7 @@ input:focus,select:focus,textarea:focus{
       } else if(id === 'mainMenu'){
         updateHomeHero();
         const t = document.querySelector('.header h1');
-        if(t) t.innerHTML = '📚 Nihonggo no Vin <small class="v5-ver-badge">v5.3</small>';
+        if(t) t.innerHTML = '📚 Nihonggo no Vin <small class="v5-ver-badge">v5.4</small>';
       } else if(id === 'settingsSection'){
         injectAccentSettings();
       } else if(id === 'kanjiSection'){
@@ -7256,6 +7348,173 @@ input:focus,select:focus,textarea:focus{
       if(moreBtn){
         moreBtn.onclick = ()=>{ showLim += 100; drawList(); };
       }
+    }
+
+    drawList();
+  };
+})();
+</script>
+
+
+<script id="v54-smart-jlpt">
+/* ===== v5.4: Smart JLPT Level Auto-Detection from kanjiData (no more gray "Lain"!) ===== */
+(function(){
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s==null?'':s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const LV_ORDER = ['N5','N4','N3','N2','N1','OTHER'];
+  const LV_RANK = {N5:1, N4:2, N3:3, N2:4, N1:5};
+  const KANJI_RE = /[\u4E00-\u9FFF\u3400-\u4DBF]/g;
+
+  let KJ_LV_MAP = null;
+  function getKanjiLvMap(){
+    if(KJ_LV_MAP && Object.keys(KJ_LV_MAP).length) return KJ_LV_MAP;
+    KJ_LV_MAP = Object.create(null);
+    if(typeof kanjiData !== 'undefined' && Array.isArray(kanjiData)){
+      for(let i=0;i<kanjiData.length;i++){
+        const k = kanjiData[i];
+        if(!k || !k.kanji) continue;
+        const lv = String(k.jlpt||'').toUpperCase();
+        if(LV_RANK[lv]) KJ_LV_MAP[k.kanji] = lv;
+      }
+    }
+    return KJ_LV_MAP;
+  }
+
+  function smartDetectLv(obj, wordStr, fallback){
+    // 1. Explicit jlpt / level / deck / category containing N1-N5
+    const raw = [obj.jlpt, obj.level, obj.deck, obj.category, fallback].filter(Boolean).join(' ');
+    const m = raw.match(/\b(N[1-5])\b/i) || raw.match(/N([1-5])/i);
+    if(m) return m[0].length===2 ? m[0].toUpperCase() : ('N'+m[1]);
+
+    // 2. Infer from hardest kanji inside the word using kanjiData!
+    const w = String(wordStr||'');
+    const hits = w.match(KANJI_RE);
+    if(hits && hits.length){
+      const map = getKanjiLvMap();
+      let bestLv = null, bestR = 0;
+      for(const c of hits){
+        const lv = map[c];
+        if(lv && LV_RANK[lv] > bestR){
+          bestR = LV_RANK[lv];
+          bestLv = lv;
+        }
+      }
+      if(bestLv) return bestLv;
+    }
+
+    // 3. Fallback for Nihonggo no Mori deck
+    if(/nihong?go\s*no\s*mori/i.test(raw)) return 'N3';
+    return 'OTHER';
+  }
+
+  function getAllKotobaPool(){
+    if(typeof allQuestions !== 'undefined' && Array.isArray(allQuestions) && allQuestions.length) return allQuestions;
+    try{
+      const parsed = JSON.parse(localStorage.getItem('vocabQuizDecks')||'[]');
+      if(Array.isArray(parsed)) return parsed;
+    }catch(e){}
+    return [];
+  }
+
+  const _prev53 = window.openKanjiDetail;
+  window.openKanjiDetail = function(k, fromSec){
+    if(typeof _prev53 === 'function') _prev53(k, fromSec);
+    const sec = $('kanjiDetailSection');
+    if(!sec || !k) return;
+    const ch = String(k.kanji||'').trim();
+    const pool = getAllKotobaPool();
+
+    const matches = [];
+    const seen = new Set();
+    const pushM = (word, reading, meaning, lv, src) => {
+      const w = String(word||'').trim();
+      if(!w || w.indexOf(ch)===-1) return;
+      const key = w + '|' + String(reading||'').trim();
+      if(seen.has(key)) return;
+      seen.add(key);
+      matches.push({word:w, reading:String(reading||'').trim(), meaning:String(meaning||'').trim(), lv:lv||'OTHER', src:src||''});
+    };
+
+    for(let i=0;i<pool.length;i++){
+      const q = pool[i];
+      if(!q) continue;
+      const w = String(q.word || q.kanji || q.japanese || q.term || q.front || q.vocab || q.expression || '').trim();
+      if(!w || w.indexOf(ch)===-1) continue;
+      const r = String(q.reading || q.hiragana || q.kana || q.furigana || '').trim();
+      const mn = String(q.meaning || q.translation || q.indonesian || q.en || q.back || '').trim();
+      const lv = smartDetectLv(q, w, '');
+      const src = [q.deck, q.category].filter(Boolean).join(' · ');
+      pushM(w, r, mn, lv, src);
+    }
+    if(Array.isArray(k.examples)){
+      const kLv = smartDetectLv(k, ch, '');
+      k.examples.forEach(ex => {
+        const w = ex.word || ex.kanji || '';
+        pushM(w, ex.reading||'', ex.meaning||'', smartDetectLv(ex, w, kLv), 'Contoh Kanji');
+      });
+    }
+
+    matches.sort((a,b)=>{
+      const la = LV_ORDER.indexOf(a.lv), lb = LV_ORDER.indexOf(b.lv);
+      if(la !== lb) return la - lb;
+      return a.word.length - b.word.length;
+    });
+
+    const head = sec.querySelector('.kd-kotoba-head');
+    if(!head) return;
+    const parent = head.parentNode;
+    let activeLv = 'ALL';
+    let showLim = 60;
+
+    function drawList(){
+      ['.kd-lv-bar','.kd-word-list','.kd-more-btn','.kd-diag'].forEach(sel=>{
+        sec.querySelectorAll(sel).forEach(el=>el.remove());
+      });
+      const counts = {ALL:matches.length, N5:0, N4:0, N3:0, N2:0, N1:0, OTHER:0};
+      matches.forEach(x=>{ counts[x.lv] = (counts[x.lv]||0)+1; });
+      const filtered = activeLv==='ALL' ? matches : matches.filter(x=>x.lv===activeLv);
+      const vis = filtered.slice(0, showLim);
+      const rem = filtered.length - vis.length;
+
+      const pill = head.querySelector('.kd-pill');
+      if(pill) pill.textContent = filtered.length + ' kata';
+
+      const wrap = document.createElement('div');
+      let h = '<div class="kd-lv-bar">'
+        + '<button type="button" class="kd-lv-chip'+(activeLv==='ALL'?' on':'')+'" data-v54lv="ALL">Semua ('+counts.ALL+')</button>'
+        + LV_ORDER.filter(lv=>counts[lv]>0).map(lv=>
+            '<button type="button" class="kd-lv-chip'+(activeLv===lv?' on':'')+'" data-v54lv="'+lv+'">'+(lv==='OTHER'?'Lain':lv)+' ('+counts[lv]+')</button>'
+          ).join('')
+        + '</div>';
+
+      if(vis.length){
+        h += '<div class="kd-word-list">'
+          + vis.map(it=>{
+              const label = it.lv==='OTHER' ? 'Lain' : it.lv;
+              return '<div class="kd-word" data-lv="'+it.lv+'">'
+                + '<div class="kd-word-top"><div><span class="kd-word-jp">'+esc(it.word)+'</span>'
+                + (it.reading && it.reading!==it.word ? ' <span class="kd-word-read">【'+esc(it.reading)+'】</span>' : '')
+                + '</div><div class="kd-word-right">'
+                + '<span class="jlpt-badge jlpt-'+it.lv+'">'+label+'</span>'
+                + '<button type="button" class="kd-tts" data-say="'+esc(it.word)+'" onclick="v5Speak(this.dataset.say)">🔊</button>'
+                + '</div></div>'
+                + '<div class="kd-word-mean">'+esc(it.meaning||'-')+'</div>'
+                + (it.src ? '<div class="kd-word-deck">'+esc(it.src)+'</div>' : '')
+                + '</div>';
+            }).join('')
+          + '</div>';
+        if(rem > 0){
+          h += '<button type="button" class="g-btn alt kd-more-btn" data-v54more="1">Tampilkan '+Math.min(rem,100)+' kata lagi ('+rem+' tersisa)</button>';
+        }
+      }
+      wrap.innerHTML = h;
+      Array.from(wrap.children).forEach(el => parent.appendChild(el));
+
+      sec.querySelectorAll('[data-v54lv]').forEach(btn=>{
+        btn.onclick = ()=>{ activeLv = btn.dataset.v54lv; showLim = 60; drawList(); };
+      });
+      const moreBtn = sec.querySelector('[data-v54more]');
+      if(moreBtn) moreBtn.onclick = ()=>{ showLim += 100; drawList(); };
     }
 
     drawList();

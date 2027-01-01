@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#667eea">
-<title>日本語 Nihonggo no Vin v4</title>
+<title>日本語 Nihonggo no Vin v5.0</title>
 <style>
     :root {
         --primary: #667eea;
@@ -1102,7 +1102,7 @@ html[data-size=s]{font-size:14px}html[data-size=m]{font-size:16px}html[data-size
 <div class="container">
     <div class="header">
         <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
-        <h1>📚 Nihonggo no Vin <small style="font-size:.5em;opacity:.8">v4.1</small></h1>
+        <h1>📚 Nihonggo no Vin <small class="v5-ver-badge">v5.0</small></h1>
         <p>Kanji · Bunpou · Kosakata</p>
         <button class="hdr-act" id="hdrBack" onclick="hdrBack()" aria-label="Kembali">←</button>
         <button class="hdr-act" id="hdrSearch" onclick="hdrSearch()" aria-label="Cari">🔍</button>
@@ -5324,5 +5324,970 @@ window.showSection=function(id,h){
 nav.querySelector('[data-n=home]').classList.add('on');
 })();
 </script>
+
+<style id="v5-ui-overhaul">
+/* ===== Nihonggo no Vin v5.0: Semantic Design Tokens (WebView Fast, Zero Blur/Anim) ===== */
+:root{
+  --v5-accent:#5b6ef5;
+  --v5-accent-2:#7c5bf5;
+  --v5-accent-soft:rgba(91,110,245,.12);
+  --v5-accent-line:rgba(91,110,245,.30);
+  --v5-ok:#16a34a;
+  --v5-warn:#d97706;
+  --v5-err:#dc2626;
+  --v5-bg:#f4f6fb;
+  --v5-card:#ffffff;
+  --v5-elev:#eef1f8;
+  --v5-line:#e2e6f0;
+  --v5-ink-1:#141722;
+  --v5-ink-2:#4b5267;
+  --v5-ink-3:#737b92;
+  --v5-radius:16px;
+  --v5-radius-lg:20px;
+  --v5-radius-sm:12px;
+  /* Bridge legacy vars */
+  --primary:var(--v5-accent);
+  --primary-2:var(--v5-accent-2);
+  --g-card:var(--v5-card);
+  --g-soft:var(--v5-elev);
+  --g-line:var(--v5-line);
+  --g-text:var(--v5-ink-1);
+  --g-muted:var(--v5-ink-2);
+  --surface:var(--v5-card);
+  --surface-2:var(--v5-elev);
+  --text:var(--v5-ink-1);
+  --muted:var(--v5-ink-2);
+  --border:var(--v5-line);
+  --line:var(--v5-line);
+}
+body.dark-mode{
+  --v5-bg:#0f121a;
+  --v5-card:#161a26;
+  --v5-elev:#1f2434;
+  --v5-line:#282e42;
+  --v5-ink-1:#edf0f7;
+  --v5-ink-2:#a4aec6;
+  --v5-ink-3:#727d96;
+  --v5-accent:#7b8cff;
+  --v5-accent-2:#a07eff;
+  --v5-accent-soft:rgba(123,140,255,.16);
+  --v5-accent-line:rgba(123,140,255,.35);
+}
+body.dark-mode.oled{
+  --v5-bg:#000000;
+  --v5-card:#09090e;
+  --v5-elev:#12121a;
+  --v5-line:#1f1f2c;
+  --v5-ink-1:#f3f4f8;
+  --v5-ink-2:#a1a7b8;
+  --v5-ink-3:#6b7285;
+}
+/* Accent Presets */
+body[data-accent="sakura"]{
+  --v5-accent:#e05285;--v5-accent-2:#c73e73;--v5-accent-soft:rgba(224,82,133,.14);--v5-accent-line:rgba(224,82,133,.34);
+}
+body.dark-mode[data-accent="sakura"]{
+  --v5-accent:#ff7aa8;--v5-accent-2:#f05d90;--v5-accent-soft:rgba(255,122,168,.16);--v5-accent-line:rgba(255,122,168,.38);
+}
+body[data-accent="matcha"]{
+  --v5-accent:#2e9d68;--v5-accent-2:#1f7f52;--v5-accent-soft:rgba(46,157,104,.13);--v5-accent-line:rgba(46,157,104,.32);
+}
+body.dark-mode[data-accent="matcha"]{
+  --v5-accent:#4cc98a;--v5-accent-2:#34b073;--v5-accent-soft:rgba(76,201,138,.16);--v5-accent-line:rgba(76,201,138,.36);
+}
+body[data-accent="ocean"]{
+  --v5-accent:#0284c7;--v5-accent-2:#0369a1;--v5-accent-soft:rgba(2,132,199,.13);--v5-accent-line:rgba(2,132,199,.32);
+}
+body.dark-mode[data-accent="ocean"]{
+  --v5-accent:#38bdf8;--v5-accent-2:#0ea5e9;--v5-accent-soft:rgba(56,189,248,.16);--v5-accent-line:rgba(56,189,248,.36);
+}
+
+/* Global v5 polish (strictly no animation/transition/backdrop-filter) */
+*,*::before,*::after{animation:none!important;transition:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html,body{background:var(--v5-bg)!important;color:var(--v5-ink-1)!important}
+.container{background:transparent!important;box-shadow:none!important}
+.header{
+  background:var(--v5-card)!important;
+  color:var(--v5-ink-1)!important;
+  border-bottom:1px solid var(--v5-line)!important;
+  box-shadow:none!important;
+  padding:14px 16px!important;
+}
+.header h1{color:var(--v5-ink-1)!important;font-weight:800!important;letter-spacing:-.02em}
+.header p{color:var(--v5-ink-2)!important}
+.v5-ver-badge{
+  display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;
+  font-size:.46em;font-weight:800;letter-spacing:.03em;vertical-align:middle;
+  background:var(--v5-accent-soft);color:var(--v5-accent);border:1px solid var(--v5-accent-line);
+}
+.content{padding:14px 12px 156px!important}
+
+/* Cards & surfaces */
+.g-card,.settings-group,.deck-card,.kanji-card,.menu-card,.v3-card,.stat-card{
+  background:var(--v5-card)!important;
+  border:1px solid var(--v5-line)!important;
+  border-radius:var(--v5-radius)!important;
+  box-shadow:none!important;
+}
+.g-card h3{font-size:1rem;font-weight:750;color:var(--v5-ink-1)}
+.p-sub,.settings-item-desc{color:var(--v5-ink-2)!important}
+
+/* Buttons & Chips */
+.g-btn{
+  background:var(--v5-accent)!important;
+  color:#fff!important;
+  border:1px solid transparent!important;
+  border-radius:var(--v5-radius-sm)!important;
+  font-weight:700!important;
+  box-shadow:none!important;
+}
+.g-btn.alt{
+  background:var(--v5-elev)!important;
+  color:var(--v5-ink-1)!important;
+  border:1px solid var(--v5-line)!important;
+}
+.g-chip{
+  background:var(--v5-elev)!important;
+  color:var(--v5-ink-2)!important;
+  border:1px solid var(--v5-line)!important;
+  border-radius:999px!important;
+  font-weight:650!important;
+  padding:8px 14px!important;
+  font-size:.82rem!important;
+}
+.g-chip.on{
+  background:var(--v5-accent)!important;
+  color:#fff!important;
+  border-color:var(--v5-accent)!important;
+}
+
+/* Inputs & selects */
+input[type="text"],input[type="search"],input[type="number"],select,textarea{
+  background:var(--v5-elev)!important;
+  color:var(--v5-ink-1)!important;
+  border:1px solid var(--v5-line)!important;
+  border-radius:var(--v5-radius-sm)!important;
+  box-shadow:none!important;
+}
+input:focus,select:focus,textarea:focus{
+  outline:2px solid var(--v5-accent-line)!important;
+  border-color:var(--v5-accent)!important;
+}
+
+/* Bottom Navigation v5 pill style */
+.g-bottomnav{
+  background:var(--v5-card)!important;
+  border-top:1px solid var(--v5-line)!important;
+  box-shadow:none!important;
+  padding:4px 4px calc(4px + env(safe-area-inset-bottom))!important;
+}
+.g-bottomnav button{
+  color:var(--v5-ink-3)!important;
+  border-radius:12px!important;
+  margin:0 1px!important;
+  font-weight:650!important;
+  min-height:60px!important;
+}
+.g-bottomnav button.on{
+  color:var(--v5-accent)!important;
+  background:var(--v5-accent-soft)!important;
+}
+.g-bottomnav button i{font-size:1.18rem!important;margin-bottom:2px!important}
+
+/* Floating buttons */
+#fabBack,#fabSearch{
+  background:var(--v5-card)!important;
+  color:var(--v5-ink-1)!important;
+  border:1px solid var(--v5-line)!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.22)!important;
+  width:50px!important;height:50px!important;font-size:1.2rem!important;
+}
+
+/* Tabular numbers */
+.stat-value,.tabular,[data-num]{font-variant-numeric:tabular-nums}
+
+/* v5 Home Daily Hero & Quick Bento */
+.v5-hero{
+  background:var(--v5-card);
+  border:1px solid var(--v5-line);
+  border-radius:var(--v5-radius-lg);
+  padding:14px;
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.v5-ring{width:62px;height:62px;flex:0 0 62px}
+.v5-hero-info{flex:1;min-width:0}
+.v5-hero-title{font-size:.95rem;font-weight:800;color:var(--v5-ink-1);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.v5-hero-sub{font-size:.78rem;color:var(--v5-ink-2);margin-top:2px;font-variant-numeric:tabular-nums}
+.v5-quick-row{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-bottom:12px;
+}
+.v5-quick-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  padding:10px 6px;border-radius:var(--v5-radius);
+  background:var(--v5-card);border:1px solid var(--v5-line);
+  color:var(--v5-ink-1);font-size:.76rem;font-weight:700;cursor:pointer;min-height:66px;
+}
+.v5-quick-btn span.ic{font-size:1.25rem;line-height:1.1}
+.v5-quick-btn:active{background:var(--v5-accent-soft);border-color:var(--v5-accent-line)}
+.v5-quick-btn.rad{border-color:var(--v5-accent-line);background:var(--v5-accent-soft);color:var(--v5-accent)}
+
+/* v5 Accent Swatches */
+.v5-swatches{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.v5-sw{
+  display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;
+  background:var(--v5-elev);border:1px solid var(--v5-line);color:var(--v5-ink-1);
+  font-size:.82rem;font-weight:700;cursor:pointer;min-height:44px;
+}
+.v5-sw i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.v5-sw.on{border-color:var(--v5-accent);background:var(--v5-accent-soft);color:var(--v5-accent)}
+
+/* v5 Radikal Kanji 214 UI */
+.rk-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.rk-head h2{margin:0;color:var(--v5-accent);font-size:1.2rem;font-weight:800}
+.rk-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.rk-search-wrap{display:flex;gap:8px;margin-bottom:10px}
+.rk-search{flex:1;padding:11px 13px;font-size:.92rem;min-height:46px}
+.rk-stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:.76rem;color:var(--v5-ink-2);font-variant-numeric:tabular-nums}
+.rk-stats b{color:var(--v5-ink-1)}
+.rk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-bottom:14px}
+.rk-card{
+  background:var(--v5-card);border:1px solid var(--v5-line);border-top:3px solid var(--c,var(--v5-accent));
+  border-radius:14px;padding:10px 6px 8px;text-align:center;cursor:pointer;color:var(--v5-ink-1);
+  display:flex;flex-direction:column;align-items:center;gap:2px;min-height:92px;
+}
+.rk-card.on{border-color:var(--v5-accent);background:var(--v5-accent-soft)}
+.rk-card .rk-num{font-size:.66rem;color:var(--v5-ink-3);font-variant-numeric:tabular-nums}
+.rk-card .rk-ch{font-size:1.85rem;font-weight:700;line-height:1.15}
+.rk-card .rk-var{font-size:.72rem;color:var(--v5-accent);min-height:1em}
+.rk-card .rk-id{font-size:.7rem;color:var(--v5-ink-2);line-height:1.2;word-break:break-word}
+.rk-card .rk-cnt{font-size:.65rem;color:var(--v5-ink-3);margin-top:auto;font-variant-numeric:tabular-nums}
+.rk-detail{
+  background:var(--v5-card);border:1px solid var(--v5-accent-line);border-radius:var(--v5-radius);
+  padding:14px;margin-bottom:14px;
+}
+.rk-detail-top{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.rk-detail-big{
+  width:68px;height:68px;border-radius:16px;background:var(--v5-accent-soft);
+  border:1px solid var(--v5-accent-line);display:flex;align-items:center;justify-content:center;
+  font-size:2.4rem;font-weight:700;color:var(--v5-ink-1);flex:0 0 68px;
+}
+.rk-kanji-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px;margin-top:10px}
+.rk-kbtn{
+  background:var(--v5-elev);border:1px solid var(--v5-line);border-radius:12px;
+  color:var(--v5-ink-1);padding:8px 4px;text-align:center;cursor:pointer;min-height:58px;
+}
+.rk-kbtn b{display:block;font-size:1.35rem;line-height:1.15}
+.rk-kbtn small{font-size:.62rem;color:var(--v5-ink-2);display:block;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk-quiz-card{background:var(--v5-card);border:1px solid var(--v5-line);border-radius:var(--v5-radius-lg);padding:18px;text-align:center}
+.rk-quiz-glyph{font-size:4.2rem;font-weight:800;line-height:1.15;margin:10px 0 6px;color:var(--v5-ink-1)}
+.rk-quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.rk-quiz-opt{
+  background:var(--v5-elev);border:1px solid var(--v5-line);border-radius:14px;
+  color:var(--v5-ink-1);padding:12px 10px;font-weight:700;font-size:.88rem;cursor:pointer;min-height:56px;
+}
+.rk-quiz-opt.ok{background:rgba(22,163,74,.18)!important;border-color:var(--v5-ok)!important;color:var(--v5-ink-1)!important}
+.rk-quiz-opt.no{background:rgba(220,38,38,.18)!important;border-color:var(--v5-err)!important;color:var(--v5-ink-1)!important}
+
+/* Utility action row for TTS & Hard mark */
+.v5-util-bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.v5-util-btn{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;
+  background:var(--v5-elev);border:1px solid var(--v5-line);color:var(--v5-ink-1);
+  font-size:.82rem;font-weight:700;cursor:pointer;min-height:44px;
+}
+.v5-util-btn.marked{background:rgba(217,119,6,.16);border-color:var(--v5-warn);color:var(--v5-warn)}
+.fc-card{background:var(--v5-card)!important;border:1px solid var(--v5-line)!important;color:var(--v5-ink-1)!important}
+</style>
+
+
+<script id="v5-upgrade-pack">
+/* ===== Nihonggo no Vin v5.0 Upgrade Pack ===== */
+(function(){
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s==null?'':s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+  /* ---------- 1. Accent Theme Preset ---------- */
+  const ACCENTS = [
+    {id:'indigo', label:'Indigo', hex:'#5b6ef5'},
+    {id:'sakura', label:'Sakura', hex:'#e05285'},
+    {id:'matcha', label:'Matcha', hex:'#2e9d68'},
+    {id:'ocean',  label:'Ocean',  hex:'#0284c7'}
+  ];
+  window.v5SetAccent = function(id){
+    const val = ACCENTS.some(a=>a.id===id) ? id : 'indigo';
+    document.body.setAttribute('data-accent', val);
+    try{ localStorage.setItem('nihongoAccent', val); }catch(e){}
+    document.querySelectorAll('.v5-sw[data-accent-btn]').forEach(b=>{
+      b.classList.toggle('on', b.getAttribute('data-accent-btn')===val);
+    });
+  };
+  const savedAccent = (()=>{try{return localStorage.getItem('nihongoAccent')||'indigo'}catch(e){return 'indigo'}})();
+  window.v5SetAccent(savedAccent);
+
+  function injectAccentSettings(){
+    const ss = $('settingsSection');
+    if(!ss || $('v5AccentBox')) return;
+    const grp = ss.querySelector('.settings-group');
+    if(!grp) return;
+    const box = document.createElement('div');
+    box.id = 'v5AccentBox';
+    box.className = 'settings-item';
+    box.innerHTML = '<div class="settings-item-label">Warna Aksen (v5.0)</div>'
+      + '<div class="settings-item-desc">Pilih aksen antarmuka untuk mode Terang, Gelap, maupun OLED.</div>'
+      + '<div class="v5-swatches">'
+      + ACCENTS.map(a=>'<button type="button" class="v5-sw'+(a.id===savedAccent?' on':'')+'" data-accent-btn="'+a.id+'" onclick="v5SetAccent(\''+a.id+'\')"><i style="background:'+a.hex+'"></i>'+a.label+'</button>').join('')
+      + '</div>';
+    grp.appendChild(box);
+  }
+
+  /* ---------- 2. One-Tap Japanese TTS ---------- */
+  window.v5Speak = function(text){
+    const t = String(text||'').trim();
+    if(!t) return;
+    try{
+      if('speechSynthesis' in window){
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(t);
+        u.lang = 'ja-JP';
+        u.rate = 0.92;
+        window.speechSynthesis.speak(u);
+      } else if(typeof showAppToast==='function'){
+        showAppToast('Suara TTS tidak tersedia di WebView ini.');
+      }
+    }catch(e){
+      if(typeof showAppToast==='function') showAppToast('Gagal memutar audio TTS.');
+    }
+  };
+
+  /* ---------- 3. Hard Marks ("Tandai Sulit") ---------- */
+  const HM_KEY = 'nihongoHardMarks';
+  function getHardMarks(){
+    try{ const a = JSON.parse(localStorage.getItem(HM_KEY)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; }
+  }
+  function saveHardMarks(arr){
+    try{ localStorage.setItem(HM_KEY, JSON.stringify(arr)); }catch(e){}
+  }
+  window.v5IsHard = function(key){ return getHardMarks().includes(key); };
+  window.v5ToggleHard = function(key, btn){
+    const list = getHardMarks();
+    const i = list.indexOf(key);
+    let on = false;
+    if(i>=0){ list.splice(i,1); } else { list.push(key); on = true; }
+    saveHardMarks(list);
+    if(btn){
+      btn.classList.toggle('marked', on);
+      btn.textContent = on ? '★ Ditandai Sulit' : '☆ Tandai Sulit';
+    }
+    if(typeof showAppToast==='function') showAppToast(on?'Ditandai sulit untuk diulang':'Tanda sulit dihapus');
+    updateHomeHero();
+  };
+
+  /* ---------- 4. 214 Kangxi Radicals Data (100% Offline) ---------- */
+  // Format: [no, char, variants, strokes, jpName, idMeaning, cat]
+  // cat: M=Manusia, A=Alam, T=Tumbuhan, H=Hewan, B=Tubuh, G=Bangunan, D=Benda, K=Aksi, L=Lainnya
+  const RCAT = {
+    M:['Manusia','#3b82f6'], A:['Alam','#0ea5e9'], T:['Tumbuhan','#22c55e'],
+    H:['Hewan','#f59e0b'], B:['Tubuh','#ec4899'], G:['Bangunan','#8b5cf6'],
+    D:['Benda','#14b8a6'], K:['Aksi','#ef4444'], L:['Lainnya','#64748b']
+  };
+  const RAD214 = [
+    [1,'一','',1,'いち (ichi)','Satu','L'],
+    [2,'丨','',1,'ぼう (bō)','Garis tegak','L'],
+    [3,'丶','',1,'てん (ten)','Titik','L'],
+    [4,'丿','',1,'の (no)','Gores miring','L'],
+    [5,'乙','乚',1,'おつ (otsu)','Kedua / kait','L'],
+    [6,'亅','',1,'はねぼう (hanebō)','Kait tegak','L'],
+    [7,'二','',2,'に (ni)','Dua','L'],
+    [8,'亠','',2,'なべぶた (nabebuta)','Tutup panci','L'],
+    [9,'人','亻',2,'ひと / にんべん','Orang','M'],
+    [10,'儿','',2,'ひとあし (hitoashi)','Kaki orang','M'],
+    [11,'入','',2,'いる (iru)','Masuk','K'],
+    [12,'八','丷',2,'はち (hachi)','Delapan','L'],
+    [13,'冂','',2,'まきがまえ','Batas / kotak','G'],
+    [14,'冖','',2,'わかんむり','Penutup','D'],
+    [15,'冫','',2,'にすい (nisui)','Es','A'],
+    [16,'几','',2,'つくえ (tsukue)','Meja kecil','D'],
+    [17,'凵','',2,'うけばこ','Wadah terbuka','D'],
+    [18,'刀','刂',2,'かたな / りっとう','Pisau / pedang','D'],
+    [19,'力','',2,'ちから (chikara)','Tenaga','K'],
+    [20,'勹','',2,'つつみがまえ','Membungkus','K'],
+    [21,'匕','',2,'さじ (saji)','Sendok','D'],
+    [22,'匚','',2,'はこがまえ','Kotak samping','D'],
+    [23,'匸','',2,'かくしがまえ','Sembunyi','K'],
+    [24,'十','',2,'じゅう (jū)','Sepuluh','L'],
+    [25,'卜','',2,'ぼく (boku)','Ramalan','L'],
+    [26,'卩','㔾',2,'ふしづくり','Segel','D'],
+    [27,'厂','',2,'がんだれ','Tebing','A'],
+    [28,'厶','',2,'む (mu)','Pribadi','L'],
+    [29,'又','',2,'また (mata)','Tangan kanan / lagi','B'],
+    [30,'口','',3,'くち (kuchi)','Mulut','B'],
+    [31,'囗','',3,'くにがまえ','Kotak batas','G'],
+    [32,'土','',3,'つち (tsuchi)','Tanah','A'],
+    [33,'士','',3,'さむらい (samurai)','Cendekiawan / samurai','M'],
+    [34,'夂','',3,'ふゆがしら','Mengikuti','K'],
+    [35,'夊','',3,'すいにょう','Berjalan lambat','K'],
+    [36,'夕','',3,'ゆうべ (yūbe)','Senja / malam','A'],
+    [37,'大','',3,'だい (dai)','Besar','L'],
+    [38,'女','',3,'おんな (onna)','Perempuan','M'],
+    [39,'子','',3,'こ (ko)','Anak','M'],
+    [40,'宀','',3,'うかんむり','Atap','G'],
+    [41,'寸','',3,'すん (sun)','Ukuran inci','L'],
+    [42,'小','⺌',3,'しょう (shō)','Kecil','L'],
+    [43,'尢','兀',3,'まげあし','Pincang','B'],
+    [44,'尸','',3,'しかばね','Tubuh / mayat','B'],
+    [45,'屮','',3,'てつ (tetsu)','Tunas','T'],
+    [46,'山','',3,'やま (yama)','Gunung','A'],
+    [47,'川','巛',3,'かわ (kawa)','Sungai','A'],
+    [48,'工','',3,'たくみ (takumi)','Kerja / pertukangan','K'],
+    [49,'己','',3,'おのれ (onore)','Diri sendiri','M'],
+    [50,'巾','',3,'はば (haba)','Kain / handuk','D'],
+    [51,'干','',3,'ほす (hosu)','Kering','L'],
+    [52,'幺','',3,'いとがしら','Kecil / benang','L'],
+    [53,'广','',3,'まだれ','Naungan atap','G'],
+    [54,'廴','',3,'えんにょう','Langkah panjang','K'],
+    [55,'廾','',3,'にじゅうあし','Dua tangan','B'],
+    [56,'弋','',3,'しきがまえ','Panah / kait','D'],
+    [57,'弓','',3,'ゆみ (yumi)','Busur','D'],
+    [58,'彐','彑',3,'けいがしら','Moncong babi','H'],
+    [59,'彡','',3,'さんづくり','Bulu / garis','L'],
+    [60,'彳','',3,'ぎょうにんべん','Langkah kaki','K'],
+    [61,'心','忄⺗',4,'こころ / りっしんべん','Hati','B'],
+    [62,'戈','',4,'ほこ (hoko)','Tombak','D'],
+    [63,'戶','戸',4,'と (to)','Pintu','G'],
+    [64,'手','扌',4,'て / てへん','Tangan','B'],
+    [65,'支','',4,'しにょう','Dahan / dukung','T'],
+    [66,'攴','攵',4,'ぼくづくり','Memukul / aksi','K'],
+    [67,'文','',4,'ぶん (bun)','Tulisan / sastra','L'],
+    [68,'斗','',4,'とます','Takaran','D'],
+    [69,'斤','',4,'おのづくり','Kapak','D'],
+    [70,'方','',4,'ほう (hō)','Arah / persegi','L'],
+    [71,'无','旡',4,'なし (nashi)','Tidak ada','L'],
+    [72,'日','',4,'ひ (hi)','Matahari / hari','A'],
+    [73,'曰','',4,'ひらび','Berkata','K'],
+    [74,'月','',4,'つき / にくづき','Bulan / daging','A'],
+    [75,'木','',4,'き (ki)','Pohon / kayu','T'],
+    [76,'欠','',4,'あくび (akubi)','Kurang / menguap','K'],
+    [77,'止','',4,'とめる (tomeru)','Berhenti','K'],
+    [78,'歹','歺',4,'がつへん','Tulang rusak / mati','B'],
+    [79,'殳','',4,'るまた','Tongkat / senjata','D'],
+    [80,'毋','母',4,'なかれ / はは','Jangan / ibu','M'],
+    [81,'比','',4,'くらべる','Banding','K'],
+    [82,'毛','',4,'け (ke)','Bulu / rambut','B'],
+    [83,'氏','',4,'うじ (uji)','Klan / marga','M'],
+    [84,'气','',4,'きがまえ','Uap / udara','A'],
+    [85,'水','氵氺',4,'みず / さんずい','Air','A'],
+    [86,'火','灬',4,'ひ / れっか','Api','A'],
+    [87,'爪','爫',4,'つめ (tsume)','Cakar / kuku','B'],
+    [88,'父','',4,'ちち (chichi)','Ayah','M'],
+    [89,'爻','',4,'こう (kō)','Silang','L'],
+    [90,'爿','丬',4,'しょうへん','Papan kayu','D'],
+    [91,'片','',4,'かた (kata)','Sepotong / sisi','D'],
+    [92,'牙','',4,'きば (kiba)','Taring','B'],
+    [93,'牛','牜',4,'うし (ushi)','Sapi','H'],
+    [94,'犬','犭',4,'いぬ / けものへん','Anjing / hewan','H'],
+    [95,'玄','',5,'げん (gen)','Gelap / mendalam','L'],
+    [96,'玉','王',5,'たま / おうへん','Permata / raja','D'],
+    [97,'瓜','',5,'うり (uri)','Labu / melon','T'],
+    [98,'瓦','',5,'かわら (kawara)','Genteng','G'],
+    [99,'甘','',5,'あまい (amai)','Manis','L'],
+    [100,'生','',5,'うまれる','Hidup / lahir','K'],
+    [101,'用','',5,'もちいる','Pakai','K'],
+    [102,'田','',5,'た (ta)','Sawah','A'],
+    [103,'疋','⺪',5,'ひき (hiki)','Gulung kain','D'],
+    [104,'疒','',5,'やまいだれ','Penyakit','B'],
+    [105,'癶','',5,'はつがしら','Kaki terbuka','B'],
+    [106,'白','',5,'しろ (shiro)','Putih','L'],
+    [107,'皮','',5,'かわ (kawa)','Kulit','B'],
+    [108,'皿','',5,'さら (sara)','Piring','D'],
+    [109,'目','',5,'め (me)','Mata','B'],
+    [110,'矛','',5,'ほこ (hoko)','Tombak','D'],
+    [111,'矢','',5,'や (ya)','Anak panah','D'],
+    [112,'石','',5,'いし (ishi)','Batu','A'],
+    [113,'示','礻',5,'しめす / しめすへん','Tunjuk / dewa','L'],
+    [114,'禸','',5,'ぐうのあし','Jejak','H'],
+    [115,'禾','',5,'のぎへん','Padi / gandum','T'],
+    [116,'穴','',5,'あな (ana)','Lubang / gua','A'],
+    [117,'立','',5,'たつ (tatsu)','Berdiri','K'],
+    [118,'竹','⺮',6,'たけ / たけかんむり','Bambu','T'],
+    [119,'米','',6,'こめ (kome)','Beras','T'],
+    [120,'糸','',6,'いと (ito)','Benang / sutra','D'],
+    [121,'缶','',6,'ほとぎ','Kaleng / guci','D'],
+    [122,'网','罒',6,'あみがしら','Jaring','D'],
+    [123,'羊','⺷',6,'ひつじ (hitsuji)','Domba','H'],
+    [124,'羽','',6,'はね (hane)','Sayap / bulu','H'],
+    [125,'老','耂',6,'おいかんむり','Tua','M'],
+    [126,'而','',6,'しかして','Janggut / tetapi','L'],
+    [127,'耒','',6,'らいすき','Bajak tanah','D'],
+    [128,'耳','',6,'みみ (mimi)','Telinga','B'],
+    [129,'聿','',6,'ふでづくり','Kuas tulis','D'],
+    [130,'肉','⺼',6,'にく (niku)','Daging','B'],
+    [131,'臣','',6,'しん (shin)','Menteri / abdi','M'],
+    [132,'自','',6,'みずから','Hidung / diri','B'],
+    [133,'至','',6,'いたる (itaru)','Tiba / sampai','K'],
+    [134,'臼','',6,'うす (usu)','Lesung','D'],
+    [135,'舌','',6,'した (shita)','Lidah','B'],
+    [136,'舛','',6,'まいあし','Berlawanan','K'],
+    [137,'舟','',6,'ふね (fune)','Perahu','D'],
+    [138,'艮','',6,'うしとら','Berhenti / keras','L'],
+    [139,'色','',6,'いろ (iro)','Warna','L'],
+    [140,'艸','艹',6,'くさかんむり','Rumput / tanaman','T'],
+    [141,'虍','',6,'とらがしら','Belang harimau','H'],
+    [142,'虫','',6,'むし (mushi)','Serangga','H'],
+    [143,'血','',6,'ち (chi)','Darah','B'],
+    [144,'行','',6,'ぎょうがまえ','Pergi / jalan','K'],
+    [145,'衣','衤',6,'ころも / ころもへん','Pakaian','D'],
+    [146,'襾','西',6,'にし / おおい','Barat / tutup','L'],
+    [147,'見','',7,'みる (miru)','Melihat','K'],
+    [148,'角','',7,'つの (tsuno)','Tanduk / sudut','H'],
+    [149,'言','訁',7,'ことば / ごんべん','Kata / bicara','K'],
+    [150,'谷','',7,'たに (tani)','Lembah','A'],
+    [151,'豆','',7,'まめ (mame)','Kacang','T'],
+    [152,'豕','',7,'いのこ','Babi','H'],
+    [153,'豸','',7,'むじなへん','Hewan melata','H'],
+    [154,'貝','',7,'かい (kai)','Kerang / uang','D'],
+    [155,'赤','',7,'あか (aka)','Merah','L'],
+    [156,'走','',7,'はしる (hashiru)','Lari','K'],
+    [157,'足','⻊',7,'あし / あしへん','Kaki','B'],
+    [158,'身','',7,'み (mi)','Badan','B'],
+    [159,'車','',7,'くるま (kuruma)','Mobil / kereta','D'],
+    [160,'辛','',7,'からい (karai)','Pedas / pahit','L'],
+    [161,'辰','',7,'たつ (tatsu)','Pagi / naga','H'],
+    [162,'辵','辶',7,'しんにょう','Jalan / bergerak','K'],
+    [163,'邑','阝',7,'おおざと','Kota / desa (kanan)','G'],
+    [164,'酉','',7,'とりへん','Guci / sake','D'],
+    [165,'釆','',7,'のごめ','Memisahkan','K'],
+    [166,'里','',7,'さと (sato)','Desa / jarak ri','G'],
+    [167,'金','釒',8,'かね / かねへん','Logam / emas','D'],
+    [168,'長','镸',8,'ながい (nagai)','Panjang','L'],
+    [169,'門','',8,'もん (mon)','Gerbang','G'],
+    [170,'阜','阝',8,'こざとへん','Bukit (kiri)','A'],
+    [171,'隶','',8,'れいづくり','Budak / tangkap','M'],
+    [172,'隹','',8,'ふるとり','Burung ekor pendek','H'],
+    [173,'雨','',8,'あめ (ame)','Hujan','A'],
+    [174,'青','',8,'あお (ao)','Biru / hijau','L'],
+    [175,'非','',8,'あらず','Bukan / salah','L'],
+    [176,'面','',9,'めん (men)','Wajah / permukaan','B'],
+    [177,'革','',9,'かわへん','Kulit samak','D'],
+    [178,'韋','',9,'なめしがわ','Kulit lembut','D'],
+    [179,'韭','',9,'にら (nira)','Kucai','T'],
+    [180,'音','',9,'おと (oto)','Suara / bunyi','L'],
+    [181,'頁','',9,'おおがい','Kepala / halaman','B'],
+    [182,'風','',9,'かぜ (kaze)','Angin','A'],
+    [183,'飛','',9,'とぶ (tobu)','Terbang','K'],
+    [184,'食','飠',9,'しょく / しょくへん','Makan','K'],
+    [185,'首','',9,'くび (kubi)','Leher / kepala','B'],
+    [186,'香','',9,'かおり (kaori)','Aroma / wangi','L'],
+    [187,'馬','',10,'うま (uma)','Kuda','H'],
+    [188,'骨','',10,'ほね (hone)','Tulang','B'],
+    [189,'高','',10,'たかい (takai)','Tinggi','L'],
+    [190,'髟','',10,'かみがしら','Rambut panjang','B'],
+    [191,'鬥','',10,'とうがまえ','Bertarung','K'],
+    [192,'鬯','',10,'ちょう','Rempah anggur','T'],
+    [193,'鬲','',10,'かなえ','Periuk kaki tiga','D'],
+    [194,'鬼','',10,'おに (oni)','Hantu / iblis','M'],
+    [195,'魚','',11,'うお / さかな','Ikan','H'],
+    [196,'鳥','',11,'とり (tori)','Burung','H'],
+    [197,'鹵','',11,'ろ (ro)','Garam','A'],
+    [198,'鹿','',11,'しか (shika)','Rusa','H'],
+    [199,'麥','麦',11,'むぎ (mugi)','Gandum','T'],
+    [200,'麻','',11,'あさ (asa)','Rami','T'],
+    [201,'黃','黄',12,'きいろ (kiiro)','Kuning','L'],
+    [202,'黍','',12,'きび (kibi)','Jawawut','T'],
+    [203,'黑','黒',12,'くろ (kuro)','Hitam','L'],
+    [204,'黹','',12,'ふつ','Sulaman','D'],
+    [205,'黽','',13,'べん','Katak','H'],
+    [206,'鼎','',13,'かなえ','Kaki tiga','D'],
+    [207,'鼓','',13,'つづみ','Genderang','D'],
+    [208,'鼠','',13,'ねずみ','Tikus','H'],
+    [209,'鼻','',14,'はな (hana)','Hidung','B'],
+    [210,'齊','斉',14,'せい','Sama rata','L'],
+    [211,'齒','歯',15,'は (ha)','Gigi','B'],
+    [212,'龍','竜',16,'りゅう','Naga','H'],
+    [213,'龜','亀',16,'かめ','Kura-kura','H'],
+    [214,'龠','',17,'やく','Seruling','D']
+  ];
+
+  // State for Radikal Kanji UI
+  const rk = { tab:'list', q:'', cat:'', stroke:'', picked:null, quiz:null };
+
+  function matchKanjiForRadical(radRow){
+    if(typeof kanjiData === 'undefined' || !Array.isArray(kanjiData) || !kanjiData.length) return [];
+    const chars = new Set([radRow[1]]);
+    if(radRow[2]) for(const ch of radRow[2]) if(ch.trim()) chars.add(ch);
+    return kanjiData.filter(k => {
+      if(!k || !k.radical) return false;
+      if(chars.has(k.radical)) return true;
+      for(const ch of chars){ if(k.radical.indexOf(ch) >= 0) return true; }
+      return false;
+    });
+  }
+
+  function strokeBucket(s){
+    if(s<=2) return '1-2';
+    if(s<=4) return '3-4';
+    if(s<=6) return '5-6';
+    return '7+';
+  }
+
+  function filteredRadicals(){
+    const q = rk.q.trim().toLowerCase();
+    return RAD214.filter(r => {
+      if(rk.cat && r[6] !== rk.cat) return false;
+      if(rk.stroke && strokeBucket(r[3]) !== rk.stroke) return false;
+      if(!q) return true;
+      const hay = [r[0], r[1], r[2], r[4], r[5], r[3]+' coretan'].join(' ').toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+  }
+
+  function makeQuizQuestion(){
+    const ans = RAD214[Math.floor(Math.random()*RAD214.length)];
+    const pool = [ans];
+    while(pool.length < 4){
+      const cand = RAD214[Math.floor(Math.random()*RAD214.length)];
+      if(!pool.some(x=>x[0]===cand[0]) && cand[5]!==ans[5]) pool.push(cand);
+    }
+    pool.sort(()=>Math.random()-0.5);
+    return {ans, opts:pool, picked:null};
+  }
+
+  function renderRadikalDetail(r){
+    const matches = matchKanjiForRadical(r);
+    const cat = RCAT[r[6]] || RCAT.L;
+    let body = '';
+    if(matches.length){
+      body = '<div class="p-sub" style="margin-top:8px">Ditemukan <b>'+matches.length+'</b> kanji di koleksi lokal:</div>'
+        + '<div class="rk-kanji-grid">'
+        + matches.slice(0,60).map(k=>{
+            const idx = kanjiData.indexOf(k);
+            return '<button type="button" class="rk-kbtn" data-open-k="'+idx+'"><b>'+esc(k.kanji)+'</b><small>'+esc((k.meaning||'').split(/[;,]/)[0])+'</small></button>';
+          }).join('')
+        + '</div>';
+    } else if(typeof kanjiData !== 'undefined' && kanjiData.length){
+      body = '<div class="p-sub" style="margin-top:8px">Belum ada kanji dengan radikal ini di koleksi lokal.</div>';
+    } else {
+      body = '<div class="p-sub" style="margin-top:8px">Daftar 214 radikal aktif 100% offline. Download data kanji di Settings untuk melihat contoh kanji.</div>';
+    }
+    return '<div class="rk-detail">'
+      + '<div class="rk-detail-top">'
+      + '<div class="rk-detail-big">'+esc(r[1])+'</div>'
+      + '<div style="flex:1;min-width:0">'
+      + '<div style="font-weight:800;font-size:1.05rem;color:var(--v5-ink-1)">'+esc(r[5])+' <small style="color:var(--v5-ink-3);font-weight:600">#'+r[0]+'</small></div>'
+      + '<div class="p-sub" style="margin-top:2px">'+esc(r[4])+(r[2]?' · Varian: <b style="color:var(--v5-accent)">'+esc(r[2])+'</b>':'')+'</div>'
+      + '<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">'
+      + '<span class="g-chip" style="padding:4px 10px!important;min-height:auto!important;font-size:.74rem!important">'+r[3]+' coretan</span>'
+      + '<span class="g-chip" style="padding:4px 10px!important;min-height:auto!important;font-size:.74rem!important;border-color:'+cat[1]+'!important">'+esc(cat[0])+'</span>'
+      + '</div></div></div>'
+      + '<div class="v5-util-bar" style="justify-content:flex-start">'
+      + '<button type="button" class="v5-util-btn" onclick="v5Speak(\''+esc(r[4].split(/[\s(]/)[0])+'\')">🔊 Dengar Nama</button>'
+      + '<button type="button" class="v5-util-btn" onclick="v5CloseRadDetail()">Tutup</button>'
+      + '</div>'
+      + body + '</div>';
+  }
+
+  window.v5CloseRadDetail = function(){ rk.picked = null; window.renderBushu(); };
+
+  window.renderBushu = function(){
+    const el = $('bushuSection');
+    if(!el) return;
+    let h = '<div class="rk-head"><h2>漢 Radikal Kanji (214 Bushu)</h2>'
+      + '<span class="v5-ver-badge" style="font-size:.72rem;margin:0">Offline</span></div>';
+    h += '<div class="rk-tabs">'
+      + '<button type="button" class="g-btn'+(rk.tab==='list'?'':' alt')+'" data-rk-tab="list">📚 Daftar 214 Radikal</button>'
+      + '<button type="button" class="g-btn'+(rk.tab==='quiz'?'':' alt')+'" data-rk-tab="quiz">🎮 Kuis Radikal</button>'
+      + '</div>';
+
+    if(rk.tab === 'quiz'){
+      if(!rk.quiz) rk.quiz = {i:0, total:10, score:0, streak:0, cur:makeQuizQuestion()};
+      const qz = rk.quiz;
+      if(qz.i >= qz.total){
+        h += '<div class="rk-quiz-card">'
+          + '<div style="font-size:2.6rem">🎉</div>'
+          + '<h3 style="margin:6px 0">Selesai!</h3>'
+          + '<div class="p-sub">Skor kamu: <b>'+qz.score+' / '+qz.total+'</b></div>'
+          + '<div style="margin-top:14px;display:flex;gap:8px;justify-content:center">'
+          + '<button type="button" class="g-btn" data-rk-qact="restart">🔁 Main Lagi</button>'
+          + '<button type="button" class="g-btn alt" data-rk-tab="list">Lihat Daftar</button>'
+          + '</div></div>';
+      } else {
+        const cur = qz.cur;
+        h += '<div class="rk-quiz-card">'
+          + '<div class="rk-stats" style="justify-content:space-between;margin-bottom:4px">'
+          + '<span>Soal <b>'+(qz.i+1)+'/'+qz.total+'</b></span>'
+          + '<span>Skor <b>'+qz.score+'</b> · Streak <b>'+qz.streak+'</b></span></div>'
+          + '<div class="rk-quiz-glyph">'+esc(cur.ans[1])+'</div>'
+          + '<div class="p-sub">'+cur.ans[3]+' coretan'+(cur.ans[2]?' · Varian: '+esc(cur.ans[2]):'')+'</div>'
+          + '<div class="p-sub" style="margin-top:4px;font-weight:700;color:var(--v5-ink-1)">Apa arti radikal ini?</div>'
+          + '<div class="rk-quiz-opts">'
+          + cur.opts.map(o=>{
+              let cls = 'rk-quiz-opt';
+              if(cur.picked !== null){
+                if(o[0] === cur.ans[0]) cls += ' ok';
+                else if(o[0] === cur.picked) cls += ' no';
+              }
+              return '<button type="button" class="'+cls+'" data-rk-qopt="'+o[0]+'"'+(cur.picked!==null?' disabled':'')+'>'+esc(o[5])+'</button>';
+            }).join('')
+          + '</div>'
+          + (cur.picked!==null
+              ? '<div style="margin-top:14px"><div class="p-sub" style="margin-bottom:8px"><b>'+esc(cur.ans[4])+'</b> — '+esc(cur.ans[5])+'</div>'
+                +'<button type="button" class="g-btn" style="width:100%" data-rk-qact="next">'+(qz.i+1>=qz.total?'Lihat Hasil':'Lanjut →')+'</button></div>'
+              : '')
+          + '</div>';
+      }
+      el.innerHTML = h;
+      bindRadikalEvents(el);
+      return;
+    }
+
+    // List tab
+    const list = filteredRadicals();
+    h += '<div class="rk-search-wrap">'
+      + '<input type="search" id="rkSearchInp" class="rk-search" placeholder="Cari radikal, arti, bacaan, no, atau coretan..." value="'+esc(rk.q)+'">'
+      + (rk.q ? '<button type="button" class="g-btn alt" data-rk-clear="1" style="padding:0 14px">✕</button>' : '')
+      + '</div>';
+
+    h += '<div class="g-chips" style="margin-bottom:8px">'
+      + '<button type="button" class="g-chip'+(rk.stroke===''?' on':'')+'" data-rk-stroke="">Semua Coretan</button>'
+      + ['1-2','3-4','5-6','7+'].map(s=>'<button type="button" class="g-chip'+(rk.stroke===s?' on':'')+'" data-rk-stroke="'+s+'">'+s+'</button>').join('')
+      + '</div>';
+
+    h += '<div class="g-chips" style="margin-bottom:10px">'
+      + '<button type="button" class="g-chip'+(rk.cat===''?' on':'')+'" data-rk-cat="">Semua</button>'
+      + Object.keys(RCAT).map(c=>'<button type="button" class="g-chip'+(rk.cat===c?' on':'')+'" data-rk-cat="'+c+'">'+RCAT[c][0]+'</button>').join('')
+      + '</div>';
+
+    h += '<div class="rk-stats"><span>Menampilkan <b>'+list.length+'</b> dari <b>214</b> radikal Kangxi</span>'
+      + (typeof kanjiData!=='undefined'&&kanjiData.length ? '<span>· <b>'+kanjiData.length+'</b> kanji lokal terhubung</span>' : '')
+      + '</div>';
+
+    if(rk.picked){
+      const pr = RAD214.find(x=>x[0]===rk.picked);
+      if(pr) h += renderRadikalDetail(pr);
+    }
+
+    const hasKanji = typeof kanjiData !== 'undefined' && Array.isArray(kanjiData) && kanjiData.length > 0;
+    h += '<div class="rk-grid">'
+      + list.map(r=>{
+          const cat = RCAT[r[6]] || RCAT.L;
+          const cnt = hasKanji ? matchKanjiForRadical(r).length : 0;
+          return '<button type="button" class="rk-card'+(rk.picked===r[0]?' on':'')+'" style="--c:'+cat[1]+'" data-rk-pick="'+r[0]+'">'
+            + '<span class="rk-num">#'+r[0]+' · '+r[3]+'c</span>'
+            + '<span class="rk-ch">'+esc(r[1])+'</span>'
+            + '<span class="rk-var">'+esc(r[2]||'')+'</span>'
+            + '<span class="rk-id">'+esc(r[5])+'</span>'
+            + (hasKanji && cnt ? '<span class="rk-cnt">'+cnt+' kanji</span>' : '')
+            + '</button>';
+        }).join('')
+      + '</div>';
+
+    el.innerHTML = h;
+    bindRadikalEvents(el);
+    const inp = $('rkSearchInp');
+    if(inp){
+      inp.addEventListener('input', ()=>{
+        rk.q = inp.value;
+        const pos = inp.selectionStart;
+        window.renderBushu();
+        const ni = $('rkSearchInp');
+        if(ni){ ni.focus(); try{ ni.setSelectionRange(pos,pos); }catch(e){} }
+      });
+    }
+  };
+
+  function bindRadikalEvents(el){
+    el.onclick = function(e){
+      const tab = e.target.closest('[data-rk-tab]');
+      if(tab){ rk.tab = tab.dataset.rkTab; window.renderBushu(); return; }
+      const clr = e.target.closest('[data-rk-clear]');
+      if(clr){ rk.q = ''; window.renderBushu(); return; }
+      const st = e.target.closest('[data-rk-stroke]');
+      if(st){ rk.stroke = st.dataset.rkStroke; window.renderBushu(); return; }
+      const ct = e.target.closest('[data-rk-cat]');
+      if(ct){ rk.cat = ct.dataset.rkCat; window.renderBushu(); return; }
+      const pk = e.target.closest('[data-rk-pick]');
+      if(pk){
+        rk.picked = parseInt(pk.dataset.rkPick,10);
+        window.renderBushu();
+        const det = el.querySelector('.rk-detail');
+        if(det) det.scrollIntoView({block:'nearest'});
+        return;
+      }
+      const ok = e.target.closest('[data-open-k]');
+      if(ok && typeof openKanjiModal === 'function'){
+        const idx = parseInt(ok.dataset.openK,10);
+        if(kanjiData[idx]) openKanjiModal(kanjiData[idx]);
+        return;
+      }
+      const qo = e.target.closest('[data-rk-qopt]');
+      if(qo && rk.quiz && rk.quiz.cur.picked === null){
+        const chosen = parseInt(qo.dataset.rkQopt,10);
+        rk.quiz.cur.picked = chosen;
+        const right = chosen === rk.quiz.cur.ans[0];
+        if(right){ rk.quiz.score++; rk.quiz.streak++; }
+        else { rk.quiz.streak = 0; }
+        if(typeof gameAnswer === 'function'){ try{ gameAnswer(right); }catch(err){} }
+        window.renderBushu();
+        return;
+      }
+      const qa = e.target.closest('[data-rk-qact]');
+      if(qa){
+        if(qa.dataset.rkQact==='restart'){ rk.quiz = {i:0, total:10, score:0, streak:0, cur:makeQuizQuestion()}; }
+        else if(qa.dataset.rkQact==='next'){ rk.quiz.i++; if(rk.quiz.i < rk.quiz.total) rk.quiz.cur = makeQuizQuestion(); }
+        window.renderBushu();
+      }
+    };
+  }
+
+  /* ---------- 5. Home Daily Progress Ring + Quick Shortcut Row ---------- */
+  function readQuestProgress(){
+    try{
+      const q = JSON.parse(localStorage.getItem('nihongoDailyQuest')||'{}');
+      const d = new Date().toISOString().slice(0,10);
+      const count = q.date===d ? (q.answered||q.count||0) : 0;
+      const streak = q.streak || 0;
+      return {count:Number(count)||0, target:10, streak:Number(streak)||0};
+    }catch(e){ return {count:0, target:10, streak:0}; }
+  }
+
+  function updateHomeHero(){
+    const menu = $('mainMenu');
+    if(!menu) return;
+    let wrap = $('v5HomeHero');
+    if(!wrap){
+      wrap = document.createElement('div');
+      wrap.id = 'v5HomeHero';
+      menu.insertBefore(wrap, menu.firstChild);
+    }
+    const qp = readQuestProgress();
+    const pct = Math.max(0, Math.min(1, qp.count / qp.target));
+    const r = 24, circ = 2 * Math.PI * r;
+    const offset = circ * (1 - pct);
+    const hardCnt = getHardMarks().length;
+    wrap.innerHTML = ''
+      + '<div class="v5-hero">'
+      + '<svg class="v5-ring" viewBox="0 0 60 60" aria-hidden="true">'
+      + '<circle cx="30" cy="30" r="'+r+'" fill="none" stroke="var(--v5-line)" stroke-width="6"/>'
+      + '<circle cx="30" cy="30" r="'+r+'" fill="none" stroke="var(--v5-accent)" stroke-width="6" stroke-linecap="round" '
+      + 'stroke-dasharray="'+circ.toFixed(1)+'" stroke-dashoffset="'+offset.toFixed(1)+'" transform="rotate(-90 30 30)"/>'
+      + '<text x="30" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="var(--v5-ink-1)">'+Math.round(pct*100)+'%</text>'
+      + '</svg>'
+      + '<div class="v5-hero-info">'
+      + '<div class="v5-hero-title"><span>Progres Harian</span><span>🔥 '+qp.streak+' hari</span></div>'
+      + '<div class="v5-hero-sub">Target quest: '+qp.count+' / '+qp.target+' soal'+(hardCnt?' · ★ '+hardCnt+' sulit':'')+'</div>'
+      + '</div></div>'
+      + '<div class="v5-quick-row">'
+      + '<button type="button" class="v5-quick-btn rad" onclick="showSection(\'bushuSection\')"><span class="ic">漢</span>Radikal 214</button>'
+      + '<button type="button" class="v5-quick-btn" onclick="showSection(\'fcSection\')"><span class="ic">🃏</span>Flashcard</button>'
+      + '<button type="button" class="v5-quick-btn" onclick="showSection(\'kamusSection\')"><span class="ic">📕</span>Kamus</button>'
+      + '</div>';
+  }
+
+  /* ---------- 6. Inject Radikal Kanji button in Kanji Section & Side Menu ---------- */
+  function injectRadikalShortcuts(){
+    const ks = $('kanjiSection');
+    if(ks && !$('v5KanjiRadBtn')){
+      const btn = document.createElement('button');
+      btn.id = 'v5KanjiRadBtn';
+      btn.type = 'button';
+      btn.className = 'g-btn alt';
+      btn.style.cssText = 'width:100%;margin:8px 0 12px';
+      btn.textContent = '漢 Buka 214 Radikal Kanji (Bushu) & Kuis';
+      btn.onclick = () => showSection('bushuSection');
+      const grid = $('kanjiGrid');
+      if(grid && grid.parentNode) grid.parentNode.insertBefore(btn, grid);
+    }
+    const sm = $('sideMenu');
+    if(sm && !$('v5SideRadBtn')){
+      const item = document.createElement('div');
+      item.id = 'v5SideRadBtn';
+      item.className = 'side-menu-item';
+      item.innerHTML = '<span class="icon">漢</span><span>Radikal Kanji (214)</span>';
+      item.onclick = () => { if(typeof toggleMenu==='function') toggleMenu(false); showSection('bushuSection'); };
+      const firstItem = sm.querySelector('.side-menu-item');
+      if(firstItem && firstItem.parentNode) firstItem.parentNode.insertBefore(item, firstItem);
+    }
+  }
+
+  /* ---------- 7. Augment openKanjiModal with TTS & Hard Mark ---------- */
+  const _origOpenKanjiModal = window.openKanjiModal;
+  if(typeof _origOpenKanjiModal === 'function'){
+    window.openKanjiModal = function(k){
+      _origOpenKanjiModal(k);
+      const mc = $('kanjiModalContent');
+      if(!mc || !k || $('v5KmUtil')) return;
+      const key = 'k:' + (k.kanji||'');
+      const marked = window.v5IsHard(key);
+      const bar = document.createElement('div');
+      bar.id = 'v5KmUtil';
+      bar.className = 'v5-util-bar';
+      const sayText = (k.kanji||'') + (k.kunYomi ? '。'+k.kunYomi.split(/[、,\s]/)[0] : '');
+      bar.innerHTML = ''
+        + '<button type="button" class="v5-util-btn" onclick="v5Speak(\''+esc(sayText)+'\')">🔊 Audio</button>'
+        + '<button type="button" class="v5-util-btn'+(marked?' marked':'')+'" onclick="v5ToggleHard(\''+esc(key)+'\', this)">'+(marked?'★ Ditandai Sulit':'☆ Tandai Sulit')+'</button>'
+        + (k.radical ? '<button type="button" class="v5-util-btn" onclick="closeKanjiModal();showSection(\'bushuSection\')">漢 Radikal '+esc(k.radical)+'</button>' : '');
+      mc.insertBefore(bar, mc.firstChild);
+    };
+  }
+
+  /* ---------- 8. Augment fcSection with TTS & Hard Mark ---------- */
+  const fcObserver = new MutationObserver(()=>{
+    const fc = $('fcSection');
+    if(!fc || fc.style.display==='none') return;
+    const card = fc.querySelector('.fc-card b');
+    if(!card || fc.querySelector('#v5FcUtil')) return;
+    const txt = (card.textContent||'').trim();
+    if(!txt || txt==='🎉') return;
+    const key = 'fc:' + txt;
+    const marked = window.v5IsHard(key);
+    const bar = document.createElement('div');
+    bar.id = 'v5FcUtil';
+    bar.className = 'v5-util-bar';
+    bar.innerHTML = ''
+      + '<button type="button" class="v5-util-btn" onclick="v5Speak(\''+esc(txt)+'\')">🔊 Dengar</button>'
+      + '<button type="button" class="v5-util-btn'+(marked?' marked':'')+'" onclick="v5ToggleHard(\''+esc(key)+'\', this)">'+(marked?'★ Ditandai Sulit':'☆ Tandai Sulit')+'</button>';
+    const row = fc.querySelector('.fc-row');
+    if(row && row.parentNode) row.parentNode.insertBefore(bar, row);
+  });
+
+  /* ---------- 9. Wrap showSection cleanly ---------- */
+  const _origShow = window.showSection;
+  if(typeof _origShow === 'function'){
+    window.showSection = function(id, h){
+      _origShow(id, h);
+      if(id === 'bushuSection'){
+        window.renderBushu();
+        const t = document.querySelector('.header h1');
+        if(t) t.innerHTML = '漢 Radikal Kanji <small class="v5-ver-badge">214</small>';
+      } else if(id === 'mainMenu'){
+        updateHomeHero();
+        const t = document.querySelector('.header h1');
+        if(t) t.innerHTML = '📚 Nihonggo no Vin <small class="v5-ver-badge">v5.0</small>';
+      } else if(id === 'settingsSection'){
+        injectAccentSettings();
+      } else if(id === 'kanjiSection'){
+        injectRadikalShortcuts();
+      }
+    };
+  }
+
+  /* ---------- Boot ---------- */
+  function boot(){
+    updateHomeHero();
+    injectAccentSettings();
+    injectRadikalShortcuts();
+    const fc = $('fcSection');
+    if(fc) fcObserver.observe(fc, {childList:true});
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+
 </body>
 </html>

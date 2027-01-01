@@ -1,0 +1,3422 @@
+{
+  "version": "5.3",
+  "source_kanji_count": 2383,
+  "total_groups": 683,
+  "groups": [
+    {
+      "group": "待持特時詩侍",
+      "hint": "Keluarga fonetik 寺 — bedakan lewat radikal kiri (jalan/tangan/sapi/waktu/kata).",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "右左石",
+      "hint": "Cek arah goresan pertama dan komponen kotak 口.",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "大太犬天夫央",
+      "hint": "Hanya beda 1 titik atau 1 garis di atas/bawah.",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "人入八",
+      "hint": "Bentuk kaki mirip; perhatikan garis mana yang lebih panjang.",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "日目白自百旧",
+      "hint": "Bedakan jumlah garis horizontal di dalam kotak.",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "未末本木朱",
+      "hint": "未 pendek atas (belum), 末 panjang atas (ujung), 本 garis bawah (akar/buku).",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "牛午千干于",
+      "hint": "Perhatikan apakah garis vertikal menembus ke atas.",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "士土工王玉主",
+      "hint": "Bandingkan panjang garis atas vs bawah & titik.",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "貝見頁",
+      "hint": "Bagian kaki kerang/mata/kepala hampir serupa.",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "鳥烏島鳴鶏鴨",
+      "hint": "烏 (gagak) tidak punya 1 garis mata dibanding 鳥 (burung).",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "問間聞開閉関",
+      "hint": "Semua memakai gerbang 門; fokus pada komponen tengah.",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "力刀万方",
+      "hint": "Perhatikan ujung garis yang menembus ke atas.",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "田由甲申電",
+      "hint": "Posisi tiang vertikal yang menembus kotak 田.",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "晴清情精請静",
+      "hint": "Keluarga 青 (sei/shō); radikal kiri menentukan arti.",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "買売読続",
+      "hint": "Bentuk atas mirip; bedakan beli/jual/baca/lanjut.",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "運連軍車",
+      "hint": "Semua berkaitan dengan kendaraan/roda (車).",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "休体",
+      "hint": "人+木 = istirahat; 人+本 = tubuh.",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "近遠違道通",
+      "hint": "Semua memakai radikal 辶 (jalan/perjalanan).",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "飲飯館食",
+      "hint": "Semua memakai radikal 食 (makan/makanan).",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "銀行往得",
+      "hint": "Radikal 彳 (langkah kaki) sering muncul di kata gerak.",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "語話記計読説",
+      "hint": "Radikal 言 (bicara/bahasa) di sisi kiri.",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "海毎母毒",
+      "hint": "Bagian kanan mirip; cek jumlah titik & garis.",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "茶薬草花落",
+      "hint": "Radikal 艹 (rumput/tanaman) di bagian atas.",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "校交絞効郊",
+      "hint": "Keluarga fonetik 交 (kō).",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "今令冷鈴零",
+      "hint": "Titik di bawah atap membedakan 今 (sekarang) vs 令 (perintah).",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "線泉原願",
+      "hint": "Komponen 白+水 berhubungan dengan mata air/sumber.",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "壁璧",
+      "hint": "Dinding memakai 土 (tanah), permata memakai 玉 (raja).",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "微徴",
+      "hint": "Bagian tengah bawah berbeda (几 vs 王).",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "季秀委",
+      "hint": "Bagian atas memakai 禾 (padi/tangkai).",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "早草章",
+      "hint": "Komponen 早 (pagi/cepat) di dalam karakter.",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "育盲望",
+      "hint": "Komponen 月 (bulan/daging) di bagian bawah.",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "寺持時待",
+      "hint": "Komponen 寺 muncul berulang dengan radikal berbeda.",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "方放防訪房芳",
+      "hint": "Keluarga fonetik 方 (hō/bō).",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "工功空紅江項",
+      "hint": "Keluarga fonetik 工 (kō).",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "可何河荷歌奇",
+      "hint": "Keluarga fonetik 可 (ka).",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "包抱泡砲飽",
+      "hint": "Keluarga fonetik 包 (hō).",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "反板坂返版飯",
+      "hint": "Keluarga fonetik 反 (han).",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "半判伴畔",
+      "hint": "Keluarga fonetik 半 (han).",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "良朗浪狼",
+      "hint": "Keluarga fonetik 良 (ryō/rō).",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "皮波彼被破疲",
+      "hint": "Keluarga fonetik 皮 (hi/ha).",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "非悲罪排輩",
+      "hint": "Keluarga fonetik 非 (hi).",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "同銅洞筒胴",
+      "hint": "Keluarga fonetik 同 (dō).",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "周調週彫",
+      "hint": "Keluarga fonetik 周 (shū/chō).",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "直植置値",
+      "hint": "Keluarga fonetik 直 (choku/shoku).",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "相想箱霜",
+      "hint": "Keluarga fonetik 相 (sō).",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "生性姓星",
+      "hint": "Keluarga fonetik 生 (sei/shō).",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "正証政整征",
+      "hint": "Keluarga fonetik 正 (sei/shō).",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "成城誠盛",
+      "hint": "Keluarga fonetik 成 (sei/jō).",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "分粉紛雰",
+      "hint": "Keluarga fonetik 分 (bun/fun).",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "市姉肺",
+      "hint": "Komponen 市/巾 — perhatikan bagian atas & kiri.",
+      "type": "bentuk_mirip"
+    },
+    {
+      "group": "七丁",
+      "hint": "Radikal sama (一) dengan 2 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "三上下万丈与",
+      "hint": "Radikal sama (一) dengan 3 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "不丑",
+      "hint": "Radikal sama (一) dengan 4 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "世丘且丙",
+      "hint": "Radikal sama (一) dengan 5 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "両丞",
+      "hint": "Radikal sama (一) dengan 6 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "主丼",
+      "hint": "Radikal sama (丶) dengan 5 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "久之",
+      "hint": "Radikal sama (丿) dengan 3 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "也乞",
+      "hint": "Radikal sama (乙) dengan 3 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "乾亀",
+      "hint": "Radikal sama (乙) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "五互井",
+      "hint": "Radikal sama (二) dengan 4 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "交亥亦",
+      "hint": "Radikal sama (亠) dengan 6 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "京享",
+      "hint": "Radikal sama (亠) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "亭亮",
+      "hint": "Radikal sama (亠) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "今介仏仁",
+      "hint": "Radikal sama (人) dengan 4 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "代以仕付他令仙",
+      "hint": "Radikal sama (人) dengan 5 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "休会件任伝仲企伊仮仰",
+      "hint": "Radikal sama (人) dengan 6 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "伏伐伍伎",
+      "hint": "Radikal sama (人) dengan 6 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "何体作住位余似低伸伺",
+      "hint": "Radikal sama (人) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "佐伴伯佑伽但伶",
+      "hint": "Radikal sama (人) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "使供例依価併舎佳侍侮",
+      "hint": "Radikal sama (人) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "侃侑",
+      "hint": "Radikal sama (人) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "信係便保促俊侵俗侯侶",
+      "hint": "Radikal sama (人) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "借候値倒個倍修倉俳倫",
+      "hint": "Radikal sama (人) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "俵俸俺倭倣倹倖",
+      "hint": "Radikal sama (人) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "側偶停健偽偏偵偲",
+      "hint": "Radikal sama (人) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "備偉僅傍傘",
+      "hint": "Radikal sama (人) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "働傾催債傷僧傑傲",
+      "hint": "Radikal sama (人) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "像僚僕",
+      "hint": "Radikal sama (人) dengan 14 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "億儀舗",
+      "hint": "Radikal sama (人) dengan 15 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "優償",
+      "hint": "Radikal sama (人) dengan 17 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "元允",
+      "hint": "Radikal sama (儿) dengan 4 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "先光兆充",
+      "hint": "Radikal sama (儿) dengan 6 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "児克",
+      "hint": "Radikal sama (儿) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "六公",
+      "hint": "Radikal sama (八) dengan 4 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "具典",
+      "hint": "Radikal sama (八) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "円内",
+      "hint": "Radikal sama (冂) dengan 4 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "冷冴冶",
+      "hint": "Radikal sama (冫) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "凄凍准凌",
+      "hint": "Radikal sama (冫) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "出凸凹",
+      "hint": "Radikal sama (凵) dengan 5 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "分切刈",
+      "hint": "Radikal sama (刀) dengan 4 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "列刑",
+      "hint": "Radikal sama (刀) dengan 6 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "別初判利",
+      "hint": "Radikal sama (刀) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "制刻到券刺刷刹",
+      "hint": "Radikal sama (刀) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "前則削",
+      "hint": "Radikal sama (刀) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "剤剣剛剖剝",
+      "hint": "Radikal sama (刀) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "副剰",
+      "hint": "Radikal sama (刀) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "割創",
+      "hint": "Radikal sama (刀) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "加功",
+      "hint": "Radikal sama (力) dengan 5 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "助労努励",
+      "hint": "Radikal sama (力) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "効劾",
+      "hint": "Radikal sama (力) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "勇勅勁勃",
+      "hint": "Radikal sama (力) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "動務勘",
+      "hint": "Radikal sama (力) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "勝勤募",
+      "hint": "Radikal sama (力) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "勢勧",
+      "hint": "Radikal sama (力) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "匂勾匁",
+      "hint": "Radikal sama (勹) dengan 4 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "匠匡",
+      "hint": "Radikal sama (匚) dengan 6 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "区匹",
+      "hint": "Radikal sama (匸) dengan 4 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "午升",
+      "hint": "Radikal sama (十) dengan 4 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "協卒卓",
+      "hint": "Radikal sama (十) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "南単卑",
+      "hint": "Radikal sama (十) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "危印",
+      "hint": "Radikal sama (卩) dengan 6 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "卵却即",
+      "hint": "Radikal sama (卩) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "厚厘",
+      "hint": "Radikal sama (厂) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "友反収双",
+      "hint": "Radikal sama (又) dengan 4 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "取受叔",
+      "hint": "Radikal sama (又) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "右台古可号史召司句只",
+      "hint": "Radikal sama (口) dengan 5 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "叶𠮟",
+      "hint": "Radikal sama (口) dengan 5 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "名同合向吸各叫吉后吐",
+      "hint": "Radikal sama (口) dengan 6 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "告否君吹含呈呉吟呂",
+      "hint": "Radikal sama (口) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "味和命呼周呪",
+      "hint": "Radikal sama (口) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "品咲哀咽哉",
+      "hint": "Radikal sama (口) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "員哲唆唐唇唄哺啄",
+      "hint": "Radikal sama (口) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "問商唱唯啓喝唾",
+      "hint": "Radikal sama (口) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "喜営喫善喪喚喬喉喩",
+      "hint": "Radikal sama (口) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "嗅嘆嗣",
+      "hint": "Radikal sama (口) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "器噴嘱嘲",
+      "hint": "Radikal sama (口) dengan 15 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "四囚",
+      "hint": "Radikal sama (囗) dengan 5 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "回因団",
+      "hint": "Radikal sama (囗) dengan 6 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "図困囲",
+      "hint": "Radikal sama (囗) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "国固",
+      "hint": "Radikal sama (囗) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "地在圭",
+      "hint": "Radikal sama (土) dengan 6 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "坊均坂坑",
+      "hint": "Radikal sama (土) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "垂坪尭",
+      "hint": "Radikal sama (土) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "型城垣",
+      "hint": "Radikal sama (土) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "堂域基執埼堀培堆",
+      "hint": "Radikal sama (土) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "場報塔塁塚堅堤堪塀堕",
+      "hint": "Radikal sama (土) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "塩塗塞墓塊塑塡",
+      "hint": "Radikal sama (土) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "増境塾墨",
+      "hint": "Radikal sama (土) dengan 14 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "墜墳",
+      "hint": "Radikal sama (土) dengan 15 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "壊壁壌壇墾",
+      "hint": "Radikal sama (土) dengan 16 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "売声壱",
+      "hint": "Radikal sama (士) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "天夫太",
+      "hint": "Radikal sama (大) dengan 4 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "失央",
+      "hint": "Radikal sama (大) dengan 5 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "奈奇奉奔",
+      "hint": "Radikal sama (大) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "契奏奎",
+      "hint": "Radikal sama (大) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "好如妃妄",
+      "hint": "Radikal sama (女) dengan 6 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "妥妙妊妨妖",
+      "hint": "Radikal sama (女) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "始妹姉妻委姓妬",
+      "hint": "Radikal sama (女) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "姿威姻",
+      "hint": "Radikal sama (女) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "娘姫娠娯",
+      "hint": "Radikal sama (女) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "婦婚婆",
+      "hint": "Radikal sama (女) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "媛媒婿",
+      "hint": "Radikal sama (女) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "嫌嫁嫉",
+      "hint": "Radikal sama (女) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "字存",
+      "hint": "Radikal sama (子) dengan 6 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "学季孟",
+      "hint": "Radikal sama (子) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "安宅守宇",
+      "hint": "Radikal sama (宀) dengan 6 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "完宏",
+      "hint": "Radikal sama (宀) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "定実官宝宛宗宙宜",
+      "hint": "Radikal sama (宀) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "室客宣宥",
+      "hint": "Radikal sama (宀) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "家容害宮宰宴宵",
+      "hint": "Radikal sama (宀) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "寄宿密寂寅",
+      "hint": "Radikal sama (宀) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "富寒",
+      "hint": "Radikal sama (宀) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "寝寛",
+      "hint": "Radikal sama (宀) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "察寧寡",
+      "hint": "Radikal sama (宀) dengan 14 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "審寮",
+      "hint": "Radikal sama (宀) dengan 15 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "対寿",
+      "hint": "Radikal sama (寸) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "専封",
+      "hint": "Radikal sama (寸) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "将射",
+      "hint": "Radikal sama (寸) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "尊尋",
+      "hint": "Radikal sama (寸) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "尻尼",
+      "hint": "Radikal sama (尸) dengan 5 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "局尾尿",
+      "hint": "Radikal sama (尸) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "居届屈",
+      "hint": "Radikal sama (尸) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "岸岩岡岳岬",
+      "hint": "Radikal sama (山) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "峡峠",
+      "hint": "Radikal sama (山) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "島峰峻",
+      "hint": "Radikal sama (山) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "崎崩崇崖崚",
+      "hint": "Radikal sama (山) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "嵯嵩",
+      "hint": "Radikal sama (山) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "州巡",
+      "hint": "Radikal sama (巛) dengan 6 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "左巨巧",
+      "hint": "Radikal sama (工) dengan 5 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "己巳",
+      "hint": "Radikal sama (己) dengan 3 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "市布",
+      "hint": "Radikal sama (巾) dengan 5 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "帝帥",
+      "hint": "Radikal sama (巾) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "帰席師帯",
+      "hint": "Radikal sama (巾) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "常帳",
+      "hint": "Radikal sama (巾) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "幅帽",
+      "hint": "Radikal sama (巾) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "広庁",
+      "hint": "Radikal sama (广) dengan 5 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "床序",
+      "hint": "Radikal sama (广) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "店府底",
+      "hint": "Radikal sama (广) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "座庭庫",
+      "hint": "Radikal sama (广) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "康庶庸",
+      "hint": "Radikal sama (广) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "廃廊",
+      "hint": "Radikal sama (广) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "式弐",
+      "hint": "Radikal sama (弋) dengan 6 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "引弔",
+      "hint": "Radikal sama (弓) dengan 4 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "弥弦",
+      "hint": "Radikal sama (弓) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "強張",
+      "hint": "Radikal sama (弓) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "彩彫彬彪",
+      "hint": "Radikal sama (彡) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "彼往径征",
+      "hint": "Radikal sama (彳) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "後待律",
+      "hint": "Radikal sama (彳) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "徒従徐",
+      "hint": "Radikal sama (彳) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "御復循",
+      "hint": "Radikal sama (彳) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "徴徳",
+      "hint": "Radikal sama (彳) dengan 14 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "忘快応志忍忌",
+      "hint": "Radikal sama (心) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "性念怖忠怪怜",
+      "hint": "Radikal sama (心) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "思急怒恒悔怠恨怨",
+      "hint": "Radikal sama (心) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "恐息恥悩恋恵悟恩恭悦",
+      "hint": "Radikal sama (心) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "恣悌恕",
+      "hint": "Radikal sama (心) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "悪情患惨惜悼悠惧惟惇",
+      "hint": "Radikal sama (心) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "悲惑慌愉惣惰",
+      "hint": "Radikal sama (心) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "意感想愛慎愚慈慨愁慄",
+      "hint": "Radikal sama (心) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "慣憎態慢慕",
+      "hint": "Radikal sama (心) dengan 14 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "慮慰慶憂憤慧憧憬",
+      "hint": "Radikal sama (心) dengan 15 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "憲憶懐憾憩",
+      "hint": "Radikal sama (心) dengan 16 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "我戒",
+      "hint": "Radikal sama (戈) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "所房",
+      "hint": "Radikal sama (戶) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "打払",
+      "hint": "Radikal sama (手) dengan 5 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "投抜折技批抗抑択把扶",
+      "hint": "Radikal sama (手) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "押招抱担承拝拡拠拒抵",
+      "hint": "Radikal sama (手) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "拘拍抽披拐拓拙抹拉",
+      "hint": "Radikal sama (手) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "持指拶拾挟拭挑括拷",
+      "hint": "Radikal sama (手) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "捕挨捜挙振挫挿拳捉捗",
+      "hint": "Radikal sama (手) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "探掛接採掃掘捨捻推授",
+      "hint": "Radikal sama (手) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "措描掲控排据捷捺",
+      "hint": "Radikal sama (手) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "換提援揮握揺揚搭掌",
+      "hint": "Radikal sama (手) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "損携搬摂搾",
+      "hint": "Radikal sama (手) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "撃撤撮摩撲摯",
+      "hint": "Radikal sama (手) dengan 15 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "操擁",
+      "hint": "Radikal sama (手) dengan 16 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "擦擬",
+      "hint": "Radikal sama (手) dengan 17 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "改攻",
+      "hint": "Radikal sama (攴) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "政故",
+      "hint": "Radikal sama (攴) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "教敗救",
+      "hint": "Radikal sama (攴) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "散敬敦敢",
+      "hint": "Radikal sama (攴) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "敵敷",
+      "hint": "Radikal sama (攴) dengan 15 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "斐斑",
+      "hint": "Radikal sama (文) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "断斬",
+      "hint": "Radikal sama (斤) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "族旋",
+      "hint": "Radikal sama (方) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "旧旦",
+      "hint": "Radikal sama (日) dengan 5 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "早旬旨旭",
+      "hint": "Radikal sama (日) dengan 6 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "明易昔昇昌昆旺昂",
+      "hint": "Radikal sama (日) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "映春昼昨星昭是昧昴",
+      "hint": "Radikal sama (日) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "時晋晃晏晟",
+      "hint": "Radikal sama (日) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "景晴晩普智暑晶暁",
+      "hint": "Radikal sama (日) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "暗暖暇暉",
+      "hint": "Radikal sama (日) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "暮暦暢",
+      "hint": "Radikal sama (日) dengan 14 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "暴暫",
+      "hint": "Radikal sama (日) dengan 15 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "曙曖",
+      "hint": "Radikal sama (日) dengan 17 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "曽曹",
+      "hint": "Radikal sama (曰) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "最替",
+      "hint": "Radikal sama (曰) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "服朋",
+      "hint": "Radikal sama (月) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "朗朔朕",
+      "hint": "Radikal sama (月) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "朝期",
+      "hint": "Radikal sama (月) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "本末未札",
+      "hint": "Radikal sama (木) dengan 5 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "机朴朱朽",
+      "hint": "Radikal sama (木) dengan 6 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "来束村材条杉李杜杏",
+      "hint": "Radikal sama (木) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "東果杯林枚板枝枕松枠",
+      "hint": "Radikal sama (木) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "析枢",
+      "hint": "Radikal sama (木) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "査栄柱柔枯染柄柳栃架",
+      "hint": "Radikal sama (木) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "柿某柚柊柵柾",
+      "hint": "Radikal sama (木) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "校格根桁案株核梅桜栽",
+      "hint": "Radikal sama (木) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "栗桑桂桐桃桟栓栞",
+      "hint": "Radikal sama (木) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "械梨梓梗梢梧",
+      "hint": "Radikal sama (木) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "極森植棒検棋棟棚椎棺",
+      "hint": "Radikal sama (木) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "椅椋",
+      "hint": "Radikal sama (木) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "業楽棄楊椿楠楼椰楓楷",
+      "hint": "Radikal sama (木) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "構様模概樺槙榛",
+      "hint": "Radikal sama (木) dengan 14 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "権横標槽槻",
+      "hint": "Radikal sama (木) dengan 15 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "機橋樹橘",
+      "hint": "Radikal sama (木) dengan 16 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "欧欣",
+      "hint": "Radikal sama (欠) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "欺款欽",
+      "hint": "Radikal sama (欠) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "歩武",
+      "hint": "Radikal sama (止) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "残殊殉",
+      "hint": "Radikal sama (歹) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "殿毀",
+      "hint": "Radikal sama (殳) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "永氷汁氾",
+      "hint": "Radikal sama (水) dengan 5 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "池汚汗江汎汐",
+      "hint": "Radikal sama (水) dengan 6 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "決求沈沢沖没沙汽汰沃",
+      "hint": "Radikal sama (水) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "注法治泳況河油波泊泥",
+      "hint": "Radikal sama (水) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "沸沿泣沼泡泌",
+      "hint": "Radikal sama (水) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "海洋活洗泉浅派津浄洞",
+      "hint": "Radikal sama (水) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "洪洲洸洵",
+      "hint": "Radikal sama (水) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "流消浮浴涙浜浦浩泰浸",
+      "hint": "Radikal sama (水) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "済深清混液涼渉渋淡添",
+      "hint": "Radikal sama (水) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "涯淳淑渇渓渚淫",
+      "hint": "Radikal sama (水) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "渡港満減湾測温湖湯湿",
+      "hint": "Radikal sama (水) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "滋渦湧渥",
+      "hint": "Radikal sama (水) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "漢溺準溶源滞滅滑滝漠",
+      "hint": "Radikal sama (水) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "溝滉",
+      "hint": "Radikal sama (水) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "演漁滴漏漫漂漬漆漱漸",
+      "hint": "Radikal sama (水) dengan 14 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "潰潟潮潜潔潤澄",
+      "hint": "Radikal sama (水) dengan 15 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "濃激濁澪",
+      "hint": "Radikal sama (水) dengan 16 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "灯灰",
+      "hint": "Radikal sama (火) dengan 6 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "炎炉炊",
+      "hint": "Radikal sama (火) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "点炭為",
+      "hint": "Radikal sama (火) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "無然焼焦煮",
+      "hint": "Radikal sama (火) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "煙照煎煩",
+      "hint": "Radikal sama (火) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "熱熟熙",
+      "hint": "Radikal sama (火) dengan 15 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "燃燎",
+      "hint": "Radikal sama (火) dengan 16 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "燥燦",
+      "hint": "Radikal sama (火) dengan 17 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "物牧",
+      "hint": "Radikal sama (牛) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "状狂",
+      "hint": "Radikal sama (犬) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "独狭狩",
+      "hint": "Radikal sama (犬) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "猫猛猪猟",
+      "hint": "Radikal sama (犬) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "献猿",
+      "hint": "Radikal sama (犬) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "獲獣",
+      "hint": "Radikal sama (犬) dengan 16 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "珍玲",
+      "hint": "Radikal sama (玉) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "班珠",
+      "hint": "Radikal sama (玉) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "理現球琢琉",
+      "hint": "Radikal sama (玉) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "琴瑛琳",
+      "hint": "Radikal sama (玉) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "瑞瑚瑶",
+      "hint": "Radikal sama (玉) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "瑠瑳",
+      "hint": "Radikal sama (玉) dengan 14 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "田由申甲",
+      "hint": "Radikal sama (田) dengan 5 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "男町",
+      "hint": "Radikal sama (田) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "界畑畏",
+      "hint": "Radikal sama (田) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "留畜畔畝",
+      "hint": "Radikal sama (田) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "略異",
+      "hint": "Radikal sama (田) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "番畳",
+      "hint": "Radikal sama (田) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "病疲症疾",
+      "hint": "Radikal sama (疒) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "痩痛痢痘",
+      "hint": "Radikal sama (疒) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "癒癖",
+      "hint": "Radikal sama (疒) dengan 18 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "皆皇",
+      "hint": "Radikal sama (白) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "盗盛",
+      "hint": "Radikal sama (皿) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "監盤",
+      "hint": "Radikal sama (皿) dengan 15 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "直盲",
+      "hint": "Radikal sama (目) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "相県省看盾眉",
+      "hint": "Radikal sama (目) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "真眠",
+      "hint": "Radikal sama (目) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "眼眺眸",
+      "hint": "Radikal sama (目) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "督睡睦",
+      "hint": "Radikal sama (目) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "瞳瞭",
+      "hint": "Radikal sama (目) dengan 17 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "研砂砕",
+      "hint": "Radikal sama (石) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "破砲",
+      "hint": "Radikal sama (石) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "硬硫硝",
+      "hint": "Radikal sama (石) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "磁碑碧碩",
+      "hint": "Radikal sama (石) dengan 14 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "磯礁",
+      "hint": "Radikal sama (石) dengan 17 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "示礼",
+      "hint": "Radikal sama (示) dengan 5 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "祈祉",
+      "hint": "Radikal sama (示) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "神祖祝祐",
+      "hint": "Radikal sama (示) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "祭票",
+      "hint": "Radikal sama (示) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "福禁禅禍禎",
+      "hint": "Radikal sama (示) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "私秀",
+      "hint": "Radikal sama (禾) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "秋科秒",
+      "hint": "Radikal sama (禾) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "秘称秩秦租",
+      "hint": "Radikal sama (禾) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "程税稀",
+      "hint": "Radikal sama (禾) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "稚稔稜",
+      "hint": "Radikal sama (禾) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "種稲穀",
+      "hint": "Radikal sama (禾) dengan 14 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "稽稼稿穂",
+      "hint": "Radikal sama (禾) dengan 15 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "積穏",
+      "hint": "Radikal sama (禾) dengan 16 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "穫穣",
+      "hint": "Radikal sama (禾) dengan 18 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "空突",
+      "hint": "Radikal sama (穴) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "窓窒",
+      "hint": "Radikal sama (穴) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "窮窯",
+      "hint": "Radikal sama (穴) dengan 15 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "童竣",
+      "hint": "Radikal sama (立) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "符第笹笛笙",
+      "hint": "Radikal sama (竹) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "答等筆筒策筋",
+      "hint": "Radikal sama (竹) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "算管箋箇",
+      "hint": "Radikal sama (竹) dengan 14 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "箱範箸",
+      "hint": "Radikal sama (竹) dengan 15 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "築篤",
+      "hint": "Radikal sama (竹) dengan 16 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "粉粋",
+      "hint": "Radikal sama (米) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "粒粘粗",
+      "hint": "Radikal sama (米) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "約紅紀級糾",
+      "hint": "Radikal sama (糸) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "紙純素納紛索紋紘紡紗",
+      "hint": "Radikal sama (糸) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "終経組細紹累紳紺紬絃",
+      "hint": "Radikal sama (糸) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "給絶絵絡統結絞紫絢",
+      "hint": "Radikal sama (糸) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "続継絹",
+      "hint": "Radikal sama (糸) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "緒総練緑綿維綱網綾綜",
+      "hint": "Radikal sama (糸) dengan 14 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "綺緋綸綻",
+      "hint": "Radikal sama (糸) dengan 14 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "線編緊締緩縄縁",
+      "hint": "Radikal sama (糸) dengan 15 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "繁縦緯縫縛緻",
+      "hint": "Radikal sama (糸) dengan 16 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "績縮繊",
+      "hint": "Radikal sama (糸) dengan 17 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "織繕繭",
+      "hint": "Radikal sama (糸) dengan 18 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "置罪署",
+      "hint": "Radikal sama (网) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "罷罵",
+      "hint": "Radikal sama (网) dengan 15 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "群羨義",
+      "hint": "Radikal sama (羊) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "習翌",
+      "hint": "Radikal sama (羽) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "考老",
+      "hint": "Radikal sama (老) dengan 6 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "耕耗",
+      "hint": "Radikal sama (耒) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "聞聡",
+      "hint": "Radikal sama (耳) dengan 14 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "肉肌",
+      "hint": "Radikal sama (肉) dengan 6 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "肘肝肖",
+      "hint": "Radikal sama (肉) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "育肩肯肥肪股肢",
+      "hint": "Radikal sama (肉) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "背胃胞肺胆胎胡胤",
+      "hint": "Radikal sama (肉) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "能脇胸脂脅脈胴脊",
+      "hint": "Radikal sama (肉) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "脳脱脚脩",
+      "hint": "Radikal sama (肉) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "腕脹",
+      "hint": "Radikal sama (肉) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "腹腰腎腸腫腺",
+      "hint": "Radikal sama (肉) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "腐膜",
+      "hint": "Radikal sama (肉) dengan 14 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "膝膚",
+      "hint": "Radikal sama (肉) dengan 15 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "膨膳",
+      "hint": "Radikal sama (肉) dengan 16 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "般航",
+      "hint": "Radikal sama (舟) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "船舶舷",
+      "hint": "Radikal sama (舟) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "芝芋",
+      "hint": "Radikal sama (艸) dengan 6 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "花芸芯芳芹芙",
+      "hint": "Radikal sama (艸) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "英若苦茂芽苗茅茎苑苛",
+      "hint": "Radikal sama (艸) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "茄茉",
+      "hint": "Radikal sama (艸) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "茶草荒茨荘茜",
+      "hint": "Radikal sama (艸) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "荷華莉莞",
+      "hint": "Radikal sama (艸) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "著菜菓菊葛菌萌菖菫萎",
+      "hint": "Radikal sama (艸) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "葉落葬萩葵",
+      "hint": "Radikal sama (艸) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "蒸蓋蓄蓮蒼蒔蓉",
+      "hint": "Radikal sama (艸) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "蔦蔑",
+      "hint": "Radikal sama (艸) dengan 14 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "蔵蕉蔽",
+      "hint": "Radikal sama (艸) dengan 15 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "薬薄薦薫薪蕗",
+      "hint": "Radikal sama (艸) dengan 16 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "藤藩藍",
+      "hint": "Radikal sama (艸) dengan 18 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "蘭藻",
+      "hint": "Radikal sama (艸) dengan 19 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "虜虞",
+      "hint": "Radikal sama (虍) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "蚊蚕",
+      "hint": "Radikal sama (虫) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "蛇蛍",
+      "hint": "Radikal sama (虫) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "衛衡",
+      "hint": "Radikal sama (行) dengan 16 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "衷衿",
+      "hint": "Radikal sama (衣) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "袖被衰",
+      "hint": "Radikal sama (衣) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "袋袈",
+      "hint": "Radikal sama (衣) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "補装裁裂裕",
+      "hint": "Radikal sama (衣) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "裏裸褐裾裟",
+      "hint": "Radikal sama (衣) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "複製",
+      "hint": "Radikal sama (衣) dengan 14 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "規視",
+      "hint": "Radikal sama (見) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "解触",
+      "hint": "Radikal sama (角) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "計訂訃",
+      "hint": "Radikal sama (言) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "記訓討託",
+      "hint": "Radikal sama (言) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "訪許設訳訟",
+      "hint": "Radikal sama (言) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "詞証訴評診詐詠詔",
+      "hint": "Radikal sama (言) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "話試詰誉誠詳詩誇該詢",
+      "hint": "Radikal sama (言) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "詣詮",
+      "hint": "Radikal sama (言) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "語読認説誤誌誘誓",
+      "hint": "Radikal sama (言) dengan 14 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "誰調論談課諸請誕諾誼",
+      "hint": "Radikal sama (言) dengan 15 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "諄諒謁",
+      "hint": "Radikal sama (言) dengan 15 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "謎諦諮謀諭謡諧",
+      "hint": "Radikal sama (言) dengan 16 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "講謝謙謹謄",
+      "hint": "Radikal sama (言) dengan 17 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "警識譜",
+      "hint": "Radikal sama (言) dengan 19 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "議護譲",
+      "hint": "Radikal sama (言) dengan 20 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "負貞",
+      "hint": "Radikal sama (貝) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "財貢",
+      "hint": "Radikal sama (貝) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "責貧販貨貫貪",
+      "hint": "Radikal sama (貝) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "貼買貸費貿貯貴賀",
+      "hint": "Radikal sama (貝) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "資賃賄賊賂",
+      "hint": "Radikal sama (貝) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "質賛賞賠賓賭賜賦",
+      "hint": "Radikal sama (貝) dengan 15 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "起赳",
+      "hint": "Radikal sama (走) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "越超",
+      "hint": "Radikal sama (走) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "路跡践跳",
+      "hint": "Radikal sama (足) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "踏踪",
+      "hint": "Radikal sama (足) dengan 15 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "軍軌",
+      "hint": "Radikal sama (車) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "転軟",
+      "hint": "Radikal sama (車) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "軽軸",
+      "hint": "Radikal sama (車) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "載較",
+      "hint": "Radikal sama (車) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "輪輝輩",
+      "hint": "Radikal sama (車) dengan 15 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "込辺",
+      "hint": "Radikal sama (辵) dengan 5 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "近迎返",
+      "hint": "Radikal sama (辵) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "述迫迭迪",
+      "hint": "Radikal sama (辵) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "送追退逃迷逆",
+      "hint": "Radikal sama (辵) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "通連速途造透逓逝逐",
+      "hint": "Radikal sama (辵) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "週進逮逸",
+      "hint": "Radikal sama (辵) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "道運過達遅遊遇遂遍遥",
+      "hint": "Radikal sama (辵) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "違遠遜遡遣",
+      "hint": "Radikal sama (辵) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "適遭遮",
+      "hint": "Radikal sama (辵) dengan 14 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "選遺遷遼遵",
+      "hint": "Radikal sama (辵) dengan 15 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "避還",
+      "hint": "Radikal sama (辵) dengan 16 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "邦那邑",
+      "hint": "Radikal sama (邑) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "邸邪",
+      "hint": "Radikal sama (邑) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "郊郎郁",
+      "hint": "Radikal sama (邑) dengan 9 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "部都郵郷郭",
+      "hint": "Radikal sama (邑) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "配酒酌酎",
+      "hint": "Radikal sama (酉) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "酬酪",
+      "hint": "Radikal sama (酉) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "酸酷酵",
+      "hint": "Radikal sama (酉) dengan 14 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "針釜",
+      "hint": "Radikal sama (金) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "鉄鉱鈴鉛鉢",
+      "hint": "Radikal sama (金) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "銀銅銭銃銘銑",
+      "hint": "Radikal sama (金) dengan 14 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "鋭鋳",
+      "hint": "Radikal sama (金) dengan 15 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "録鋼錦錯錠錬錘錮",
+      "hint": "Radikal sama (金) dengan 16 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "鍋鍛鍵",
+      "hint": "Radikal sama (金) dengan 17 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "鎖鎌鎮",
+      "hint": "Radikal sama (金) dengan 18 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "間開閑",
+      "hint": "Radikal sama (門) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "関閣閥",
+      "hint": "Radikal sama (門) dengan 14 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "防阪",
+      "hint": "Radikal sama (阜) dengan 7 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "阿阻阜附",
+      "hint": "Radikal sama (阜) dengan 8 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "院除降陣陥陛",
+      "hint": "Radikal sama (阜) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "険陸隆陳陰陶陵陪",
+      "hint": "Radikal sama (阜) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "陽階隅隊随",
+      "hint": "Radikal sama (阜) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "隙隔",
+      "hint": "Radikal sama (阜) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "際障隠",
+      "hint": "Radikal sama (阜) dengan 14 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "隻隼",
+      "hint": "Radikal sama (隹) dengan 10 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "集雇雄",
+      "hint": "Radikal sama (隹) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "雑雌",
+      "hint": "Radikal sama (隹) dengan 14 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "難雛",
+      "hint": "Radikal sama (隹) dengan 18 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "雲雰",
+      "hint": "Radikal sama (雨) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "電零雷",
+      "hint": "Radikal sama (雨) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "震霊",
+      "hint": "Radikal sama (雨) dengan 15 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "霞霜",
+      "hint": "Radikal sama (雨) dengan 17 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "頂頃",
+      "hint": "Radikal sama (頁) dengan 11 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "順項須",
+      "hint": "Radikal sama (頁) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "預頑頒頌頓",
+      "hint": "Radikal sama (頁) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "頭頼頰",
+      "hint": "Radikal sama (頁) dengan 16 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "題顔類額顕顎",
+      "hint": "Radikal sama (頁) dengan 18 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "飲飯",
+      "hint": "Radikal sama (食) dengan 12 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "飾飼飽",
+      "hint": "Radikal sama (食) dengan 13 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "餌餅",
+      "hint": "Radikal sama (食) dengan 14 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "養餓",
+      "hint": "Radikal sama (食) dengan 15 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "駅駆駄",
+      "hint": "Radikal sama (馬) dengan 14 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "駐駒",
+      "hint": "Radikal sama (馬) dengan 15 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "験騒騎",
+      "hint": "Radikal sama (馬) dengan 18 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "魂魁",
+      "hint": "Radikal sama (鬼) dengan 14 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "鯨鯛",
+      "hint": "Radikal sama (魚) dengan 19 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "鳴鳳",
+      "hint": "Radikal sama (鳥) dengan 14 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "鵬鶏",
+      "hint": "Radikal sama (鳥) dengan 19 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "麓麗",
+      "hint": "Radikal sama (鹿) dengan 19 goresan.",
+      "type": "radikal_goresan"
+    },
+    {
+      "group": "言元験現原限減厳源彦嫌玄眼幻弦拳絃舷",
+      "hint": "On-yomi sama: ゲン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "同動道堂働登導脳童銅藤洞桐胴瞳憧竣",
+      "hint": "On-yomi sama: ドウ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "書野初所処緒諸署狙暑曙庶疎渚且恕",
+      "hint": "On-yomi sama: ショ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "員院音飲引因印隠陰寅姻韻允咽淫胤",
+      "hint": "On-yomi sama: イン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "病平閉兵並瓶餅併柄陛弊幣坪塀丙蔽",
+      "hint": "On-yomi sama: ヘイ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "労老籠郎露竜漏糧朗滝浪廊稜楼弄拉",
+      "hint": "On-yomi sama: ロウ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "準順純旬巡准盾淳潤循殉隼惇洵詢遵",
+      "hint": "On-yomi sama: ジュン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "人神臣沈陣尽仁尋妊辰腎刃稔迅甚",
+      "hint": "On-yomi sama: ジン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "外害蓋街概涯該刈慨劾凱亥崖骸",
+      "hint": "On-yomi sama: ガイ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "作数昨冊遡策削索錯酢捉搾朔柵",
+      "hint": "On-yomi sama: サク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "足数側職速息束戚則測塞促即捉",
+      "hint": "On-yomi sama: ソク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "春俊旬瞬淳駿峻隼惇舜洵竣詢諄",
+      "hint": "On-yomi sama: シュン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "入習受寿授従就需樹呪儒雛頌",
+      "hint": "On-yomi sama: ジュ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "天貼転店点伝殿展典添槙蚕塡",
+      "hint": "On-yomi sama: テン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "業強楽合格号郷豪剛拷鴻傲昂",
+      "hint": "On-yomi sama: ゴウ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "売買倍枚貝梅賠培殻媒陪唄昧",
+      "hint": "On-yomi sama: バイ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "大代題台弟内袋第提奈乃悌",
+      "hint": "On-yomi sama: ダイ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "十重住柔拾従充渋銃縦獣汁",
+      "hint": "On-yomi sama: ジュウ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "三増雑象造蔵像臓贈憎曽曹",
+      "hint": "On-yomi sama: ゾウ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "男談断段団弾暖壇敦楠檀旦",
+      "hint": "On-yomi sama: ダン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "食色続職植触拭織属飾殖嘱",
+      "hint": "On-yomi sama: ショク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "切説殺折雪設接節摂窃拙刹",
+      "hint": "On-yomi sama: セツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "映英泳営永栄鋭衛影詠瑛叡",
+      "hint": "On-yomi sama: エイ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "表平兵氷餅評票標拍俵漂彪",
+      "hint": "On-yomi sama: ヒョウ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "望亡忙毛帽網猛盲孟妄卯耗",
+      "hint": "On-yomi sama: モウ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "林輪臨鈴隣倫綾厘凜琳綸麟",
+      "hint": "On-yomi sama: リン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "国黒告可石刻谷克酷穀殻",
+      "hint": "On-yomi sama: コク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "前全然斬善銭禅楠漸膳繕",
+      "hint": "On-yomi sama: ゼン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "元顔願含丸岸岩頑眼巌玩",
+      "hint": "On-yomi sama: ガン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "質室実失膝湿執疾漆嫉𠮟",
+      "hint": "On-yomi sama: シツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "去許居巨挙拠拒距虚据裾",
+      "hint": "On-yomi sama: キョ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "赤借石折昔釈錯尺酌勺爵",
+      "hint": "On-yomi sama: シャク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "配敗背抜杯拝廃排俳輩肺",
+      "hint": "On-yomi sama: ハイ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "沈珍枕賃丁陳鎮亭椿塡朕",
+      "hint": "On-yomi sama: チン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "白薄泊迫博覇拍伯舶剝",
+      "hint": "On-yomi sama: ハク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "立流留粒隆柳竜硫琉瑠",
+      "hint": "On-yomi sama: リュウ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "度宅濯沢択託卓拓琢啄",
+      "hint": "On-yomi sama: タク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "音飲遠温隠恩穏闇苑怨",
+      "hint": "On-yomi sama: オン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "服福腹副復幅複巾覆伏",
+      "hint": "On-yomi sama: フク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "察殺拶札冊刷撮擦刹颯",
+      "hint": "On-yomi sama: サツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "年念然燃捻粘稔楠鮎",
+      "hint": "On-yomi sama: ネン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "分粉紛噴雰奮墳憤彬",
+      "hint": "On-yomi sama: フン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "名明命迷鳴謎盟銘冥",
+      "hint": "On-yomi sama: メイ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "木目僕撲黙牧墨朴睦",
+      "hint": "On-yomi sama: ボク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "万判番満晩板盤伴蛮",
+      "hint": "On-yomi sama: バン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "読特得独督徳篤匿啄",
+      "hint": "On-yomi sama: トク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "約役薬益躍訳疫厄亦",
+      "hint": "On-yomi sama: ヤク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "活割括滑葛轄喝渇褐",
+      "hint": "On-yomi sama: カツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "人認任仁妊忍刃稔",
+      "hint": "On-yomi sama: ニン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "金言権勤僅厳琴欣",
+      "hint": "On-yomi sama: ゴン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "女助除序徐如叙恕",
+      "hint": "On-yomi sama: ジョ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "名明命妙苗茅孟冥",
+      "hint": "On-yomi sama: ミョウ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "風夫富封阜汎鳳楓",
+      "hint": "On-yomi sama: フウ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "連練恋鎌蓮廉錬怜",
+      "hint": "On-yomi sama: レン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "的適滴摘敵笛嫡迪",
+      "hint": "On-yomi sama: テキ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "変返辺編片弁偏遍",
+      "hint": "On-yomi sama: ヘン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "団丼敦豚屯惇貪頓",
+      "hint": "On-yomi sama: トン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "暴爆麦博幕漠縛貌",
+      "hint": "On-yomi sama: バク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "乱卵覧欄蘭嵐藍濫",
+      "hint": "On-yomi sama: ラン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "行業形仰凝暁尭",
+      "hint": "On-yomi sama: ギョウ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "行安暗案闇杏晏",
+      "hint": "On-yomi sama: アン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "八発抜髪罰伐鉢",
+      "hint": "On-yomi sama: ハツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "六録陸緑麓鹿禄",
+      "hint": "On-yomi sama: ロク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "来頼礼塁瀬雷莉",
+      "hint": "On-yomi sama: ライ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "病平猫秒描妙苗",
+      "hint": "On-yomi sama: ビョウ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "駅役易液益疫亦",
+      "hint": "On-yomi sama: エキ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "決欠血結穴潔傑",
+      "hint": "On-yomi sama: ケツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "存村損尊孫遜巽",
+      "hint": "On-yomi sama: ソン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "宿祝蹴縮粛淑叔",
+      "hint": "On-yomi sama: シュク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "欲翌浴抑翼沃臆",
+      "hint": "On-yomi sama: ヨク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "本品反翻奔汎",
+      "hint": "On-yomi sama: ホン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "男南難軟納楠",
+      "hint": "On-yomi sama: ナン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "電田伝殿典鮎",
+      "hint": "On-yomi sama: デン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "毎妹米枚埋昧",
+      "hint": "On-yomi sama: マイ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "品貧浜頻賓彬",
+      "hint": "On-yomi sama: ヒン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "族続財属俗賊",
+      "hint": "On-yomi sama: ゾク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "能農脳悩濃納",
+      "hint": "On-yomi sama: ノウ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "末抜閥罰伐茉",
+      "hint": "On-yomi sama: バツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "学楽額岳顎",
+      "hint": "On-yomi sama: ガク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "聞問文門紋",
+      "hint": "On-yomi sama: モン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "立律率栗慄",
+      "hint": "On-yomi sama: リツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "屋億憶沃臆",
+      "hint": "On-yomi sama: オク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "色式識拭織",
+      "hint": "On-yomi sama: シキ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "旅慮虜呂侶",
+      "hint": "On-yomi sama: リョ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "勉面便弁麺",
+      "hint": "On-yomi sama: ベン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "対追墜椎堆",
+      "hint": "On-yomi sama: ツイ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "数枢崇雛嵩",
+      "hint": "On-yomi sama: スウ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "在財罪材剤",
+      "hint": "On-yomi sama: ザイ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "必払筆匹泌",
+      "hint": "On-yomi sama: ヒツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "格客隙却脚",
+      "hint": "On-yomi sama: キャク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "迎児芸鯨詣",
+      "hint": "On-yomi sama: ゲイ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "愛挨哀乃曖",
+      "hint": "On-yomi sama: アイ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "越悦閲咽謁",
+      "hint": "On-yomi sama: エツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "列律裂烈劣",
+      "hint": "On-yomi sama: レツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "緒著貯猪箸",
+      "hint": "On-yomi sama: チョ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "竹築畜蓄逐",
+      "hint": "On-yomi sama: チク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "劇逆隙撃激",
+      "hint": "On-yomi sama: ゲキ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "鉄撤徹哲迭",
+      "hint": "On-yomi sama: テツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "詰喫吉橘乞",
+      "hint": "On-yomi sama: キツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "一逸乙壱",
+      "hint": "On-yomi sama: イツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "分聞文蚊",
+      "hint": "On-yomi sama: ブン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "木目黙睦",
+      "hint": "On-yomi sama: モク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "万満慢漫",
+      "hint": "On-yomi sama: マン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "運芸雲怨",
+      "hint": "On-yomi sama: ウン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "楽落絡酪",
+      "hint": "On-yomi sama: ラク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "着著嫡箸",
+      "hint": "On-yomi sama: チャク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "着若弱寂",
+      "hint": "On-yomi sama: ジャク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "写邪蛇耶",
+      "hint": "On-yomi sama: ジャ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "内泥奈乃",
+      "hint": "On-yomi sama: ナイ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "米謎皿塀",
+      "hint": "On-yomi sama: ベイ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "面綿免麺",
+      "hint": "On-yomi sama: メン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "局曲極旭",
+      "hint": "On-yomi sama: キョク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "由遺唯惟",
+      "hint": "On-yomi sama: ユイ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "残斬暫惨",
+      "hint": "On-yomi sama: ザン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "類涙塁累",
+      "hint": "On-yomi sama: ルイ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "便貧瓶敏",
+      "hint": "On-yomi sama: ビン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "払仏沸蔽",
+      "hint": "On-yomi sama: フツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "犯盆凡煩",
+      "hint": "On-yomi sama: ボン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "君訓勲薫",
+      "hint": "On-yomi sama: クン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "偶隅宮遇",
+      "hint": "On-yomi sama: グウ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "骨滑乞窟",
+      "hint": "On-yomi sama: コツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "掘堀屈窟",
+      "hint": "On-yomi sama: クツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "壁癖碧璧",
+      "hint": "On-yomi sama: ヘキ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "出卒率",
+      "hint": "On-yomi sama: シュツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "入柔乳",
+      "hint": "On-yomi sama: ニュウ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "七質𠮟",
+      "hint": "On-yomi sama: シチ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "女溺尿",
+      "hint": "On-yomi sama: ニョウ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "読毒独",
+      "hint": "On-yomi sama: ドク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "発払勃",
+      "hint": "On-yomi sama: ホツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "明民眠",
+      "hint": "On-yomi sama: ミン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "空供宮",
+      "hint": "On-yomi sama: クウ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "悪握渥",
+      "hint": "On-yomi sama: アク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "魚御漁",
+      "hint": "On-yomi sama: ギョ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "直勅捗",
+      "hint": "On-yomi sama: チョク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "説勢税",
+      "hint": "On-yomi sama: ゼイ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "末抹茉",
+      "hint": "On-yomi sama: マツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "突凸頓",
+      "hint": "On-yomi sama: トツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "軍群郡",
+      "hint": "On-yomi sama: グン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "鈍曇貪",
+      "hint": "On-yomi sama: ドン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "脱奪捺",
+      "hint": "On-yomi sama: ダツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "随髄瑞",
+      "hint": "On-yomi sama: ズイ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "日実",
+      "hint": "On-yomi sama: ジツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "一壱",
+      "hint": "On-yomi sama: イチ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "八鉢",
+      "hint": "On-yomi sama: ハチ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "六陸",
+      "hint": "On-yomi sama: リク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "女如",
+      "hint": "On-yomi sama: ニョ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "北剝",
+      "hint": "On-yomi sama: ホク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "百碧",
+      "hint": "On-yomi sama: ヒャク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "百白",
+      "hint": "On-yomi sama: ビャク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "食直",
+      "hint": "On-yomi sama: ジキ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "力緑",
+      "hint": "On-yomi sama: リョク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "通痛",
+      "hint": "On-yomi sama: ツウ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "別蔑",
+      "hint": "On-yomi sama: ベツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "物仏",
+      "hint": "On-yomi sama: ブツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "物没",
+      "hint": "On-yomi sama: モツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "銀吟",
+      "hint": "On-yomi sama: ギン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "論乱",
+      "hint": "On-yomi sama: ロン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "術述",
+      "hint": "On-yomi sama: ジュツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "育郁",
+      "hint": "On-yomi sama: イク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "王応",
+      "hint": "On-yomi sama: -ノウ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "絶舌",
+      "hint": "On-yomi sama: ゼツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "越乙",
+      "hint": "On-yomi sama: オツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "溺条",
+      "hint": "On-yomi sama: デキ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "極獄",
+      "hint": "On-yomi sama: ゴク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "湾腕",
+      "hint": "On-yomi sama: ワン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "歴暦",
+      "hint": "On-yomi sama: レキ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "逆虐",
+      "hint": "On-yomi sama: ギャク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "卒率",
+      "hint": "On-yomi sama: ソツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "略暦",
+      "hint": "On-yomi sama: リャク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "詰吉",
+      "hint": "On-yomi sama: キチ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "密蜜",
+      "hint": "On-yomi sama: ミツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "幕膜",
+      "hint": "On-yomi sama: マク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "節刹",
+      "hint": "On-yomi sama: セチ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "脚伽",
+      "hint": "On-yomi sama: キャ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "軸柚",
+      "hint": "On-yomi sama: ジク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "秩窒",
+      "hint": "On-yomi sama: チツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "菊鞠",
+      "hint": "On-yomi sama: キク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "塾熟",
+      "hint": "On-yomi sama: ジュク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "没勃",
+      "hint": "On-yomi sama: ボツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "諾濁",
+      "hint": "On-yomi sama: ダク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "寸駿",
+      "hint": "On-yomi sama: スン (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "辱濁",
+      "hint": "On-yomi sama: ジョク (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    },
+    {
+      "group": "拉辣",
+      "hint": "On-yomi sama: ラツ (hati-hati tertukar saat mendengar/mengetik).",
+      "type": "onyomi_sama"
+    }
+  ]
+}

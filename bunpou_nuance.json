@@ -1,0 +1,4214 @@
+{
+  "version": "5.3",
+  "total": 526,
+  "items": [
+    {
+      "id": "wa",
+      "pattern": "〜は",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Adapun",
+      "nuance": "Digunakan untuk menyatakan \"adapun; menandai topik kalimat\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "ga-subject",
+      "pattern": "〜が（subject）",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Menandai subjek kalimat",
+      "nuance": "Digunakan untuk menyatakan \"menandai subjek kalimat; menyoroti informasi baru atau fokus\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "o",
+      "pattern": "〜を",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Menandai objek langsung dari",
+      "nuance": "Digunakan untuk menyatakan \"menandai objek langsung dari kata kerja; menandai tempat yang dilalui atau ditinggalkan\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "ni-time",
+      "pattern": "〜に（time）",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Pada",
+      "nuance": "Digunakan untuk menyatakan \"pada (titik waktu tertentu)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "ni-destination",
+      "pattern": "〜に（destination）",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Tujuan / Maksud",
+      "nuance": "Digunakan untuk menyatakan \"ke (tujuan pergerakan)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "ni-location",
+      "pattern": "〜に（place of existence）",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Di",
+      "nuance": "Digunakan untuk menyatakan \"di (tempat keberadaan seseorang atau sesuatu)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "ni-indirect-object",
+      "pattern": "〜に（indirect object）",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Perubahan Bertahap",
+      "nuance": "Digunakan untuk menyatakan \"kepada; dari (orang yang menerima atau menjadi sasaran tindakan)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "ni-frequency",
+      "pattern": "〜に（frequency）",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Per",
+      "nuance": "Digunakan untuk menyatakan \"per; dalam (jumlah kali dalam suatu periode)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "e",
+      "pattern": "〜へ",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Ke",
+      "nuance": "Digunakan untuk menyatakan \"ke; menuju (arah pergerakan)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "de-place",
+      "pattern": "〜で（place of action）",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Di",
+      "nuance": "Digunakan untuk menyatakan \"di (tempat terjadinya suatu tindakan)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "de-means",
+      "pattern": "〜で（means）",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Saran / Ajakan",
+      "nuance": "Digunakan untuk menyatakan \"dengan; menggunakan; dalam (alat, sarana, metode, atau bahasa)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "to-and",
+      "pattern": "〜と（and）",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Dan",
+      "nuance": "Digunakan untuk menyatakan \"dan (menghubungkan Kata benda dalam daftar lengkap)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "to-with",
+      "pattern": "〜と（with）",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Dengan",
+      "nuance": "Digunakan untuk menyatakan \"dengan; bersama (pasangan/rekan dalam suatu tindakan)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "ya",
+      "pattern": "〜や",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Dan",
+      "nuance": "Digunakan untuk menyatakan \"dan (memberi beberapa contoh); ... dan lain-lain\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "ka-or",
+      "pattern": "〜か（or）",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Atau",
+      "nuance": "Digunakan untuk menyatakan \"atau (pilihan di antara Kata benda)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "mo",
+      "pattern": "〜も",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Juga",
+      "nuance": "Digunakan untuk menyatakan \"juga; (dengan bentuk negatif) tidak ... juga; baik ... maupun ... tidak\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "no",
+      "pattern": "〜の（possessive）",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Milik",
+      "nuance": "Digunakan untuk menyatakan \"milik; dari (kepemilikan, bagian, atau keterangan Kata benda)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "kara-from",
+      "pattern": "〜から（from）",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Dari",
+      "nuance": "Digunakan untuk menyatakan \"dari; mulai dari (titik awal waktu atau tempat)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "made",
+      "pattern": "〜まで（until）",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Sampai",
+      "nuance": "Digunakan untuk menyatakan \"sampai; hingga; sejauh\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "ka-question",
+      "pattern": "〜か（question）",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Penanda kalimat tanya",
+      "nuance": "Digunakan untuk menyatakan \"penanda kalimat tanya (apakah ...?)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "ne",
+      "pattern": "〜ね",
+      "level": "N5",
+      "tone": "Emosional / Lisan",
+      "kesan": "Tujuan / Maksud",
+      "nuance": "Digunakan untuk menyatakan \"kan?; ya?; bukan? (meminta persetujuan atau berbagi perasaan)\" dengan nada emosional / lisan pada level JLPT N5."
+    },
+    {
+      "id": "yo",
+      "pattern": "〜よ",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Lho",
+      "nuance": "Digunakan untuk menyatakan \"lho; nih (memberi informasi baru atau penekanan)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "yori",
+      "pattern": "〜より",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Perbandingan",
+      "nuance": "Digunakan untuk menyatakan \"daripada (standar perbandingan)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "no-hou-ga-yori",
+      "pattern": "〜の方が〜より",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Perbandingan",
+      "nuance": "Digunakan untuk menyatakan \"X lebih ... daripada Y\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "to-to-dochira-ga",
+      "pattern": "〜と〜とどちらが",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Perbandingan",
+      "nuance": "Digunakan untuk menyatakan \"mana yang lebih ..., X atau Y?\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "no-naka-de-ga-ichiban",
+      "pattern": "〜の中で〜が一番",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "... adalah yang paling ... d",
+      "nuance": "Digunakan untuk menyatakan \"... adalah yang paling ... di antara / dari\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "desu",
+      "pattern": "〜です",
+      "level": "N5",
+      "tone": "Sopan / Halus",
+      "kesan": "Adalah",
+      "nuance": "Digunakan untuk menyatakan \"adalah (kopula sopan)\" dengan nada sopan / halus pada level JLPT N5."
+    },
+    {
+      "id": "da",
+      "pattern": "〜だ",
+      "level": "N5",
+      "tone": "Santai / Lisan",
+      "kesan": "Adalah",
+      "nuance": "Digunakan untuk menyatakan \"adalah (kopula bentuk biasa/kasual)\" dengan nada santai / lisan pada level JLPT N5."
+    },
+    {
+      "id": "de-wa-arimasen-ja-nai",
+      "pattern": "〜ではありません / 〜じゃない",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Bukan",
+      "nuance": "Digunakan untuk menyatakan \"bukan; tidak\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "deshita",
+      "pattern": "〜でした",
+      "level": "N5",
+      "tone": "Sopan / Halus",
+      "kesan": "Adalah",
+      "nuance": "Digunakan untuk menyatakan \"adalah (kopula sopan bentuk lampau)\" dengan nada sopan / halus pada level JLPT N5."
+    },
+    {
+      "id": "masu",
+      "pattern": "〜ます",
+      "level": "N5",
+      "tone": "Sopan / Halus",
+      "kesan": "Akhiran kata kerja sopan ben",
+      "nuance": "Digunakan untuk menyatakan \"akhiran Kata Kerja sopan bentuk non-lampau (melakukan; akan melakukan)\" dengan nada sopan / halus pada level JLPT N5."
+    },
+    {
+      "id": "masen",
+      "pattern": "〜ません",
+      "level": "N5",
+      "tone": "Sopan / Halus",
+      "kesan": "Tidak",
+      "nuance": "Digunakan untuk menyatakan \"tidak; tidak akan (Kata Kerja negatif sopan)\" dengan nada sopan / halus pada level JLPT N5."
+    },
+    {
+      "id": "mashita",
+      "pattern": "〜ました",
+      "level": "N5",
+      "tone": "Sopan / Halus",
+      "kesan": "Sudah / telah melakukan",
+      "nuance": "Digunakan untuk menyatakan \"sudah / telah melakukan (Kata Kerja sopan bentuk lampau)\" dengan nada sopan / halus pada level JLPT N5."
+    },
+    {
+      "id": "masen-deshita",
+      "pattern": "〜ませんでした",
+      "level": "N5",
+      "tone": "Sopan / Halus",
+      "kesan": "Tidak",
+      "nuance": "Digunakan untuk menyatakan \"tidak (melakukan) (Kata Kerja negatif lampau sopan)\" dengan nada sopan / halus pada level JLPT N5."
+    },
+    {
+      "id": "nai",
+      "pattern": "〜ない",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Tidak",
+      "nuance": "Digunakan untuk menyatakan \"tidak; tidak akan (Kata Kerja negatif bentuk biasa)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "ta",
+      "pattern": "〜た",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Sudah / telah melakukan",
+      "nuance": "Digunakan untuk menyatakan \"sudah / telah melakukan (Kata Kerja bentuk lampau biasa)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "mashou",
+      "pattern": "〜ましょう",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Saran / Ajakan",
+      "nuance": "Digunakan untuk menyatakan \"ayo; mari (mengajak melakukan sesuatu bersama)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "mashou-ka",
+      "pattern": "〜ましょうか",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Izin / Kebolehan",
+      "nuance": "Digunakan untuk menyatakan \"bolehkah saya...?; bagaimana kalau kita...?\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "masen-ka",
+      "pattern": "〜ませんか",
+      "level": "N5",
+      "tone": "Sopan / Halus",
+      "kesan": "Syarat / Pengandaian",
+      "nuance": "Digunakan untuk menyatakan \"maukah Anda...?; bagaimana kalau...? (ajakan sopan)\" dengan nada sopan / halus pada level JLPT N5."
+    },
+    {
+      "id": "tai",
+      "pattern": "〜たい",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Ingin",
+      "nuance": "Digunakan untuk menyatakan \"ingin (melakukan sesuatu)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "ga-hoshii",
+      "pattern": "〜がほしい",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Ingin / menginginkan",
+      "nuance": "Digunakan untuk menyatakan \"ingin / menginginkan (sesuatu/benda)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "o-kudasai",
+      "pattern": "〜をください",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Tolong beri saya",
+      "nuance": "Digunakan untuk menyatakan \"tolong beri saya (sesuatu); saya pesan/ambil (sesuatu)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "te-kudasai",
+      "pattern": "〜てください",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Tolong",
+      "nuance": "Digunakan untuk menyatakan \"tolong (lakukan); silakan (lakukan)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "naide-kudasai",
+      "pattern": "〜ないでください",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Tolong jangan",
+      "nuance": "Digunakan untuk menyatakan \"tolong jangan (lakukan)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "te-mo-ii",
+      "pattern": "〜てもいい",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Izin / Kebolehan",
+      "nuance": "Digunakan untuk menyatakan \"boleh; tidak apa-apa untuk (melakukan)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "te-wa-ikenai",
+      "pattern": "〜てはいけない",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Larangan Tegas",
+      "nuance": "Digunakan untuk menyatakan \"tidak boleh (melakukan); dilarang\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "nakereba-naranai-nakute-wa-ikenai",
+      "pattern": "〜なければならない / 〜なくてはいけない",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Saran Kuat / Kewajiban",
+      "nuance": "Digunakan untuk menyatakan \"harus; wajib (melakukan)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "nakute-mo-ii",
+      "pattern": "〜なくてもいい",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Tidak perlu",
+      "nuance": "Digunakan untuk menyatakan \"tidak perlu; tidak harus (melakukan)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "te-iru",
+      "pattern": "〜ている",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Perubahan Bertahap",
+      "nuance": "Digunakan untuk menyatakan \"sedang melakukan (berlangsung); berada dalam keadaan (akibat perubahan); melakukan secara rutin\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "te",
+      "pattern": "〜て",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Urutan Waktu",
+      "nuance": "Digunakan untuk menyatakan \"dan; lalu; kemudian (menghubungkan beberapa tindakan secara berurutan)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "te-kara",
+      "pattern": "〜てから",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Urutan Waktu",
+      "nuance": "Digunakan untuk menyatakan \"setelah (melakukan); baru kemudian; sejak\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "tari-tari-suru",
+      "pattern": "〜たり〜たりする",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Melakukan hal-hal seperti a ",
+      "nuance": "Digunakan untuk menyatakan \"melakukan hal-hal seperti A dan B (dan sebagainya); kadang A, kadang B\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "ta-koto-ga-aru",
+      "pattern": "〜たことがある",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Pengalaman",
+      "nuance": "Digunakan untuk menyatakan \"pernah (melakukan sesuatu); memiliki pengalaman melakukan\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "mae-ni",
+      "pattern": "〜前に",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Sebelum",
+      "nuance": "Digunakan untuk menyatakan \"sebelum (melakukan/peristiwa); ... yang lalu\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "ato-de",
+      "pattern": "〜後で",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Urutan Waktu",
+      "nuance": "Digunakan untuk menyatakan \"setelah (melakukan); sesudah (suatu peristiwa)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "nagara",
+      "pattern": "〜ながら（while）",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Aksi Bersamaan",
+      "nuance": "Digunakan untuk menyatakan \"sambil (melakukan dua tindakan sekaligus)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "ni-iku",
+      "pattern": "〜に行く",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Pergi",
+      "nuance": "Digunakan untuk menyatakan \"pergi (ke suatu tempat) untuk melakukan sesuatu\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "ga-suki-ga-kirai",
+      "pattern": "〜が好き / 〜が嫌い",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Suka",
+      "nuance": "Digunakan untuk menyatakan \"suka; tidak suka / benci\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "ga-jouzu-ga-heta",
+      "pattern": "〜が上手 / 〜が下手",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Pandai / mahir",
+      "nuance": "Digunakan untuk menyatakan \"pandai / mahir; kurang pandai / tidak mahir\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "ga-aru-ga-iru",
+      "pattern": "〜がある / 〜がいる",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Ada",
+      "nuance": "Digunakan untuk menyatakan \"ada; mempunyai (ある untuk benda mati/tumbuhan/acara, いる untuk manusia/hewan)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "kara-reason",
+      "pattern": "〜から（reason）",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Sebab / Alasan",
+      "nuance": "Digunakan untuk menyatakan \"karena; jadi; sebab\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "ga-but",
+      "pattern": "〜が（but）",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Kontras / Walau",
+      "nuance": "Digunakan untuk menyatakan \"tetapi; namun; meskipun\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "deshou",
+      "pattern": "〜でしょう",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Mungkin",
+      "nuance": "Digunakan untuk menyatakan \"mungkin; kira-kira; ..., kan?\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "ku-naru-ni-naru",
+      "pattern": "〜くなる / 〜になる",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Perubahan Bertahap",
+      "nuance": "Digunakan untuk menyatakan \"menjadi; berubah menjadi\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "ni-suru",
+      "pattern": "〜にする（decide）",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Keputusan",
+      "nuance": "Digunakan untuk menyatakan \"memutuskan; memilih (sesuatu)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "mada-te-inai",
+      "pattern": "まだ〜ていない",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Belum",
+      "nuance": "Digunakan untuk menyatakan \"belum (melakukan)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "mou-ta",
+      "pattern": "もう〜た",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Sudah",
+      "nuance": "Digunakan untuk menyatakan \"sudah (melakukan); (dalam pertanyaan) sudahkah\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "amari-nai",
+      "pattern": "あまり〜ない",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Urutan Waktu",
+      "nuance": "Digunakan untuk menyatakan \"tidak terlalu; jarang; tidak begitu\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "zenzen-nai",
+      "pattern": "全然〜ない",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Sama sekali tidak",
+      "nuance": "Digunakan untuk menyatakan \"sama sekali tidak\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "dake",
+      "pattern": "〜だけ",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Pembatasan / Pengecualian",
+      "nuance": "Digunakan untuk menyatakan \"hanya; cuma; saja\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "kurai-gurai",
+      "pattern": "〜くらい / 〜ぐらい（approximately）",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Kira-kira",
+      "nuance": "Digunakan untuk menyatakan \"kira-kira; sekitar (untuk jumlah atau durasi waktu)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "goro",
+      "pattern": "〜ごろ",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Sekitar",
+      "nuance": "Digunakan untuk menyatakan \"sekitar; kira-kira (untuk titik waktu tertentu)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "nani-mo-nai-dare-mo-nai",
+      "pattern": "何も〜ない / 誰も〜ない",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Tidak ada apa-apa",
+      "nuance": "Digunakan untuk menyatakan \"tidak ada apa-apa; tidak ada siapa-siapa; tidak … apa pun / siapa pun\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "nani-ka-dare-ka-doko-ka",
+      "pattern": "何か / 誰か / どこか",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Sesuatu",
+      "nuance": "Digunakan untuk menyatakan \"sesuatu; seseorang; suatu tempat\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "kore-sore-are-dore",
+      "pattern": "これ / それ / あれ / どれ",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Ini",
+      "nuance": "Digunakan untuk menyatakan \"ini; itu (dekat lawan bicara); itu (jauh dari keduanya); yang mana\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "kono-sono-ano-dono",
+      "pattern": "この / その / あの / どの",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Ini",
+      "nuance": "Digunakan untuk menyatakan \"ini; itu (dekat lawan bicara); itu di sana; yang mana (sebelum Kata benda)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "koko-soko-asoko-doko",
+      "pattern": "ここ / そこ / あそこ / どこ",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Di sini",
+      "nuance": "Digunakan untuk menyatakan \"di sini; di situ (dekat lawan bicara); di sana; di mana\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "ku-nai-katta-ku-nakatta",
+      "pattern": "〜くない / 〜かった / 〜くなかった",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Persiapan Awal",
+      "nuance": "Digunakan untuk menyatakan \"bentuk negatif dan lampau dari Kata sifat い (tidak …; dulu …; dulu tidak …)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "na-na-adjective",
+      "pattern": "〜な（na-adjective）",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Kata sifat な: menggunakan な ",
+      "nuance": "Digunakan untuk menyatakan \"Kata sifat な: menggunakan な sebelum Kata benda dan です atau だ di akhir kalimat\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "kute-de",
+      "pattern": "〜くて / 〜で",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Dan",
+      "nuance": "Digunakan untuk menyatakan \"dan (menghubungkan Kata sifat atau Kata benda)\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "to-iu-named",
+      "pattern": "〜という（named）",
+      "level": "N5",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Yang disebut",
+      "nuance": "Digunakan untuk menyatakan \"yang disebut; bernama; dinamai\" dengan nada netral / sehari-hari pada level JLPT N5."
+    },
+    {
+      "id": "ageru-kureru-morau",
+      "pattern": "あげる / くれる / もらう",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Memberi",
+      "nuance": "Digunakan untuk menyatakan \"memberi (kepada orang lain); memberi (kepada saya atau kelompok saya); menerima\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "te-ageru",
+      "pattern": "〜てあげる",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Melakukan sesuatu untuk sese",
+      "nuance": "Digunakan untuk menyatakan \"melakukan sesuatu untuk seseorang (sebagai bantuan atau kebaikan)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "te-kureru",
+      "pattern": "〜てくれる",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Seseorang melakukan sesuatu ",
+      "nuance": "Digunakan untuk menyatakan \"seseorang melakukan sesuatu untuk saya (atau kelompok saya)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "te-morau",
+      "pattern": "〜てもらう",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Meminta seseorang melakukan ",
+      "nuance": "Digunakan untuk menyatakan \"meminta seseorang melakukan sesuatu (untuk saya); menerima kebaikan dari tindakan seseorang\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "te-kudasaru-te-itadaku",
+      "pattern": "〜てくださる / 〜ていただく",
+      "level": "N4",
+      "tone": "Sopan / Halus",
+      "kesan": "Nuansa Pemakaian",
+      "nuance": "Digunakan untuk menyatakan \"(hormat) seseorang dengan baik hati melakukan sesuatu untuk saya; (merendah) saya menerima kebaikan/bantuan dari tindakan seseorang\" dengan nada sopan / halus pada level JLPT N4."
+    },
+    {
+      "id": "te-iku",
+      "pattern": "〜ていく",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Melakukan sesuatu lalu pergi",
+      "nuance": "Digunakan untuk menyatakan \"melakukan sesuatu lalu pergi; terus berlanjut/berubah (dari sekarang ke masa depan)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "te-kuru",
+      "pattern": "〜てくる",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Aksi Bersamaan",
+      "nuance": "Digunakan untuk menyatakan \"melakukan sesuatu lalu kembali; datang sambil melakukan; (perubahan) hingga saat ini; mulai terasa/terjadi\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "te-shimau-chau",
+      "pattern": "〜てしまう / 〜ちゃう",
+      "level": "N4",
+      "tone": "Emosional / Lisan",
+      "kesan": "Tuntas / Penyesalan",
+      "nuance": "Digunakan untuk menyatakan \"menyelesaikan sepenuhnya; tidak sengaja melakukan; telanjur melakukan (sering bernuansa penyesalan)\" dengan nada emosional / lisan pada level JLPT N4."
+    },
+    {
+      "id": "te-oku",
+      "pattern": "〜ておく",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Perbandingan",
+      "nuance": "Digunakan untuk menyatakan \"melakukan terlebih dahulu (sebagai persiapan); melakukan dan membiarkannya begitu\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "te-miru",
+      "pattern": "〜てみる",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Percobaan Ringan",
+      "nuance": "Digunakan untuk menyatakan \"mencoba melakukan (untuk mengetahui hasilnya atau rasanya)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "te-aru",
+      "pattern": "〜てある",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Sudah dilakukan",
+      "nuance": "Digunakan untuk menyatakan \"sudah dilakukan (dan keadaannya masih tetap seperti itu); hasil dari tindakan yang disengaja\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "toki",
+      "pattern": "〜とき",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Ketika",
+      "nuance": "Digunakan untuk menyatakan \"ketika; pada saat; waktu\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "aida-aida-ni",
+      "pattern": "〜間 / 〜間に",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Selama",
+      "nuance": "Digunakan untuk menyatakan \"selama (sepanjang rentang waktu); di tengah-tengah / pada suatu saat selama\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "sou-da-appearance",
+      "pattern": "〜そうだ（appearance）",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Dugaan / Tampak",
+      "nuance": "Digunakan untuk menyatakan \"sepertinya; kelihatannya; tampak akan\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "sou-da-hearsay",
+      "pattern": "〜そうだ（hearsay）",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Info Tidak Langsung",
+      "nuance": "Digunakan untuk menyatakan \"katanya; saya dengar bahwa; menurut kabar\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "rashii",
+      "pattern": "〜らしい（hearsay/conjecture）",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Info Tidak Langsung",
+      "nuance": "Digunakan untuk menyatakan \"tampaknya; rupanya; katanya (berdasarkan kabar atau dugaan)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "you-da",
+      "pattern": "〜ようだ",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Dugaan / Tampak",
+      "nuance": "Digunakan untuk menyatakan \"sepertinya; tampaknya (berdasarkan pengamatan atau bukti)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "mitai",
+      "pattern": "〜みたい",
+      "level": "N4",
+      "tone": "Santai / Lisan",
+      "kesan": "Dugaan / Tampak",
+      "nuance": "Digunakan untuk menyatakan \"sepertinya; kelihatannya; seperti (ragam santai)\" dengan nada santai / lisan pada level JLPT N4."
+    },
+    {
+      "id": "sugiru",
+      "pattern": "〜すぎる",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Perbandingan",
+      "nuance": "Digunakan untuk menyatakan \"terlalu; berlebihan\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "kata",
+      "pattern": "〜方",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Cara melakukan sesuatu",
+      "nuance": "Digunakan untuk menyatakan \"cara melakukan sesuatu; bagaimana cara\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "chuu-juu",
+      "pattern": "〜中",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Sedang berlangsung / di teng",
+      "nuance": "Digunakan untuk menyatakan \"sedang berlangsung / di tengah-tengah (ちゅう); sepanjang / di seluruh (じゅう)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "tsumori",
+      "pattern": "〜つもり",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Berniat untuk",
+      "nuance": "Digunakan untuk menyatakan \"berniat untuk; berencana untuk\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "yotei",
+      "pattern": "〜予定",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Dijadwalkan untuk",
+      "nuance": "Digunakan untuk menyatakan \"dijadwalkan untuk; berencana untuk (jadwal tetap)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "koto-ni-suru",
+      "pattern": "〜ことにする",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Keputusan",
+      "nuance": "Digunakan untuk menyatakan \"memutuskan untuk\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "koto-ni-naru",
+      "pattern": "〜ことになる",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Perubahan Bertahap",
+      "nuance": "Digunakan untuk menyatakan \"telah diputuskan bahwa; akhirnya menjadi\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "koto-ga-dekiru",
+      "pattern": "〜ことができる",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Bisa",
+      "nuance": "Digunakan untuk menyatakan \"bisa; dapat; mungkin untuk\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "eru-rareru-potential",
+      "pattern": "〜える / 〜られる（potential）",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Bisa",
+      "nuance": "Digunakan untuk menyatakan \"bisa; mampu (bentuk potensial)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "reru-rareru-passive",
+      "pattern": "〜れる / 〜られる（passive）",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Di-...",
+      "nuance": "Digunakan untuk menyatakan \"di-... (oleh seseorang); kalimat pasif\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "seru-saseru",
+      "pattern": "〜せる / 〜させる",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Izin / Kebolehan",
+      "nuance": "Digunakan untuk menyatakan \"menyuruh seseorang melakukan; membiarkan/mengizinkan seseorang melakukan (kausatif)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "serareru-saserareru",
+      "pattern": "〜せられる / 〜させられる",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Dipaksa melakukan",
+      "nuance": "Digunakan untuk menyatakan \"dipaksa melakukan; disuruh melakukan (bertentangan dengan keinginan sendiri)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "ou-you",
+      "pattern": "〜おう / 〜よう",
+      "level": "N4",
+      "tone": "Santai / Lisan",
+      "kesan": "Saran / Ajakan",
+      "nuance": "Digunakan untuk menyatakan \"ayo (santai); saya akan (bentuk ajakan/kehendak)\" dengan nada santai / lisan pada level JLPT N4."
+    },
+    {
+      "id": "you-to-omou",
+      "pattern": "〜(よ)うと思う",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Berpikir untuk melakukan",
+      "nuance": "Digunakan untuk menyatakan \"berpikir untuk melakukan; berencana akan\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "e-ro",
+      "pattern": "〜え / 〜ろ",
+      "level": "N4",
+      "tone": "Tegas",
+      "kesan": "Lakukan!",
+      "nuance": "Digunakan untuk menyatakan \"lakukan! (bentuk perintah / imperatif yang tegas dan keras)\" dengan nada tegas pada level JLPT N4."
+    },
+    {
+      "id": "na-prohibition",
+      "pattern": "〜な（prohibition）",
+      "level": "N4",
+      "tone": "Tegas",
+      "kesan": "Larangan Tegas",
+      "nuance": "Digunakan untuk menyatakan \"jangan! (larangan keras)\" dengan nada tegas pada level JLPT N4."
+    },
+    {
+      "id": "nasai",
+      "pattern": "〜なさい",
+      "level": "N4",
+      "tone": "Sopan / Halus",
+      "kesan": "Kontras / Walau",
+      "nuance": "Digunakan untuk menyatakan \"lakukanlah (perintah/instruksi yang sopan namun tegas dari orang tua, guru, dll.)\" dengan nada sopan / halus pada level JLPT N4."
+    },
+    {
+      "id": "ba",
+      "pattern": "〜ば",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Syarat / Pengandaian",
+      "nuance": "Digunakan untuk menyatakan \"jika; kalau (menekankan syarat)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "tara",
+      "pattern": "〜たら",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Syarat / Pengandaian",
+      "nuance": "Digunakan untuk menyatakan \"jika; kalau; ketika; setelah\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "nara",
+      "pattern": "〜なら",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Syarat / Pengandaian",
+      "nuance": "Digunakan untuk menyatakan \"kalau memang begitu; jika berbicara tentang\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "to",
+      "pattern": "〜と（conditional）",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Berulang / Kebiasaan",
+      "nuance": "Digunakan untuk menyatakan \"kalau; jika; setiap kali (hasil alami atau otomatis)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "te-mo-de-mo",
+      "pattern": "〜ても / 〜でも",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Kontras / Walau",
+      "nuance": "Digunakan untuk menyatakan \"meskipun; walaupun; biarpun\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "noni-although",
+      "pattern": "〜のに（although）",
+      "level": "N4",
+      "tone": "Emosional / Lisan",
+      "kesan": "Pertentangan Emosional",
+      "nuance": "Digunakan untuk menyatakan \"padahal; meskipun (mengandung rasa terkejut, kecewa, atau tidak puas)\" dengan nada emosional / lisan pada level JLPT N4."
+    },
+    {
+      "id": "noni-purpose",
+      "pattern": "〜のに（purpose）",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Untuk",
+      "nuance": "Digunakan untuk menyatakan \"untuk (digunakan bersama kata tentang kegunaan, waktu, atau biaya)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "node",
+      "pattern": "〜ので",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Sebab / Alasan",
+      "nuance": "Digunakan untuk menyatakan \"karena; oleh sebab itu\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "te-reason",
+      "pattern": "〜て（reason）",
+      "level": "N4",
+      "tone": "Emosional / Lisan",
+      "kesan": "Sebab / Alasan",
+      "nuance": "Digunakan untuk menyatakan \"karena; sehingga (penyebab perasaan atau keadaan)\" dengan nada emosional / lisan pada level JLPT N4."
+    },
+    {
+      "id": "shi",
+      "pattern": "〜し",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Sebab / Alasan",
+      "nuance": "Digunakan untuk menyatakan \"dan lagi; selain itu juga (menyebutkan beberapa alasan)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "kedo-keredomo",
+      "pattern": "〜けど / 〜けれども",
+      "level": "N4",
+      "tone": "Sopan / Halus",
+      "kesan": "Kontras / Walau",
+      "nuance": "Digunakan untuk menyatakan \"tetapi; namun; walaupun; (kata pengantar halus)\" dengan nada sopan / halus pada level JLPT N4."
+    },
+    {
+      "id": "tame-ni",
+      "pattern": "〜ために",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Sebab / Alasan",
+      "nuance": "Digunakan untuk menyatakan \"untuk; demi (tujuan); karena (sebab/alasan)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "you-ni",
+      "pattern": "〜ように（purpose）",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Harapan / Seharusnya",
+      "nuance": "Digunakan untuk menyatakan \"supaya; agar (menunjukkan tujuan atau hasil yang diharapkan)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "you-ni-suru",
+      "pattern": "〜ようにする",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Berusaha untuk",
+      "nuance": "Digunakan untuk menyatakan \"berusaha untuk; memastikan untuk; membiasakan diri\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "you-ni-naru",
+      "pattern": "〜ようになる",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Perubahan Bertahap",
+      "nuance": "Digunakan untuk menyatakan \"menjadi (bisa/terbiasa); sampai pada tahap (perubahan kemampuan atau kebiasaan)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "te-hoshii",
+      "pattern": "〜てほしい",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Ingin seseorang melakukan",
+      "nuance": "Digunakan untuk menyatakan \"ingin seseorang melakukan (sesuatu)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "tagaru",
+      "pattern": "〜たがる",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Nuansa Pemakaian",
+      "nuance": "Digunakan untuk menyatakan \"(orang lain) ingin (melakukan sesuatu)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "garu",
+      "pattern": "〜がる",
+      "level": "N4",
+      "tone": "Emosional / Lisan",
+      "kesan": "Nuansa Pemakaian",
+      "nuance": "Digunakan untuk menyatakan \"(orang lain) merasakan; menunjukkan tanda-tanda perasaan\" dengan nada emosional / lisan pada level JLPT N4."
+    },
+    {
+      "id": "kamo-shirenai",
+      "pattern": "〜かもしれない",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Mungkin",
+      "nuance": "Digunakan untuk menyatakan \"mungkin; barangkali\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "darou",
+      "pattern": "〜だろう",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Mungkin",
+      "nuance": "Digunakan untuk menyatakan \"mungkin; kira-kira (bentuk biasa dari 〜でしょう)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "hazu-da",
+      "pattern": "〜はずだ",
+      "level": "N4",
+      "tone": "Netral",
+      "kesan": "Seharusnya / Yakin",
+      "nuance": "Keyakinan pembicara berdasarkan alasan atau jadwal yang kuat; terasa kaget jika kenyataan meleset."
+    },
+    {
+      "id": "hazu-ga-nai",
+      "pattern": "〜はずがない",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Tidak mungkin",
+      "nuance": "Digunakan untuk menyatakan \"tidak mungkin; mustahil\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "n-desu-no-desu",
+      "pattern": "〜んです / 〜のです",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Sebenarnya...",
+      "nuance": "Digunakan untuk menyatakan \"sebenarnya...; soalnya... (memberikan atau meminta penjelasan)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "ka-dou-ka",
+      "pattern": "〜かどうか",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Apakah ... atau tidak",
+      "nuance": "Digunakan untuk menyatakan \"apakah ... atau tidak\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "ka-embedded-question",
+      "pattern": "〜か（embedded question）",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Pertanyaan sisipan",
+      "nuance": "Digunakan untuk menyatakan \"pertanyaan sisipan (apa, di mana, siapa, kapan, dll.)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "to-omou",
+      "pattern": "〜と思う",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Saya pikir",
+      "nuance": "Digunakan untuk menyatakan \"saya pikir (bahwa); menurut saya\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "to-iu-say",
+      "pattern": "〜と言う",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Positif / Berkat",
+      "nuance": "Digunakan untuk menyatakan \"mengatakan bahwa; berkata (kutipan)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "shika-nai",
+      "pattern": "〜しか〜ない",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Pembatasan / Pengecualian",
+      "nuance": "Digunakan untuk menyatakan \"hanya; cuma (tidak ada yang lain selain)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "bakari",
+      "pattern": "〜ばかり",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Pembatasan / Pengecualian",
+      "nuance": "Digunakan untuk menyatakan \"hanya; melulu; semuanya hanya\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "ta-bakari",
+      "pattern": "〜たばかり",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Baru Terjadi",
+      "nuance": "Digunakan untuk menyatakan \"baru saja (selesai dilakukan)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "tokoro-da",
+      "pattern": "〜ところだ",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Baru Terjadi",
+      "nuance": "Digunakan untuk menyatakan \"baru mau; sedang (melakukan); baru saja selesai\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "yasui-nikui",
+      "pattern": "〜やすい / 〜にくい",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Mudah untuk",
+      "nuance": "Digunakan untuk menyatakan \"mudah untuk; sulit untuk\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "hajimeru-owaru-tsuzukeru",
+      "pattern": "〜始める / 〜終わる / 〜続ける",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Mulai melakukan",
+      "nuance": "Digunakan untuk menyatakan \"mulai melakukan; selesai melakukan; terus melakukan\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "dasu",
+      "pattern": "〜出す",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Tiba-tiba mulai melakukan",
+      "nuance": "Digunakan untuk menyatakan \"tiba-tiba mulai melakukan; meledak (tindakan spontan)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "hodo-nai",
+      "pattern": "〜ほど〜ない",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Perbandingan",
+      "nuance": "Digunakan untuk menyatakan \"tidak se-... (perbandingan negatif)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "nakanaka-nai",
+      "pattern": "なかなか〜ない",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Tidak kunjung",
+      "nuance": "Digunakan untuk menyatakan \"tidak kunjung; sulit sekali untuk\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "zutsu",
+      "pattern": "〜ずつ",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Tujuan / Maksud",
+      "nuance": "Digunakan untuk menyatakan \"masing-masing; satu per satu; sedikit demi sedikit\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "mo-emphasis",
+      "pattern": "〜も（emphasis）",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Sebanyak",
+      "nuance": "Digunakan untuk menyatakan \"sebanyak; sampai (menekankan jumlah besar); (dengan negatif) satu pun tidak\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "made-ni",
+      "pattern": "〜までに",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Paling lambat",
+      "nuance": "Digunakan untuk menyatakan \"paling lambat; sebelum (batas waktu)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "koto-ga-aru",
+      "pattern": "〜ことがある",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Kadang-kadang",
+      "nuance": "Digunakan untuk menyatakan \"kadang-kadang; ada kalanya\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "nai-to-ikenai-nakucha",
+      "pattern": "〜ないといけない / 〜なくちゃ",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Harus",
+      "nuance": "Digunakan untuk menyatakan \"harus; mesti (ragam percakapan)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "sasete-kudasai",
+      "pattern": "〜させてください",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Izin / Kebolehan",
+      "nuance": "Digunakan untuk menyatakan \"tolong izinkan saya (melakukan); biarkan saya\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "sonkeigo",
+      "pattern": "尊敬語",
+      "level": "N4",
+      "tone": "Sopan / Halus",
+      "kesan": "Bahasa hormat",
+      "nuance": "Digunakan untuk menyatakan \"bahasa hormat (Kata Kerja untuk meninggikan tindakan orang lain)\" dengan nada sopan / halus pada level JLPT N4."
+    },
+    {
+      "id": "kenjougo",
+      "pattern": "謙譲語",
+      "level": "N4",
+      "tone": "Sopan / Halus",
+      "kesan": "Bahasa merendah",
+      "nuance": "Digunakan untuk menyatakan \"bahasa merendah (Kata Kerja untuk merendahkan tindakan sendiri)\" dengan nada sopan / halus pada level JLPT N4."
+    },
+    {
+      "id": "o-ni-naru",
+      "pattern": "お〜になる",
+      "level": "N4",
+      "tone": "Sopan / Halus",
+      "kesan": "Nuansa Pemakaian",
+      "nuance": "Digunakan untuk menyatakan \"(bahasa hormat) orang yang dihormati melakukan\" dengan nada sopan / halus pada level JLPT N4."
+    },
+    {
+      "id": "o-suru",
+      "pattern": "お〜する",
+      "level": "N4",
+      "tone": "Sopan / Halus",
+      "kesan": "Nuansa Pemakaian",
+      "nuance": "Digunakan untuk menyatakan \"(bahasa merendah) saya melakukan (untuk orang yang dihormati)\" dengan nada sopan / halus pada level JLPT N4."
+    },
+    {
+      "id": "de-gozaimasu",
+      "pattern": "〜でございます",
+      "level": "N4",
+      "tone": "Sopan / Halus",
+      "kesan": "Adalah",
+      "nuance": "Digunakan untuk menyatakan \"adalah (kopula yang sangat sopan)\" dengan nada sopan / halus pada level JLPT N4."
+    },
+    {
+      "id": "te-mo-kamawanai",
+      "pattern": "〜ても構わない",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Kontras / Walau",
+      "nuance": "Digunakan untuk menyatakan \"tidak keberatan jika; tidak apa-apa walaupun\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "no-koto-nominalizer",
+      "pattern": "〜の / 〜こと（nominalizer）",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Perubahan Bertahap",
+      "nuance": "Digunakan untuk menyatakan \"hal/tindakan melakukan (mengubah KK menjadi Kata Benda)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "ba-yokatta",
+      "pattern": "〜ばよかった",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Harapan / Seharusnya",
+      "nuance": "Digunakan untuk menyatakan \"seharusnya (dulu); andai saja saya\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "tara-dou",
+      "pattern": "〜たらどう",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Syarat / Pengandaian",
+      "nuance": "Digunakan untuk menyatakan \"mengapa tidak ...?; bagaimana kalau ...?\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "hou-ga-ii",
+      "pattern": "〜ほうがいい",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Saran Kuat / Kewajiban",
+      "nuance": "Digunakan untuk menyatakan \"sebaiknya; lebih baik\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "toka-toka",
+      "pattern": "〜とか〜とか",
+      "level": "N4",
+      "tone": "Santai / Lisan",
+      "kesan": "Seperti a dan b",
+      "nuance": "Digunakan untuk menyatakan \"seperti A dan B; A, B, dan lain-lain (santai)\" dengan nada santai / lisan pada level JLPT N4."
+    },
+    {
+      "id": "nado",
+      "pattern": "〜など",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Dan lain-lain",
+      "nuance": "Digunakan untuk menyatakan \"dan lain-lain; dan sebagainya; seperti\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "de-mo-suggestion",
+      "pattern": "〜でも（suggestion）",
+      "level": "N4",
+      "tone": "Sopan / Halus",
+      "kesan": "Saran / Ajakan",
+      "nuance": "Digunakan untuk menyatakan \"atau semacamnya (memperhalus saran/ajakan)\" dengan nada sopan / halus pada level JLPT N4."
+    },
+    {
+      "id": "sa",
+      "pattern": "〜さ",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Perubahan Bertahap",
+      "nuance": "Digunakan untuk menyatakan \"ke-...-an (mengubah KS menjadi Kata Benda tingkat/derajat)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "me",
+      "pattern": "〜目",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Ke-...",
+      "nuance": "Digunakan untuk menyatakan \"ke-... (bilangan urut/ordinal: pertama, kedua, ketiga, ...)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "oki-ni",
+      "pattern": "〜おきに",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Berulang / Kebiasaan",
+      "nuance": "Digunakan untuk menyatakan \"setiap selang; dengan interval\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "ku-suru-ni-suru",
+      "pattern": "〜くする / 〜にする（make）",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Perubahan Bertahap",
+      "nuance": "Digunakan untuk menyatakan \"membuat (sesuatu) menjadi ...; mengubah keadaan secara sengaja\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "ga-suru",
+      "pattern": "〜がする",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Tercium / terdengar / terasa",
+      "nuance": "Digunakan untuk menyatakan \"tercium / terdengar / terasa (indra)\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "kana-kashira",
+      "pattern": "〜かな / 〜かしら",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Saran / Ajakan",
+      "nuance": "Digunakan untuk menyatakan \"ya, kira-kira...?; saya penasaran apakah...\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "te-kuremasen-ka-te-itadakemasen-ka",
+      "pattern": "〜てくれませんか / 〜ていただけませんか",
+      "level": "N4",
+      "tone": "Sopan / Halus",
+      "kesan": "Bisakah anda tolong...?",
+      "nuance": "Digunakan untuk menyatakan \"bisakah Anda tolong...?; maukah Anda... (permintaan sopan)\" dengan nada sopan / halus pada level JLPT N4."
+    },
+    {
+      "id": "naide",
+      "pattern": "〜ないで",
+      "level": "N4",
+      "tone": "Netral / Sehari-hari",
+      "kesan": "Tanpa melakukan",
+      "nuance": "Digunakan untuk menyatakan \"tanpa melakukan; alih-alih melakukan\" dengan nada netral / sehari-hari pada level JLPT N4."
+    },
+    {
+      "id": "wake-da",
+      "pattern": "〜わけだ",
+      "level": "N3",
+      "tone": "Lisan & Netral",
+      "kesan": "Aha / Pantas saja",
+      "nuance": "Menyimpulkan fakta yang sudah diketahui dengan rasa sadar (\"oh, pantas saja\"). Berbeda dengan 〜はずだ yang menekankan ekspektasi."
+    },
+    {
+      "id": "wake-de-wa-nai",
+      "pattern": "〜わけではない",
+      "level": "N3",
+      "tone": "Netral / Sopan",
+      "kesan": "Bukan berarti",
+      "nuance": "Melunakkan penyangkalan secara parsial agar terdengar lebih halus dan diplomatis."
+    },
+    {
+      "id": "wake-ga-nai",
+      "pattern": "〜わけがない",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Tidak mungkin",
+      "nuance": "Digunakan untuk menyatakan \"tidak mungkin; mustahil\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "wake-ni-wa-ikanai",
+      "pattern": "〜わけにはいかない",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Saran Kuat / Kewajiban",
+      "nuance": "Digunakan untuk menyatakan \"tidak bisa (karena alasan sosial/moral/tanggung jawab); tidak boleh tidak\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "mono-da",
+      "pattern": "〜ものだ",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Harapan / Seharusnya",
+      "nuance": "Digunakan untuk menyatakan \"wajarnya; seharusnya; dulu sering (nostalgia); betapa ... (haru/takjub)\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "mono-de-wa-nai",
+      "pattern": "〜ものではない",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Harapan / Seharusnya",
+      "nuance": "Digunakan untuk menyatakan \"tidak seharusnya; tidak pantas\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "mono-mon",
+      "pattern": "〜もの / 〜もん",
+      "level": "N3",
+      "tone": "Santai / Lisan",
+      "kesan": "Sebab / Alasan",
+      "nuance": "Digunakan untuk menyatakan \"karena (alasan kasual atau membela diri)\" dengan nada santai / lisan pada level JLPT N3."
+    },
+    {
+      "id": "mono-dakara-mono-de",
+      "pattern": "〜ものだから / 〜もので",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Sebab / Alasan",
+      "nuance": "Digunakan untuk menyatakan \"karena; soalnya (menjelaskan alasan atau meminta maklum)\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "koto-da",
+      "pattern": "〜ことだ",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Saran Kuat / Kewajiban",
+      "nuance": "Digunakan untuk menyatakan \"sebaiknya; hal terbaik yang perlu dilakukan adalah (nasihat)\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "koto-wa-nai",
+      "pattern": "〜ことはない",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Tidak perlu",
+      "nuance": "Digunakan untuk menyatakan \"tidak perlu\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "koto-ni-shite-iru",
+      "pattern": "〜ことにしている",
+      "level": "N3",
+      "tone": "Tegas",
+      "kesan": "Membiasakan diri untuk",
+      "nuance": "Digunakan untuk menyatakan \"membiasakan diri untuk; menetapkan aturan pribadi untuk\" dengan nada tegas pada level JLPT N3."
+    },
+    {
+      "id": "koto-ni-natte-iru",
+      "pattern": "〜ことになっている",
+      "level": "N3",
+      "tone": "Tegas",
+      "kesan": "Perubahan Bertahap",
+      "nuance": "Digunakan untuk menyatakan \"sudah menjadi aturan bahwa; telah ditetapkan bahwa; dijadwalkan untuk\" dengan nada tegas pada level JLPT N3."
+    },
+    {
+      "id": "koto-instruction",
+      "pattern": "〜こと（instruction）",
+      "level": "N3",
+      "tone": "Formal / Tulisan",
+      "kesan": "Saran Kuat / Kewajiban",
+      "nuance": "Digunakan untuk menyatakan \"harus; wajib (instruksi atau aturan tertulis)\" dengan nada formal / tulisan pada level JLPT N3."
+    },
+    {
+      "id": "you-ni-iu-you-ni-tanomu",
+      "pattern": "〜ように言う / 〜ように頼む",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Tujuan / Maksud",
+      "nuance": "Digunakan untuk menyatakan \"menyuruh agar; meminta agar (menyampaikan perintah atau permintaan secara tidak langsung)\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "you-to-suru",
+      "pattern": "〜ようとする",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Baru Terjadi",
+      "nuance": "Digunakan untuk menyatakan \"mencoba untuk; hendak; baru saja akan\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "sou-ni-nai-sou-mo-nai",
+      "pattern": "〜そうにない / 〜そうもない",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Dugaan / Tampak",
+      "nuance": "Digunakan untuk menyatakan \"sepertinya tidak akan; kelihatannya sulit terjadi\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "ippou-da",
+      "pattern": "〜一方だ",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Perubahan Bertahap",
+      "nuance": "Digunakan untuk menyatakan \"terus-menerus; semakin lama semakin (berubah ke satu arah)\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "ippou-de",
+      "pattern": "〜一方で",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Di sisi lain",
+      "nuance": "Digunakan untuk menyatakan \"di sisi lain; sementara itu; di saat yang sama\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "ni-taishite",
+      "pattern": "〜に対して",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Terhadap",
+      "nuance": "Digunakan untuk menyatakan \"terhadap; berbeda dengan; sedangkan\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "ni-tsuite",
+      "pattern": "〜について",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Tentang",
+      "nuance": "Digunakan untuk menyatakan \"tentang; mengenai\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "ni-yotte-ni-yoru",
+      "pattern": "〜によって / 〜による",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Sebab / Alasan",
+      "nuance": "Digunakan untuk menyatakan \"oleh (pelaku); dengan cara; disebabkan oleh; tergantung pada\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "ni-yoru-to-ni-yoreba",
+      "pattern": "〜によると / 〜によれば",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Menurut",
+      "nuance": "Digunakan untuk menyatakan \"menurut; berdasarkan informasi dari\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "bakari-de-naku",
+      "pattern": "〜ばかりでなく",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Pembatasan / Pengecualian",
+      "nuance": "Digunakan untuk menyatakan \"tidak hanya ... tetapi juga\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "dake-de-naku",
+      "pattern": "〜だけでなく",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Pembatasan / Pengecualian",
+      "nuance": "Digunakan untuk menyatakan \"tidak hanya ... tetapi juga\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "mo-ba-mo",
+      "pattern": "〜も〜ば〜も",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Baik ... maupun ...",
+      "nuance": "Digunakan untuk menyatakan \"baik ... maupun ...; ada ... dan ada juga ...\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "rashii-typical-of",
+      "pattern": "〜らしい（typical of）",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Khas",
+      "nuance": "Digunakan untuk menyatakan \"khas; sesuai dengan jati diri; benar-benar seperti\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "ppoi",
+      "pattern": "〜っぽい",
+      "level": "N3",
+      "tone": "Santai / Lisan",
+      "kesan": "Agak",
+      "nuance": "Digunakan untuk menyatakan \"agak; seperti; cenderung mudah (kasual)\" dengan nada santai / lisan pada level JLPT N3."
+    },
+    {
+      "id": "teki",
+      "pattern": "〜的",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Bersifat",
+      "nuance": "Digunakan untuk menyatakan \"bersifat; secara ...; -is / -al (pembentuk Kata sifat な)\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "you-na-you-ni-like",
+      "pattern": "〜ような / 〜ように（like）",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Seperti",
+      "nuance": "Digunakan untuk menyatakan \"seperti; bagaikan; contohnya seperti\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "marude-you-da",
+      "pattern": "まるで〜ようだ",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Seolah-olah / Pura-pura",
+      "nuance": "Digunakan untuk menyatakan \"seolah-olah; persis seperti\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "ni-chigai-nai",
+      "pattern": "〜に違いない",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Pasti",
+      "nuance": "Digunakan untuk menyatakan \"pasti; tidak diragukan lagi\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "ni-kimatte-iru",
+      "pattern": "〜に決まっている",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Pasti",
+      "nuance": "Digunakan untuk menyatakan \"pasti; sudah tentu; jelas akan\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "ki-ga-suru",
+      "pattern": "〜気がする",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Dugaan / Tampak",
+      "nuance": "Digunakan untuk menyatakan \"merasa sepertinya; punya firasat bahwa\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "zu-ni",
+      "pattern": "〜ずに",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Tanpa melakukan",
+      "nuance": "Digunakan untuk menyatakan \"tanpa melakukan\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "mama",
+      "pattern": "〜まま",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Urutan Waktu",
+      "nuance": "Digunakan untuk menyatakan \"tetap sebagaimana adanya; dibiarkan begitu saja (dalam suatu keadaan)\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "uchi-ni",
+      "pattern": "〜うちに",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Selagi Sempat",
+      "nuance": "Digunakan untuk menyatakan \"selagi (sebelum keadaan berubah); sebelum terlambat; tanpa disadari selama\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "tokoro-ni-tokoro-e-tokoro-o",
+      "pattern": "〜ところに / 〜ところへ / 〜ところを",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Tepat saat",
+      "nuance": "Digunakan untuk menyatakan \"tepat saat; di tengah-tengah (tiba-tiba seseorang datang atau menyela)\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "ba-hodo",
+      "pattern": "〜ば〜ほど",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Perubahan Bertahap",
+      "nuance": "Digunakan untuk menyatakan \"semakin ... semakin ...\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "hodo",
+      "pattern": "〜ほど",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Tujuan / Maksud",
+      "nuance": "Digunakan untuk menyatakan \"sampai-sampai; sedemikian ... hingga\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "kurai-gurai-extent",
+      "pattern": "〜くらい / 〜ぐらい（extent）",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Tujuan / Maksud",
+      "nuance": "Digunakan untuk menyatakan \"sampai-sampai; sedemikian ... hingga; setidaknya (sekadar hal kecil)\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "sae",
+      "pattern": "〜さえ",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Bahkan",
+      "nuance": "Digunakan untuk menyatakan \"bahkan\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "sae-ba",
+      "pattern": "〜さえ〜ば",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Syarat / Pengandaian",
+      "nuance": "Digunakan untuk menyatakan \"asalkan; jika saja; selama\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "koso",
+      "pattern": "〜こそ",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Justru",
+      "nuance": "Digunakan untuk menyatakan \"justru; inilah yang; tepat (penekanan kuat)\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "to-shite",
+      "pattern": "〜として",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Sebagai",
+      "nuance": "Digunakan untuk menyatakan \"sebagai; dalam peran atau kapasitas\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "ni-totte",
+      "pattern": "〜にとって",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Bagi",
+      "nuance": "Digunakan untuk menyatakan \"bagi; menurut sudut pandang\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "ni-shite-wa",
+      "pattern": "〜にしては",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Untuk ukuran",
+      "nuance": "Digunakan untuk menyatakan \"untuk ukuran; cukup mengejutkan mengingat\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "ni-shite-mo",
+      "pattern": "〜にしても",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Kontras / Walau",
+      "nuance": "Digunakan untuk menyatakan \"meskipun; sekalipun; kalaupun\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "ni-kanshite-ni-kansuru",
+      "pattern": "〜に関して / 〜に関する",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Terkait dengan",
+      "nuance": "Digunakan untuk menyatakan \"terkait dengan; mengenai; sehubungan dengan\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "ni-kurabete",
+      "pattern": "〜に比べて",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Perbandingan",
+      "nuance": "Digunakan untuk menyatakan \"dibandingkan dengan\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "ni-kawatte",
+      "pattern": "〜に代わって",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Menggantikan",
+      "nuance": "Digunakan untuk menyatakan \"menggantikan; mewakili; atas nama\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "kawari-ni",
+      "pattern": "〜代わりに",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Kontras / Walau",
+      "nuance": "Digunakan untuk menyatakan \"sebagai gantinya; sebagai imbalan; namun di sisi lain (kompensasi)\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "ni-shitagatte",
+      "pattern": "〜に従って",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Sesuai dengan",
+      "nuance": "Digunakan untuk menyatakan \"sesuai dengan; mengikuti; seiring dengan ... (maka ...)\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "ni-tsurete",
+      "pattern": "〜につれて",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Perubahan Bertahap",
+      "nuance": "Digunakan untuk menyatakan \"seiring dengan (perubahan satu hal diikuti perubahan hal lain)\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "to-tomo-ni",
+      "pattern": "〜とともに",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Aksi Bersamaan",
+      "nuance": "Digunakan untuk menyatakan \"bersama dengan; seiring dengan; bersamaan dengan saat\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "tabi-ni",
+      "pattern": "〜たびに",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Berulang / Kebiasaan",
+      "nuance": "Digunakan untuk menyatakan \"setiap kali; kapan pun\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "goto-ni",
+      "pattern": "〜ごとに",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Berulang / Kebiasaan",
+      "nuance": "Digunakan untuk menyatakan \"setiap; tiap-tiap; dalam interval\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "saichuu-ni",
+      "pattern": "〜最中に",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Tepat di tengah-tengah",
+      "nuance": "Digunakan untuk menyatakan \"tepat di tengah-tengah; saat sedang asyik/sibuk\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "tsuide-ni",
+      "pattern": "〜ついでに",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Aksi Bersamaan",
+      "nuance": "Digunakan untuk menyatakan \"sekalian; mumpung; sembari melakukan\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "okage-de",
+      "pattern": "〜おかげで",
+      "level": "N3",
+      "tone": "Positif / Bersyukur",
+      "kesan": "Positif / Berkat",
+      "nuance": "Menyebut penyebab untuk hasil yang baik/menguntungkan. Kebalikannya: 〜せいで."
+    },
+    {
+      "id": "sei-de",
+      "pattern": "〜せいで",
+      "level": "N3",
+      "tone": "Negatif / Menyalahkan",
+      "kesan": "Negatif / Gara-gara",
+      "nuance": "Menyebut penyebab hasil buruk; bernada keluhan atau menyalahkan keadaan."
+    },
+    {
+      "id": "ta-totan-ta-totan-ni",
+      "pattern": "〜たとたん / 〜たとたんに",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Urutan Waktu",
+      "nuance": "Digunakan untuk menyatakan \"begitu ...; tepat pada saat (terjadi sesuatu yang tak terduga)\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "tara-ta",
+      "pattern": "〜たら〜た",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Urutan Waktu",
+      "nuance": "Digunakan untuk menyatakan \"ketika saya melakukan A, (ternyata) B; setelah melakukan ..., baru ketahuan\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "tatte-datte",
+      "pattern": "〜たって / 〜だって",
+      "level": "N3",
+      "tone": "Santai / Lisan",
+      "kesan": "Kontras / Walau",
+      "nuance": "Digunakan untuk menyatakan \"meskipun; biar ... pun (ragam santai)\" dengan nada santai / lisan pada level JLPT N3."
+    },
+    {
+      "id": "nai-koto-wa-nai",
+      "pattern": "〜ないことはない",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Syarat / Pengandaian",
+      "nuance": "Digunakan untuk menyatakan \"bukannya tidak ...; bisa saja jika perlu; bukan tidak mungkin\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "te-shou-ga-nai-te-shikata-ga-nai",
+      "pattern": "〜てしょうがない / 〜てしかたがない",
+      "level": "N3",
+      "tone": "Emosional / Lisan",
+      "kesan": "Sangat",
+      "nuance": "Digunakan untuk menyatakan \"sangat; tidak tertahankan; tidak bisa menahan (perasaan)\" dengan nada emosional / lisan pada level JLPT N3."
+    },
+    {
+      "id": "te-tamaranai",
+      "pattern": "〜てたまらない",
+      "level": "N3",
+      "tone": "Emosional / Lisan",
+      "kesan": "Tidak tertahankan",
+      "nuance": "Digunakan untuk menyatakan \"tidak tertahankan; sangat ingin; luar biasa (perasaan)\" dengan nada emosional / lisan pada level JLPT N3."
+    },
+    {
+      "id": "te-hajimete",
+      "pattern": "〜てはじめて",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Pembatasan / Pengecualian",
+      "nuance": "Digunakan untuk menyatakan \"baru setelah; hanya setelah\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "te-bakari-iru",
+      "pattern": "〜てばかりいる",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Pembatasan / Pengecualian",
+      "nuance": "Digunakan untuk menyatakan \"tidak melakukan apa-apa selain; melulu ... (nada kritis)\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "ba-ii",
+      "pattern": "〜ばいい",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Saran Kuat / Kewajiban",
+      "nuance": "Digunakan untuk menyatakan \"sebaiknya; cukup ... saja; semoga ... (dengan のに/けど: andai saja)\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "baai-wa",
+      "pattern": "〜場合（は）",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Syarat / Pengandaian",
+      "nuance": "Digunakan untuk menyatakan \"dalam hal; apabila; jika\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "to-sureba-to-shitara",
+      "pattern": "〜とすれば / 〜としたら",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Syarat / Pengandaian",
+      "nuance": "Digunakan untuk menyatakan \"jika; seandainya; dengan asumsi\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "to-shite-mo",
+      "pattern": "〜としても",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Kontras / Walau",
+      "nuance": "Digunakan untuk menyatakan \"meskipun; walaupun seandainya\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "toka-hearsay",
+      "pattern": "〜とか（hearsay）",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Info Tidak Langsung",
+      "nuance": "Digunakan untuk menyatakan \"katanya sih; kabarnya; kudengar semacam ...\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "tte",
+      "pattern": "〜って",
+      "level": "N3",
+      "tone": "Santai / Lisan",
+      "kesan": "Info Tidak Langsung",
+      "nuance": "Digunakan untuk menyatakan \"(kutipan santai) katanya; kudengar; soal/tentang; apa itu\" dengan nada santai / lisan pada level JLPT N3."
+    },
+    {
+      "id": "to-iu-koto-da",
+      "pattern": "〜ということだ",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Info Tidak Langsung",
+      "nuance": "Digunakan untuk menyatakan \"kabarnya/dengar-dengar; itu artinya; dengan kata lain\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "to-iu-no-wa",
+      "pattern": "〜というのは",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Sebab / Alasan",
+      "nuance": "Digunakan untuk menyatakan \"yang dimaksud dengan ... adalah; ... itu artinya; alasannya adalah\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "to-iu-yori",
+      "pattern": "〜というより",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Daripada",
+      "nuance": "Digunakan untuk menyatakan \"daripada; bukan A melainkan B\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "wari-ni-wari-ni-wa",
+      "pattern": "〜わりに / 〜わりには",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Perbandingan",
+      "nuance": "Digunakan untuk menyatakan \"kalau dibandingkan dengan; untuk ukuran ... (hasil tak terduga)\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "kuse-ni",
+      "pattern": "〜くせに",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Pertentangan Emosional",
+      "nuance": "Digunakan untuk menyatakan \"padahal; meskipun (nada mencela atau menyindir)\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "kara-ni-kakete",
+      "pattern": "〜から〜にかけて",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Dari ... hingga",
+      "nuance": "Digunakan untuk menyatakan \"dari ... hingga; selama (rentang waktu atau wilayah)\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "buri",
+      "pattern": "〜ぶり",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Urutan Waktu",
+      "nuance": "Digunakan untuk menyatakan \"pertama kalinya setelah (jangka waktu); cara / gaya melakukan\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "kke",
+      "pattern": "〜っけ",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Percobaan Ringan",
+      "nuance": "Digunakan untuk menyatakan \"ya kan?; siapa/kapan ya? (mencoba mengingat)\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "masu-you-ni",
+      "pattern": "〜ますように",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Semoga",
+      "nuance": "Digunakan untuk menyatakan \"semoga; mudah-mudahan (harapan, doa)\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "furi-o-suru",
+      "pattern": "〜ふりをする",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Seolah-olah / Pura-pura",
+      "nuance": "Digunakan untuk menyatakan \"berpura-pura; bertingkah seolah-olah\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "muki-muke",
+      "pattern": "〜向き / 〜向け",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Penekanan / Apalagi",
+      "nuance": "Digunakan untuk menyatakan \"cocok untuk / ditujukan untuk; dibuat khusus untuk\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "gachi",
+      "pattern": "〜がち",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Cenderung",
+      "nuance": "Digunakan untuk menyatakan \"cenderung; sering kali (biasanya hal kurang baik)\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "gimi",
+      "pattern": "〜気味",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Agak",
+      "nuance": "Digunakan untuk menyatakan \"agak; sedikit (tampak mulai mengalami kondisi)\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "darake",
+      "pattern": "〜だらけ",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Penuh dengan",
+      "nuance": "Digunakan untuk menyatakan \"penuh dengan; berlumuran; dipenuhi (biasanya negatif)\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "kiru-kirenai",
+      "pattern": "〜切る / 〜切れない",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Melakukan sampai habis/tunta",
+      "nuance": "Digunakan untuk menyatakan \"melakukan sampai habis/tuntas / tidak sanggup menyelesaikan; terlalu banyak\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "kakeru",
+      "pattern": "〜かける",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Setengah jadi",
+      "nuance": "Digunakan untuk menyatakan \"setengah jadi; mulai melakukan; hampir saja terjadi\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "au",
+      "pattern": "〜合う",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Saling melakukan",
+      "nuance": "Digunakan untuk menyatakan \"saling melakukan; melakukan bersama-sama\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "naosu",
+      "pattern": "〜直す",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Tujuan / Maksud",
+      "nuance": "Digunakan untuk menyatakan \"melakukan ulang; memperbaiki (agar lebih baik)\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "zurai",
+      "pattern": "〜づらい",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Sulit / tidak nyaman / cangg",
+      "nuance": "Digunakan untuk menyatakan \"sulit / tidak nyaman / canggung untuk dilakukan\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "beki-da-beki-de-wa-nai",
+      "pattern": "〜べきだ / 〜べきではない",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Harapan / Seharusnya",
+      "nuance": "Digunakan untuk menyatakan \"seharusnya; wajib / tidak seharusnya\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "hodo-wa-nai",
+      "pattern": "〜ほど〜はない",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Tidak ada yang se-...",
+      "nuance": "Digunakan untuk menyatakan \"tidak ada yang se-...; tidak ada ... seperti\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "shika-nai-no-choice",
+      "pattern": "〜しかない",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Terpaksa / Tak Bisa Hindar",
+      "nuance": "Digunakan untuk menyatakan \"tidak ada pilihan selain; terpaksa hanya bisa\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "made-even",
+      "pattern": "〜まで（even）",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Bahkan",
+      "nuance": "Digunakan untuk menyatakan \"bahkan (sampai kasus yang ekstrem)\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "tokoro-datta",
+      "pattern": "〜ところだった",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Hampir saja",
+      "nuance": "Digunakan untuk menyatakan \"hampir saja (tetapi tidak jadi terjadi)\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "kara-to-itte",
+      "pattern": "〜からといって",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Aha / Kesimpulan Logis",
+      "nuance": "Digunakan untuk menyatakan \"hanya karena (... bukan berarti)\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "toori-ni-doori-ni",
+      "pattern": "〜とおりに / 〜どおりに",
+      "level": "N3",
+      "tone": "Netral / Lisan",
+      "kesan": "Sesuai dengan",
+      "nuance": "Digunakan untuk menyatakan \"sesuai dengan; persis seperti\" dengan nada netral / lisan pada level JLPT N3."
+    },
+    {
+      "id": "nanka-nante",
+      "pattern": "〜なんか / 〜なんて",
+      "level": "N3",
+      "tone": "Sopan / Halus",
+      "kesan": "Hal seperti",
+      "nuance": "Digunakan untuk menyatakan \"hal seperti; semacam (meremehkan/merendah); wah ternyata ...! (terkejut)\" dengan nada sopan / halus pada level JLPT N3."
+    },
+    {
+      "id": "ni-saishite",
+      "pattern": "〜に際して",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Pada kesempatan",
+      "nuance": "Digunakan untuk menyatakan \"pada kesempatan; saat; ketika (untuk peristiwa penting atau formal)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ni-tomonatte",
+      "pattern": "〜に伴って",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Aksi Bersamaan",
+      "nuance": "Digunakan untuk menyatakan \"seiring dengan; bersamaan dengan; menyertai\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ni-oujite",
+      "pattern": "〜に応じて",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sesuai dengan",
+      "nuance": "Digunakan untuk menyatakan \"sesuai dengan; tergantung pada; sebagai tanggapan terhadap\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ni-hanshite",
+      "pattern": "〜に反して",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Bertentangan dengan",
+      "nuance": "Digunakan untuk menyatakan \"bertentangan dengan; berlawanan dengan; melanggar\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ni-motozuite",
+      "pattern": "〜に基づいて",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Berdasarkan",
+      "nuance": "Digunakan untuk menyatakan \"berdasarkan; berlandaskan pada\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ni-watatte",
+      "pattern": "〜にわたって",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Selama",
+      "nuance": "Digunakan untuk menyatakan \"selama; sepanjang; meliputi (seluruh periode atau wilayah)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ni-sotte",
+      "pattern": "〜に沿って",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sepanjang",
+      "nuance": "Digunakan untuk menyatakan \"sepanjang; sejalan dengan; mengikuti\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ni-kuwaete",
+      "pattern": "〜に加えて",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Pembatasan / Pengecualian",
+      "nuance": "Digunakan untuk menyatakan \"di samping; selain itu; ditambah lagi\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "o-megutte",
+      "pattern": "〜をめぐって",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Perubahan Bertahap",
+      "nuance": "Digunakan untuk menyatakan \"terkait; seputar; mengenai (suatu isu yang menjadi bahan perdebatan)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "o-tsuujite-o-tooshite",
+      "pattern": "〜を通じて / 〜を通して",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Melalui",
+      "nuance": "Digunakan untuk menyatakan \"melalui; lewat; perantara; sepanjang (suatu periode)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "o-kikkake-ni",
+      "pattern": "〜をきっかけに",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Berawal dari",
+      "nuance": "Digunakan untuk menyatakan \"berawal dari; dipicu oleh; dengan ... sebagai titik awal\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "o-nozoite",
+      "pattern": "〜を除いて",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Pembatasan / Pengecualian",
+      "nuance": "Digunakan untuk menyatakan \"kecuali; tidak termasuk; selain\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ka-no-you-da",
+      "pattern": "〜かのようだ",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Pertentangan Emosional",
+      "nuance": "Digunakan untuk menyatakan \"seolah-olah; bagaikan (padahal sebenarnya tidak demikian)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "kanenai",
+      "pattern": "〜かねない",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Bisa saja",
+      "nuance": "Digunakan untuk menyatakan \"bisa saja; mungkin saja (menimbulkan hal buruk)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "kaneru",
+      "pattern": "〜かねる",
+      "level": "N2",
+      "tone": "Sopan / Halus",
+      "kesan": "Tidak bisa",
+      "nuance": "Digunakan untuk menyatakan \"tidak bisa; sulit untuk (penolakan secara sopan)\" dengan nada sopan / halus pada level JLPT N2."
+    },
+    {
+      "id": "zu-ni-wa-irarenai",
+      "pattern": "〜ずにはいられない",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Terpaksa / Tak Bisa Hindar",
+      "nuance": "Digunakan untuk menyatakan \"tidak bisa menahan diri untuk tidak; mau tidak mau\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "zaru-o-enai",
+      "pattern": "〜ざるを得ない",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Terpaksa / Tak Bisa Hindar",
+      "nuance": "Digunakan untuk menyatakan \"tidak punya pilihan selain; terpaksa harus\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "te-wa-irarenai",
+      "pattern": "〜てはいられない",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Tidak bisa terus-menerus",
+      "nuance": "Digunakan untuk menyatakan \"tidak bisa terus-menerus; tidak sempat berdiam diri\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "mono-ka",
+      "pattern": "〜ものか",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Pengalaman",
+      "nuance": "Digunakan untuk menyatakan \"mana mungkin; tidak akan pernah\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "mono-no",
+      "pattern": "〜ものの",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Pertentangan Emosional",
+      "nuance": "Digunakan untuk menyatakan \"meskipun; walaupun (tetapi kenyataannya tidak sesuai harapan)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "mono-nara",
+      "pattern": "〜ものなら",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Syarat / Pengandaian",
+      "nuance": "Digunakan untuk menyatakan \"kalau memang bisa; andai saja mungkin\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "kurai-nara-gurai-nara",
+      "pattern": "〜くらいなら / 〜ぐらいなら",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Perbandingan",
+      "nuance": "Digunakan untuk menyatakan \"daripada; kalau harus (melakukan itu), lebih baik\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "mono-ga-aru",
+      "pattern": "〜ものがある",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Ada sesuatu yang",
+      "nuance": "Digunakan untuk menyatakan \"ada sesuatu yang (sangat ...); sungguh terasa ...\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "koto-ka",
+      "pattern": "〜ことか",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Betapa ...!",
+      "nuance": "Digunakan untuk menyatakan \"betapa ...!; sungguh ...!\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "koto-ni-wa",
+      "pattern": "〜ことに（は）",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Yang",
+      "nuance": "Digunakan untuk menyatakan \"yang (mengejutkan/menyedihkan/menyenangkan) adalah; sungguh ...\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "koto-dakara",
+      "pattern": "〜ことだから",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sebab / Alasan",
+      "nuance": "Digunakan untuk menyatakan \"mengingat sifat/kebiasaan (seseorang); karena memang dia orangnya begitu\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "koto-naku",
+      "pattern": "〜ことなく",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Pengalaman",
+      "nuance": "Digunakan untuk menyatakan \"tanpa (melakukan); tanpa pernah\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "koto-kara",
+      "pattern": "〜ことから",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sebab / Alasan",
+      "nuance": "Digunakan untuk menyatakan \"dari fakta bahwa; karena; dilihat dari\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "nai-koto-ni-wa",
+      "pattern": "〜ないことには",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Pembatasan / Pengecualian",
+      "nuance": "Digunakan untuk menyatakan \"kecuali; kalau tidak ... (maka tidak mungkin)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "koto-wa-ga",
+      "pattern": "〜ことは〜が",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Memang benar ... tetapi",
+      "nuance": "Digunakan untuk menyatakan \"memang benar ... tetapi; memang melakukan ... tetapi\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ageku",
+      "pattern": "〜あげく",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Urutan Waktu",
+      "nuance": "Digunakan untuk menyatakan \"setelah (proses panjang dan melelahkan); akhirnya malah\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "amari-ni",
+      "pattern": "〜あまり（に）",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sebab / Alasan",
+      "nuance": "Digunakan untuk menyatakan \"karena terlalu ...; saking ...-nya hingga\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ue-ni",
+      "pattern": "〜上（に）",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Pembatasan / Pengecualian",
+      "nuance": "Digunakan untuk menyatakan \"selain itu; di atas itu; ditambah lagi\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ue-de",
+      "pattern": "〜上で",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Urutan Waktu",
+      "nuance": "Digunakan untuk menyatakan \"setelah (melakukan); dalam hal / ketika\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ijou-wa",
+      "pattern": "〜以上（は）",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sebab / Alasan",
+      "nuance": "Digunakan untuk menyatakan \"karena sudah; mengingat; selama (berstatus/kondisi)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "kara-ni-wa",
+      "pattern": "〜からには",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Tuntas / Penyesalan",
+      "nuance": "Digunakan untuk menyatakan \"karena sudah; mengingat (sudah terlanjur/bertekad)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "kara-koso",
+      "pattern": "〜からこそ",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sebab / Alasan",
+      "nuance": "Digunakan untuk menyatakan \"justru karena; karena alasan itulah\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "kara-shite",
+      "pattern": "〜からして",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Dilihat dari",
+      "nuance": "Digunakan untuk menyatakan \"dilihat dari; bahkan dari ... saja sudah\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "kara-suru-to-kara-sureba",
+      "pattern": "〜からすると / 〜からすれば",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Dilihat dari",
+      "nuance": "Digunakan untuk menyatakan \"dilihat dari; dari sudut pandang\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "kara-miru-to-kara-mireba",
+      "pattern": "〜から見ると / 〜から見れば",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Dari sudut pandang",
+      "nuance": "Digunakan untuk menyatakan \"dari sudut pandang; dilihat dari\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "kara-iu-to-kara-itte",
+      "pattern": "〜からいうと / 〜からいって",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Syarat / Pengandaian",
+      "nuance": "Digunakan untuk menyatakan \"dari segi; jika dilihat dari; ditinjau dari\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "sai-ni",
+      "pattern": "〜際（に）",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Saat",
+      "nuance": "Digunakan untuk menyatakan \"saat; ketika; pada waktu (formal)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "shidai",
+      "pattern": "〜次第",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Urutan Waktu",
+      "nuance": "Digunakan untuk menyatakan \"segera setelah (langsung melakukan tindakan berikutnya)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "shidai-da-shidai-de",
+      "pattern": "〜次第だ / 〜次第で",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Tergantung pada",
+      "nuance": "Digunakan untuk menyatakan \"tergantung pada; ditentukan oleh\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "sue-ni",
+      "pattern": "〜末（に）",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Urutan Waktu",
+      "nuance": "Digunakan untuk menyatakan \"setelah (proses yang panjang); pada akhirnya\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ta-tokoro-de",
+      "pattern": "〜たところで",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Kontras / Walau",
+      "nuance": "Digunakan untuk menyatakan \"kalaupun; meskipun dilakukan (tidak ada gunanya)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ta-tokoro",
+      "pattern": "〜たところ",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Urutan Waktu",
+      "nuance": "Digunakan untuk menyatakan \"ketika (melakukan), ternyata; setelah dicoba, didapati bahwa\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "bakari-ka",
+      "pattern": "〜ばかりか",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Pembatasan / Pengecualian",
+      "nuance": "Digunakan untuk menyatakan \"tidak hanya ... tetapi juga; jangankan ... bahkan ...\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "bakari-ni",
+      "pattern": "〜ばかりに",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sebab / Alasan",
+      "nuance": "Digunakan untuk menyatakan \"hanya karena (berujung pada hasil buruk)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "bakari-da",
+      "pattern": "〜ばかりだ",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Pembatasan / Pengecualian",
+      "nuance": "Digunakan untuk menyatakan \"terus-menerus (makin memburuk); hanya bertambah ...\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "wa-mochiron-wa-motoyori",
+      "pattern": "〜はもちろん / 〜はもとより",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Penekanan / Apalagi",
+      "nuance": "Digunakan untuk menyatakan \"tentu saja ... apalagi / juga ...; jangankan ...\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "wa-tomokaku",
+      "pattern": "〜はともかく",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Persiapan Awal",
+      "nuance": "Digunakan untuk menyatakan \"terlepas dari; mengesampingkan dulu (fokus pada hal lain)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "wa-sateoki",
+      "pattern": "〜はさておき",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Pembatasan / Pengecualian",
+      "nuance": "Digunakan untuk menyatakan \"mengesampingkan (untuk sementara); selain ... (mari kita bahas intinya)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "hanmen",
+      "pattern": "〜反面 / 〜半面",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Kontras / Walau",
+      "nuance": "Digunakan untuk menyatakan \"di sisi lain; namun sebaliknya\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "nagara-mo",
+      "pattern": "〜ながら（も）",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Dugaan / Tampak",
+      "nuance": "Digunakan untuk menyatakan \"meskipun; walaupun (bertentangan dengan dugaan)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "tsutsu-tsutsu-mo",
+      "pattern": "〜つつ / 〜つつも",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Aksi Bersamaan",
+      "nuance": "Digunakan untuk menyatakan \"sambil (melakukan); meskipun (tahu/berpikir demikian)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "tsutsu-aru",
+      "pattern": "〜つつある",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sedang dalam proses",
+      "nuance": "Digunakan untuk menyatakan \"sedang dalam proses; secara bertahap (berubah)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ppanashi",
+      "pattern": "〜っぱなし",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Membiarkan",
+      "nuance": "Digunakan untuk menyatakan \"membiarkan (dalam keadaan semula); terus-menerus tanpa jeda\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "nuku",
+      "pattern": "〜抜く",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Melakukan sampai tuntas/akhi",
+      "nuance": "Digunakan untuk menyatakan \"melakukan sampai tuntas/akhir; menyelesaikan dengan sekuat tenaga\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "uru-enai",
+      "pattern": "〜得る / 〜得ない",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Mungkin",
+      "nuance": "Digunakan untuk menyatakan \"mungkin; bisa (terjadi) / tidak mungkin; mustahil\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "gatai",
+      "pattern": "〜がたい",
+      "level": "N2",
+      "tone": "Emosional / Lisan",
+      "kesan": "Sulit untuk",
+      "nuance": "Digunakan untuk menyatakan \"sulit untuk; hampir mustahil untuk (secara perasaan/psikologis)\" dengan nada emosional / lisan pada level JLPT N2."
+    },
+    {
+      "id": "you-ga-nai",
+      "pattern": "〜ようがない",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Saran / Ajakan",
+      "nuance": "Digunakan untuk menyatakan \"tidak ada cara untuk; mustahil dilakukan (tidak ada sarana)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "you-de-wa",
+      "pattern": "〜ようでは",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Syarat / Pengandaian",
+      "nuance": "Digunakan untuk menyatakan \"jika (terus begini / seperti ini), (hasilnya akan buruk)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "te-naranai",
+      "pattern": "〜てならない",
+      "level": "N2",
+      "tone": "Emosional / Lisan",
+      "kesan": "Tidak bisa menahan",
+      "nuance": "Digunakan untuk menyatakan \"tidak bisa menahan (perasaan); sangat (merasa...)\" dengan nada emosional / lisan pada level JLPT N2."
+    },
+    {
+      "id": "te-koso",
+      "pattern": "〜てこそ",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Pembatasan / Pengecualian",
+      "nuance": "Digunakan untuk menyatakan \"hanya dengan (melakukan A); baru (terasa/terbukti B) kalau...\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "te-kara-de-nai-to",
+      "pattern": "〜てからでないと",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Urutan Waktu",
+      "nuance": "Digunakan untuk menyatakan \"tidak sampai (setelah melakukan); baru bisa ... setelah\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "te-irai",
+      "pattern": "〜て以来",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sejak",
+      "nuance": "Digunakan untuk menyatakan \"sejak (dan terus berlangsung sampai sekarang)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ni-suginai",
+      "pattern": "〜に過ぎない",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Pembatasan / Pengecualian",
+      "nuance": "Digunakan untuk menyatakan \"hanya; tidak lebih dari (sekadar)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ni-kagiru",
+      "pattern": "〜に限る",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Syarat / Pengandaian",
+      "nuance": "Digunakan untuk menyatakan \"tidak ada yang mengalahkan; paling enak/baik kalau...\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ni-kagirazu",
+      "pattern": "〜に限らず",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Pembatasan / Pengecualian",
+      "nuance": "Digunakan untuk menyatakan \"tidak hanya; tidak terbatas pada\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ni-kagitte",
+      "pattern": "〜に限って",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Justru saat",
+      "nuance": "Digunakan untuk menyatakan \"justru saat; melulu pada waktu; (orang tertentu) tidak mungkin melakukan\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ni-kagiri",
+      "pattern": "〜に限り",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Penekanan / Apalagi",
+      "nuance": "Digunakan untuk menyatakan \"terbatas pada; khusus hanya untuk\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "kagiri",
+      "pattern": "〜かぎり",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Selama",
+      "nuance": "Digunakan untuk menyatakan \"selama (kondisi berlangsung); sejauh (batas pengetahuan/kemampuan)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "nai-kagiri",
+      "pattern": "〜ないかぎり",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Pembatasan / Pengecualian",
+      "nuance": "Digunakan untuk menyatakan \"kecuali; selama ... tidak\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ni-kakete-wa",
+      "pattern": "〜にかけては",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Syarat / Pengandaian",
+      "nuance": "Digunakan untuk menyatakan \"kalau soal; dalam hal (kemampuan/keunggulan)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ni-kotaete",
+      "pattern": "〜にこたえて",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sebagai tanggapan atas",
+      "nuance": "Digunakan untuk menyatakan \"sebagai tanggapan atas; memenuhi (harapan/permintaan)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ni-sakidatte",
+      "pattern": "〜に先立って",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sebelum",
+      "nuance": "Digunakan untuk menyatakan \"sebelum; menjelang (suatu peristiwa penting)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ni-shiro-ni-seyo",
+      "pattern": "〜にしろ / 〜にせよ",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Kontras / Walau",
+      "nuance": "Digunakan untuk menyatakan \"meskipun; baik ... maupun ...; bagaimanapun juga\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ni-sureba-ni-shitara",
+      "pattern": "〜にすれば / 〜にしたら",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Dari sudut pandang",
+      "nuance": "Digunakan untuk menyatakan \"dari sudut pandang; bagi (seseorang)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ni-soui-nai",
+      "pattern": "〜に相違ない",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Tidak diragukan lagi",
+      "nuance": "Digunakan untuk menyatakan \"tidak diragukan lagi; pasti\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ni-koshita-koto-wa-nai",
+      "pattern": "〜に越したことはない",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Perbandingan",
+      "nuance": "Digunakan untuk menyatakan \"yang terbaik adalah; lebih baik jika...\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ni-hoka-naranai",
+      "pattern": "〜にほかならない",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sebab / Alasan",
+      "nuance": "Digunakan untuk menyatakan \"tidak lain adalah; justru karena\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ni-mo-kakawarazu",
+      "pattern": "〜にもかかわらず",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Kontras / Walau",
+      "nuance": "Digunakan untuk menyatakan \"meskipun; walaupun\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ni-atatte",
+      "pattern": "〜にあたって",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Pada saat",
+      "nuance": "Digunakan untuk menyatakan \"pada saat; dalam rangka (memulai sesuatu yang penting)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ni-oite-ni-okeru",
+      "pattern": "〜において / 〜における",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Di",
+      "nuance": "Digunakan untuk menyatakan \"di; pada; dalam bidang (formal)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ni-kakawarazu",
+      "pattern": "〜にかかわらず",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Tanpa memandang",
+      "nuance": "Digunakan untuk menyatakan \"tanpa memandang; terlepas dari\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ni-kakawaru",
+      "pattern": "〜にかかわる",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Menyangkut",
+      "nuance": "Digunakan untuk menyatakan \"menyangkut; berdampak pada (hal penting/serius)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ni-tsuki",
+      "pattern": "〜につき",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sebab / Alasan",
+      "nuance": "Digunakan untuk menyatakan \"per; untuk setiap; dikarenakan (pada pengumuman resmi)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ni-mukete",
+      "pattern": "〜に向けて",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Persiapan Awal",
+      "nuance": "Digunakan untuk menyatakan \"menuju; ditujukan untuk; dalam persiapan menghadapi\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "no-moto-de-no-moto-ni",
+      "pattern": "〜のもとで / 〜のもとに",
+      "level": "N2",
+      "tone": "Tegas",
+      "kesan": "Di bawah",
+      "nuance": "Digunakan untuk menyatakan \"di bawah (bimbingan, pengaruh, aturan)\" dengan nada tegas pada level JLPT N2."
+    },
+    {
+      "id": "nuki-de-nuki-ni",
+      "pattern": "〜抜きで / 〜抜きに",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Tanpa",
+      "nuance": "Digunakan untuk menyatakan \"tanpa; dengan mengecualikan\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "o-komete",
+      "pattern": "〜をこめて",
+      "level": "N2",
+      "tone": "Emosional / Lisan",
+      "kesan": "Dengan penuh",
+      "nuance": "Digunakan untuk menyatakan \"dengan penuh (perasaan/niat)\" dengan nada emosional / lisan pada level JLPT N2."
+    },
+    {
+      "id": "o-chuushin-ni",
+      "pattern": "〜を中心に",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Penekanan / Apalagi",
+      "nuance": "Digunakan untuk menyatakan \"berpusat pada; berfokus pada; terutama\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "o-moto-ni",
+      "pattern": "〜をもとに",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Berdasarkan",
+      "nuance": "Digunakan untuk menyatakan \"berdasarkan; menggunakan ... sebagai bahan/sumber\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "o-towazu",
+      "pattern": "〜を問わず",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Tanpa memandang",
+      "nuance": "Digunakan untuk menyatakan \"tanpa memandang; tidak peduli\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "o-hajime",
+      "pattern": "〜をはじめ",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Diawali oleh",
+      "nuance": "Digunakan untuk menyatakan \"diawali oleh; termasuk; seperti (contoh utama)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "o-to-shite",
+      "pattern": "〜を〜として",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Perubahan Bertahap",
+      "nuance": "Digunakan untuk menyatakan \"menjadikan (A) sebagai (B); dengan A sebagai B\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ka-to-iu-to",
+      "pattern": "〜かというと",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sebab / Alasan",
+      "nuance": "Digunakan untuk menyatakan \"kalau ditanya apakah... (sebenarnya tidak); alasan mengapa ... adalah\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ka-to-omottara-ka-to-omou-to",
+      "pattern": "〜かと思ったら / 〜かと思うと",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Baru Terjadi",
+      "nuance": "Digunakan untuk menyatakan \"baru saja ..., eh langsung ...; tak lama setelah\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ka-nai-ka-no-uchi-ni",
+      "pattern": "〜か〜ないかのうちに",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Urutan Waktu",
+      "nuance": "Digunakan untuk menyatakan \"begitu ... langsung ...; bahkan sebelum selesai ...\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "kiri",
+      "pattern": "〜きり",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Pembatasan / Pengecualian",
+      "nuance": "Digunakan untuk menyatakan \"sejak (dan tidak ada kelanjutan setelahnya); hanya; cuma\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "ge",
+      "pattern": "〜げ",
+      "level": "N2",
+      "tone": "Emosional / Lisan",
+      "kesan": "Tampak",
+      "nuance": "Digunakan untuk menyatakan \"tampak; terlihat seperti (menyimpan perasaan tertentu)\" dengan nada emosional / lisan pada level JLPT N2."
+    },
+    {
+      "id": "kko-nai",
+      "pattern": "〜っこない",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Tidak mungkin",
+      "nuance": "Digunakan untuk menyatakan \"tidak mungkin; mustahil sekali\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "dokoro-ka",
+      "pattern": "〜どころか",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Jauh dari",
+      "nuance": "Digunakan untuk menyatakan \"jauh dari; jangankan ... (malah sebaliknya)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "dokoro-de-wa-nai",
+      "pattern": "〜どころではない",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Bukan waktunya untuk",
+      "nuance": "Digunakan untuk menyatakan \"bukan waktunya untuk; mana sempat / tidak mungkin bisa\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "to-wa-kagiranai",
+      "pattern": "〜とは限らない",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Berulang / Kebiasaan",
+      "nuance": "Digunakan untuk menyatakan \"belum tentu; tidak selalu\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "to-iu-mono-da",
+      "pattern": "〜というものだ",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Harapan / Seharusnya",
+      "nuance": "Digunakan untuk menyatakan \"itulah yang namanya; begitulah seharusnya; sungguh ...\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "to-iu-mono-de-wa-nai",
+      "pattern": "〜というものではない",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Aha / Kesimpulan Logis",
+      "nuance": "Digunakan untuk menyatakan \"tidak berarti bahwa; bukan berarti asal ... pasti ...\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "to-itte-mo",
+      "pattern": "〜といっても",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Kontras / Walau",
+      "nuance": "Digunakan untuk menyatakan \"meskipun dibilang ... (sebenarnya hanya...)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "to-ieba-to-iu-to",
+      "pattern": "〜といえば / 〜というと",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Syarat / Pengandaian",
+      "nuance": "Digunakan untuk menyatakan \"kalau bicara soal; ngomong-ngomong tentang\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "hoka-nai",
+      "pattern": "〜ほかない",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Terpaksa / Tak Bisa Hindar",
+      "nuance": "Digunakan untuk menyatakan \"tidak ada pilihan lain selain; mau tidak mau harus\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "mai",
+      "pattern": "〜まい",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Dugaan / Tampak",
+      "nuance": "Digunakan untuk menyatakan \"tidak akan (tekad kuat); mungkin tidak akan (dugaan)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "you-de-wa-nai-ka",
+      "pattern": "〜（よ）うではないか",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Saran / Ajakan",
+      "nuance": "Digunakan untuk menyatakan \"mari kita (ajakan formal); ayolah kita...\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "mo-kamawazu",
+      "pattern": "〜もかまわず",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Tanpa memedulikan",
+      "nuance": "Digunakan untuk menyatakan \"tanpa memedulikan; tidak peduli pada\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "jou",
+      "pattern": "〜上",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sebab / Alasan",
+      "nuance": "Digunakan untuk menyatakan \"dari segi; dilihat dari sudut pandang; demi alasan\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "osore-ga-aru",
+      "pattern": "〜おそれがある",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Ada risiko bahwa",
+      "nuance": "Digunakan untuk menyatakan \"ada risiko bahwa; dikhawatirkan akan (hal buruk)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "sei-ka",
+      "pattern": "〜せいか",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Negatif / Gara-gara",
+      "nuance": "Digunakan untuk menyatakan \"mungkin karena; barangkali gara-gara\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "dake-atte-dake-ni",
+      "pattern": "〜だけあって / 〜だけに",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sebab / Alasan",
+      "nuance": "Digunakan untuk menyatakan \"memang pantas karena; justru karena (semakin...)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "dake-no-koto-wa-aru",
+      "pattern": "〜だけのことはある",
+      "level": "N2",
+      "tone": "Emosional / Lisan",
+      "kesan": "Aha / Kesimpulan Logis",
+      "nuance": "Digunakan untuk menyatakan \"tidak heran; memang sepadan dengan\" dengan nada emosional / lisan pada level JLPT N2."
+    },
+    {
+      "id": "tatoe-te-mo",
+      "pattern": "たとえ〜ても",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Kontras / Walau",
+      "nuance": "Digunakan untuk menyatakan \"meskipun; walaupun (seandainya)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "yara-yara",
+      "pattern": "〜やら〜やら",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Entah ... entah ...",
+      "nuance": "Digunakan untuk menyatakan \"entah ... entah ...; baik ... maupun ... (dan lain-lain)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "zu-ni-sumu-naide-sumu",
+      "pattern": "〜ずに済む / 〜ないで済む",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Tidak perlu sampai",
+      "nuance": "Digunakan untuk menyatakan \"tidak perlu sampai; terhindar dari (hal yang tidak diinginkan)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "you-ni-yotte-wa",
+      "pattern": "〜ようによっては",
+      "level": "N2",
+      "tone": "Formal / Tulisan",
+      "kesan": "Tergantung bagaimana cara",
+      "nuance": "Digunakan untuk menyatakan \"tergantung bagaimana cara (melakukannya)\" dengan nada formal / tulisan pada level JLPT N2."
+    },
+    {
+      "id": "gatera",
+      "pattern": "〜がてら",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Aksi Bersamaan",
+      "nuance": "Digunakan untuk menyatakan \"sambil; sekalian (di perjalanan); memanfaatkan kesempatan untuk\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "katawara",
+      "pattern": "〜かたわら",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Aksi Bersamaan",
+      "nuance": "Digunakan untuk menyatakan \"sambil juga (menjalankan); di sela-sela (pekerjaan utama)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "ga-hayai-ka",
+      "pattern": "〜が早いか",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Urutan Waktu",
+      "nuance": "Digunakan untuk menyatakan \"begitu ... langsung; tepat pada saat\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "sura",
+      "pattern": "〜すら",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Bahkan",
+      "nuance": "Digunakan untuk menyatakan \"bahkan; bahkan ... pun tidak (contoh ekstrem)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "zukume",
+      "pattern": "〜ずくめ",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Serba",
+      "nuance": "Digunakan untuk menyatakan \"serba; penuh dengan; melulu (hal yang sama)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "tara-saigo-ga-saigo",
+      "pattern": "〜たら最後 / 〜が最後",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Syarat / Pengandaian",
+      "nuance": "Digunakan untuk menyatakan \"sekali ... (tidak bisa kembali lagi); kalau sampai ..., habislah sudah\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "te-kara-to-iu-mono",
+      "pattern": "〜てからというもの",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Urutan Waktu",
+      "nuance": "Digunakan untuk menyatakan \"sejak (dan setelah itu terus berubah)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "te-yamanai",
+      "pattern": "〜てやまない",
+      "level": "N1",
+      "tone": "Sopan / Halus",
+      "kesan": "Tidak henti-hentinya",
+      "nuance": "Digunakan untuk menyatakan \"tidak henti-hentinya; sangat; dengan tulus (berharap, menghormati, mencintai)\" dengan nada sopan / halus pada level JLPT N1."
+    },
+    {
+      "id": "to-aimatte",
+      "pattern": "〜と相まって",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Positif / Berkat",
+      "nuance": "Digunakan untuk menyatakan \"berpadu dengan; ditambah dengan; berkat kombinasi dengan\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "tomo-naru-to-tomo-nareba",
+      "pattern": "〜ともなると / 〜ともなれば",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Syarat / Pengandaian",
+      "nuance": "Digunakan untuk menyatakan \"kalau sudah sampai (tingkat/status); ketika sudah tiba waktunya\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "nara-de-wa",
+      "pattern": "〜ならでは",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Pembatasan / Pengecualian",
+      "nuance": "Digunakan untuk menyatakan \"khas ...; unik milik ...; hanya ... yang bisa\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "beku",
+      "pattern": "〜べく",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Tujuan / Maksud",
+      "nuance": "Digunakan untuk menyatakan \"demi; untuk; dengan tujuan agar\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "you-mono-nara",
+      "pattern": "〜(よ)うものなら",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Negatif / Gara-gara",
+      "nuance": "Digunakan untuk menyatakan \"kalau sampai berani (melakukan), (akibat buruk akan terjadi)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "ni-itaru-ni-itatte-ni-itatte-wa",
+      "pattern": "〜に至る / 〜に至って / 〜に至っては",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Mencapai",
+      "nuance": "Digunakan untuk menyatakan \"mencapai; berujung pada (〜に至る) / baru ketika ... terjadi (〜に至って) / adapun ... (kasus paling ekstrem) (〜に至っては)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "o-kinjienai",
+      "pattern": "〜を禁じ得ない",
+      "level": "N1",
+      "tone": "Emosional / Lisan",
+      "kesan": "Tidak dapat menahan",
+      "nuance": "Digunakan untuk menyatakan \"tidak dapat menahan (perasaan); tidak bisa membendung (emosi)\" dengan nada emosional / lisan pada level JLPT N1."
+    },
+    {
+      "id": "o-yogi-naku-sareru",
+      "pattern": "〜を余儀なくされる",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Terpaksa / Tak Bisa Hindar",
+      "nuance": "Digunakan untuk menyatakan \"terpaksa; tidak punya pilihan selain (melakukan)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "atte-no",
+      "pattern": "〜あっての",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Positif / Berkat",
+      "nuance": "Digunakan untuk menyatakan \"ada berkat; hanya mungkin karena\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "ikan-de-ikan-ni-yorazu",
+      "pattern": "〜いかんで / 〜いかんによらず",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Tergantung pada",
+      "nuance": "Digunakan untuk menyatakan \"tergantung pada (〜いかんで) / terlepas dari (〜いかんによらず)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "you-ga-you-to",
+      "pattern": "〜(よ)うが / 〜(よ)うと",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Kontras / Walau",
+      "nuance": "Digunakan untuk menyatakan \"tidak peduli (apa/bagaimana); biarpun; meskipun\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "you-ga-mai-ga-you-to-mai-to",
+      "pattern": "〜(よ)うが〜まいが / 〜(よ)うと〜まいと",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Entah ... atau tidak",
+      "nuance": "Digunakan untuk menyatakan \"entah ... atau tidak; terlepas dari apakah ... atau tidak\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "you-ni-mo-nai",
+      "pattern": "〜(よ)うにも〜ない",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Ingin",
+      "nuance": "Digunakan untuk menyatakan \"ingin (melakukan) tetapi tidak bisa; mau coba pun tidak mungkin\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "kagiri-da",
+      "pattern": "〜かぎりだ",
+      "level": "N1",
+      "tone": "Emosional / Lisan",
+      "kesan": "Sangat",
+      "nuance": "Digunakan untuk menyatakan \"sangat; luar biasa (perasaan)\" dengan nada emosional / lisan pada level JLPT N1."
+    },
+    {
+      "id": "katagata",
+      "pattern": "〜かたがた",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Aksi Bersamaan",
+      "nuance": "Digunakan untuk menyatakan \"sekaligus untuk; sambil (tujuan formal)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "ka-to-omoikiya",
+      "pattern": "〜かと思いきや",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Dugaan / Tampak",
+      "nuance": "Digunakan untuk menyatakan \"dikira ..., ternyata malah; di luar dugaan\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "kirai-ga-aru",
+      "pattern": "〜きらいがある",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Memiliki kecenderungan",
+      "nuance": "Digunakan untuk menyatakan \"memiliki kecenderungan (yang kurang baik)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "kiwamaru-kiwamari-nai",
+      "pattern": "〜極まる / 〜極まりない",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sangat",
+      "nuance": "Digunakan untuk menyatakan \"sangat; luar biasa; keterlaluan\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "no-kiwami",
+      "pattern": "〜の極み",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Puncak dari",
+      "nuance": "Digunakan untuk menyatakan \"puncak dari; sangat; tiada tara\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "gotoki-gotoku",
+      "pattern": "〜ごとき / 〜ごとく",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Seperti",
+      "nuance": "Digunakan untuk menyatakan \"seperti; bagaikan; sebagaimana (〜ごとく) / (orang/hal) seperti (〜ごとき)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "koto-tote",
+      "pattern": "〜こととて",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sebab / Alasan",
+      "nuance": "Digunakan untuk menyatakan \"karena; mengingat (alasan/permintaan maaf)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "koto-nashi-ni",
+      "pattern": "〜ことなしに",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Tanpa",
+      "nuance": "Digunakan untuk menyatakan \"tanpa (melakukan)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "shimatsu-da",
+      "pattern": "〜始末だ",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Berujung",
+      "nuance": "Digunakan untuk menyatakan \"berujung (buruk); akhirnya sampai begini\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "zu-jimai",
+      "pattern": "〜ずじまい",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Pengalaman",
+      "nuance": "Digunakan untuk menyatakan \"akhirnya tidak jadi (melakukan); tidak pernah sempat\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "zu-ni-wa-okanai-nai-de-wa-okanai",
+      "pattern": "〜ずにはおかない / 〜ないではおかない",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Pasti akan",
+      "nuance": "Digunakan untuk menyatakan \"pasti akan (melakukan); tidak mungkin tidak (menimbulkan reaksi)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "zu-ni-wa-sumanai-nai-de-wa-sumanai",
+      "pattern": "〜ずにはすまない / 〜ないではすまない",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Terpaksa / Tak Bisa Hindar",
+      "nuance": "Digunakan untuk menyatakan \"mau tidak mau harus (melakukan); tidak akan selesai tanpa (melakukan)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "soba-kara",
+      "pattern": "〜そばから",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Urutan Waktu",
+      "nuance": "Digunakan untuk menyatakan \"begitu (selesai), langsung ... lagi (berulang-ulang)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "tari-tomo",
+      "pattern": "〜たりとも",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Larangan Tegas",
+      "nuance": "Digunakan untuk menyatakan \"bahkan satu ... pun tidak; satu pun tidak boleh\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "dani",
+      "pattern": "〜だに",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sekadar ... saja sudah",
+      "nuance": "Digunakan untuk menyatakan \"sekadar ... saja sudah; bahkan (tidak)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "taru",
+      "pattern": "〜たる",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sebagai",
+      "nuance": "Digunakan untuk menyatakan \"sebagai (seseorang yang menyandang posisi); layak menyandang\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "tsu-tsu",
+      "pattern": "〜つ〜つ",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Melakukan a dan b secara ber",
+      "nuance": "Digunakan untuk menyatakan \"melakukan A dan B secara bergantian; bolak-balik\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "de-are-de-are-de-are",
+      "pattern": "〜であれ / 〜であれ〜であれ",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Apa pun",
+      "nuance": "Digunakan untuk menyatakan \"apa pun; siapa pun; baik A maupun B\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "te-shikaru-beki-da",
+      "pattern": "〜てしかるべきだ",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Harapan / Seharusnya",
+      "nuance": "Digunakan untuk menyatakan \"seharusnya; sepantasnya; memang wajar bila\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "de-wa-aru-mai-shi",
+      "pattern": "〜ではあるまいし",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Bukannya ...",
+      "nuance": "Digunakan untuk menyatakan \"bukannya ... (seperti); kan bukan\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "temae",
+      "pattern": "〜手前",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sebab / Alasan",
+      "nuance": "Digunakan untuk menyatakan \"karena menjaga pandangan (orang lain); mengingat sudah telanjur (mengatakan/menjadi)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "te-mo-sashitsukae-nai",
+      "pattern": "〜てもさしつかえない",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Izin / Kebolehan",
+      "nuance": "Digunakan untuk menyatakan \"tidak masalah jika; diperbolehkan untuk\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "to-atte",
+      "pattern": "〜とあって",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sebab / Alasan",
+      "nuance": "Digunakan untuk menyatakan \"karena (situasi khusus); berhubung sedang\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "to-areba",
+      "pattern": "〜とあれば",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Penekanan / Apalagi",
+      "nuance": "Digunakan untuk menyatakan \"jika memang untuk; kalau soal (situasi khusus)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "to-ii-to-ii",
+      "pattern": "〜といい〜といい",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Baik a maupun b",
+      "nuance": "Digunakan untuk menyatakan \"baik A maupun B; dilihat dari segi A maupun B\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "to-itta-tokoro-da",
+      "pattern": "〜といったところだ",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Perbandingan",
+      "nuance": "Digunakan untuk menyatakan \"paling banyak; kira-kira; kurang lebih\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "to-iedomo",
+      "pattern": "〜といえども",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Kontras / Walau",
+      "nuance": "Digunakan untuk menyatakan \"meskipun; sekalipun (orang/hal seperti)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "to-ittara-nai",
+      "pattern": "〜といったらない",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Positif / Berkat",
+      "nuance": "Digunakan untuk menyatakan \"tidak terlukiskan; luar biasa; sampai tidak tahu harus berkata apa\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "to-kitara",
+      "pattern": "〜ときたら",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Syarat / Pengandaian",
+      "nuance": "Digunakan untuk menyatakan \"kalau soal ...; adapun ... (bernada mengeluh)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "to-shita-tokoro-de-ni-shita-tokoro-de",
+      "pattern": "〜としたところで / 〜にしたところで",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Kontras / Walau",
+      "nuance": "Digunakan untuk menyatakan \"meskipun; andaikan pun; bagi (seseorang) sekalipun\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "to-wa",
+      "pattern": "〜とは",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Tidak menyangka bahwa ...!",
+      "nuance": "Digunakan untuk menyatakan \"tidak menyangka bahwa ...!; sungguh mengejutkan bahwa\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "to-bakari-ni",
+      "pattern": "〜とばかりに",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Positif / Berkat",
+      "nuance": "Digunakan untuk menyatakan \"seolah-olah berkata (melalui sikap/ekspresi)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "to-mo-naku-to-mo-nashi-ni",
+      "pattern": "〜ともなく / 〜ともなしに",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Tujuan / Maksud",
+      "nuance": "Digunakan untuk menyatakan \"tanpa sengaja; tanpa tujuan khusus; (dengan kata tanya) entah\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "nai-made-mo",
+      "pattern": "〜ないまでも",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Syarat / Pengandaian",
+      "nuance": "Digunakan untuk menyatakan \"kalaupun tidak sampai (sejauh itu), setidaknya\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "nai-mono-de-mo-nai",
+      "pattern": "〜ないものでもない",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Syarat / Pengandaian",
+      "nuance": "Digunakan untuk menyatakan \"bukan tidak mungkin; mungkin saja (dengan syarat tertentu)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "nagara-ni-nagara-no",
+      "pattern": "〜ながらに / 〜ながらの",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sebagaimana adanya",
+      "nuance": "Digunakan untuk menyatakan \"sebagaimana adanya; tetap seperti; sejak (lahir)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "nakushite-wa",
+      "pattern": "〜なくして(は)",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Tanpa",
+      "nuance": "Digunakan untuk menyatakan \"tanpa (hal yang sangat penting), (tidak mungkin)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "nashi-ni-wa",
+      "pattern": "〜なしに(は)",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Tanpa",
+      "nuance": "Digunakan untuk menyatakan \"tanpa\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "nara-iza-shirazu-wa-iza-shirazu",
+      "pattern": "〜ならいざしらず / 〜はいざしらず",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Syarat / Pengandaian",
+      "nuance": "Digunakan untuk menyatakan \"kalau untuk ... entahlah (lain cerita), tetapi\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "nara-mada-shimo",
+      "pattern": "〜ならまだしも",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Syarat / Pengandaian",
+      "nuance": "Digunakan untuk menyatakan \"kalau (sebatas) ..., masih mending (tetapi)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "nari",
+      "pattern": "〜なり",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Urutan Waktu",
+      "nuance": "Digunakan untuk menyatakan \"begitu ... langsung; segera setelah\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "nari-nari",
+      "pattern": "〜なり〜なり",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Entah a atau b",
+      "nuance": "Digunakan untuk menyatakan \"entah A atau B; misalnya A atau B\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "nari-ni-nari-no",
+      "pattern": "〜なりに / 〜なりの",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Dengan caranya sendiri",
+      "nuance": "Digunakan untuk menyatakan \"dengan caranya sendiri; sesuai batas/kemampuan (masing-masing)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "ni-wa-ataranai",
+      "pattern": "〜には当たらない",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Tidak perlu sampai",
+      "nuance": "Digunakan untuk menyatakan \"tidak perlu sampai; tidak layak untuk (merasa terkejut, dll.)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "ni-atte",
+      "pattern": "〜にあって",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Di dalam",
+      "nuance": "Digunakan untuk menyatakan \"di dalam (situasi atau posisi tertentu); pada saat\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "ni-kataku-nai",
+      "pattern": "〜に難くない",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Tidak sulit untuk",
+      "nuance": "Digunakan untuk menyatakan \"tidak sulit untuk (membayangkan, memahami, menduga)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "ni-shite",
+      "pattern": "〜にして",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Pembatasan / Pengecualian",
+      "nuance": "Digunakan untuk menyatakan \"baru pada (usia/tahap); hanya dengan; sekaligus (A dan B)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "ni-sokushite",
+      "pattern": "〜に即して",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sesuai dengan",
+      "nuance": "Digunakan untuk menyatakan \"sesuai dengan; berdasarkan (fakta, kondisi sebenarnya)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "ni-taeru-ni-taenai",
+      "pattern": "〜に堪える / 〜に堪えない",
+      "level": "N1",
+      "tone": "Emosional / Lisan",
+      "kesan": "Layak untuk",
+      "nuance": "Digunakan untuk menyatakan \"layak untuk (dilakukan); tak tertahankan untuk (dilihat/didengar); sangat (merasakan emosi)\" dengan nada emosional / lisan pada level JLPT N1."
+    },
+    {
+      "id": "ni-taru",
+      "pattern": "〜に足る",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Layak",
+      "nuance": "Digunakan untuk menyatakan \"layak; memadai / cukup untuk\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "ni-todomarazu",
+      "pattern": "〜にとどまらず",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Tidak terbatas pada",
+      "nuance": "Digunakan untuk menyatakan \"tidak terbatas pada; tidak berhenti di; melampaui\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "ni-hikikae",
+      "pattern": "〜にひきかえ",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Berbeda dengan",
+      "nuance": "Digunakan untuk menyatakan \"berbeda dengan; tidak seperti; bertolak belakang dengan\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "ni-mo-mashite",
+      "pattern": "〜にもまして",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Perbandingan",
+      "nuance": "Digunakan untuk menyatakan \"bahkan lebih dari; lebih daripada apa pun/siapa pun\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "no-itari",
+      "pattern": "〜の至り",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Puncak dari",
+      "nuance": "Digunakan untuk menyatakan \"puncak dari; sangat (dalam ungkapan baku formal)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "nomi-narazu",
+      "pattern": "〜のみならず",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Pembatasan / Pengecualian",
+      "nuance": "Digunakan untuk menyatakan \"tidak hanya ... tetapi juga\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "wa-oroka",
+      "pattern": "〜はおろか",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Penekanan / Apalagi",
+      "nuance": "Digunakan untuk menyatakan \"apalagi; jangankan\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "ba-koso",
+      "pattern": "〜ばこそ",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sebab / Alasan",
+      "nuance": "Digunakan untuk menyatakan \"justru karena; hanya karena\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "ba-sore-made-da",
+      "pattern": "〜ばそれまでだ",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Syarat / Pengandaian",
+      "nuance": "Digunakan untuk menyatakan \"kalau ..., ya sudah habis/percuma; sampai di situ saja\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "bekarazu-bekarazaru",
+      "pattern": "〜べからず / 〜べからざる",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Larangan Tegas",
+      "nuance": "Digunakan untuk menyatakan \"tidak boleh; dilarang (pada papan tanda); yang tidak boleh (sebelum Kata benda)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "beku-mo-nai",
+      "pattern": "〜べくもない",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Tidak mungkin untuk",
+      "nuance": "Digunakan untuk menyatakan \"tidak mungkin untuk; tidak ada cara untuk\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "majiki",
+      "pattern": "〜まじき",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Larangan Tegas",
+      "nuance": "Digunakan untuk menyatakan \"tidak pantas bagi (seseorang dalam posisi tersebut); tidak boleh dilakukan oleh\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "made-mo-nai",
+      "pattern": "〜までもない",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Tidak perlu sampai",
+      "nuance": "Digunakan untuk menyatakan \"tidak perlu sampai; tidak perlu (melakukan sejauh itu)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "made-da-made-no-koto-da",
+      "pattern": "〜までだ / 〜までのことだ",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Pembatasan / Pengecualian",
+      "nuance": "Digunakan untuk menyatakan \"tinggal (melakukan); hanya (melakukan itu saja)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "mamire",
+      "pattern": "〜まみれ",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Berlumuran",
+      "nuance": "Digunakan untuk menyatakan \"berlumuran; penuh dengan (menempel di seluruh permukaan)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "meku",
+      "pattern": "〜めく",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Menunjukkan tanda-tanda",
+      "nuance": "Digunakan untuk menyatakan \"menunjukkan tanda-tanda; terasa seperti; bernuansa\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "mo-saru-koto-nagara",
+      "pattern": "〜もさることながら",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Pembatasan / Pengecualian",
+      "nuance": "Digunakan untuk menyatakan \"tidak hanya ... tetapi juga (terlebih lagi)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "mono-o",
+      "pattern": "〜ものを",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Pertentangan Emosional",
+      "nuance": "Digunakan untuk menyatakan \"seandainya saja (..., tetapi kenyataannya); padahal\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "ya-ina-ya",
+      "pattern": "〜や否や",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Urutan Waktu",
+      "nuance": "Digunakan untuk menyatakan \"begitu ... langsung; segera setelah\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "yue-ni",
+      "pattern": "〜ゆえ(に)",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sebab / Alasan",
+      "nuance": "Digunakan untuk menyatakan \"karena; disebabkan oleh; oleh karena itu\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "o-oite",
+      "pattern": "〜をおいて",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Pembatasan / Pengecualian",
+      "nuance": "Digunakan untuk menyatakan \"selain daripada; hanya (tidak ada orang/hal lain selain)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "o-kawakiri-ni",
+      "pattern": "〜を皮切りに",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Dimulai dengan",
+      "nuance": "Digunakan untuk menyatakan \"dimulai dengan; diawali oleh (lalu diikuti rangkaian peristiwa serupa)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "o-ki-ni",
+      "pattern": "〜を機に",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Memanfaatkan kesempatan",
+      "nuance": "Digunakan untuk menyatakan \"memanfaatkan kesempatan; dengan (suatu peristiwa) sebagai titik balik\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "o-kagiri-ni",
+      "pattern": "〜を限りに",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Terhitung hari/kali terakhir",
+      "nuance": "Digunakan untuk menyatakan \"terhitung hari/kali terakhir; untuk terakhir kalinya; sekuat-kuatnya (suara)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "o-motte",
+      "pattern": "〜をもって",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Dengan",
+      "nuance": "Digunakan untuk menyatakan \"dengan; melalui; terhitung mulai/berakhir pada (waktu)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "o-mono-tomo-sezu",
+      "pattern": "〜をものともせず",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Tidak gentar menghadapi",
+      "nuance": "Digunakan untuk menyatakan \"tidak gentar menghadapi; tanpa menghiraukan (kesulitan/bahaya)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "o-yoso-ni",
+      "pattern": "〜をよそに",
+      "level": "N1",
+      "tone": "Emosional / Lisan",
+      "kesan": "Tidak memedulikan",
+      "nuance": "Digunakan untuk menyatakan \"tidak memedulikan; mengabaikan (perasaan/reaksi sekitar)\" dengan nada emosional / lisan pada level JLPT N1."
+    },
+    {
+      "id": "n-ga-tame-ni",
+      "pattern": "〜んがため(に)",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Tujuan / Maksud",
+      "nuance": "Digunakan untuk menyatakan \"demi; untuk (dengan tekad yang kuat)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "n-bakari",
+      "pattern": "〜んばかり",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Seolah-olah / Pura-pura",
+      "nuance": "Digunakan untuk menyatakan \"seolah-olah hendak; hampir saja (sampai seperti mau...)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "ue-wa",
+      "pattern": "〜うえは",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sebab / Alasan",
+      "nuance": "Digunakan untuk menyatakan \"karena sudah (memutuskan/terjadi); setelah ... maka (harus)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "tada-nomi",
+      "pattern": "ただ〜のみ",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Pembatasan / Pengecualian",
+      "nuance": "Digunakan untuk menyatakan \"hanya ... semata; hanya bisa ... saja\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "dano-dano",
+      "pattern": "〜だの〜だの",
+      "level": "N1",
+      "tone": "Emosional / Lisan",
+      "kesan": "Seperti a dan b",
+      "nuance": "Digunakan untuk menyatakan \"seperti A dan B (menyebutkan daftar keluhan atau contoh negatif)\" dengan nada emosional / lisan pada level JLPT N1."
+    },
+    {
+      "id": "te-habakaranai",
+      "pattern": "〜てはばからない",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Tidak segan-segan untuk",
+      "nuance": "Digunakan untuk menyatakan \"tidak segan-segan untuk; secara terang-terangan (mengatakan/menyatakan)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "tomo-arou",
+      "pattern": "〜ともあろう",
+      "level": "N1",
+      "tone": "Sopan / Halus",
+      "kesan": "Seorang",
+      "nuance": "Digunakan untuk menyatakan \"seorang (dengan posisi terhormat) seperti ... malah\" dengan nada sopan / halus pada level JLPT N1."
+    },
+    {
+      "id": "ni-kakotsukete",
+      "pattern": "〜にかこつけて",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sebab / Alasan",
+      "nuance": "Digunakan untuk menyatakan \"dengan alasan; memanfaatkan (sesuatu) sebagai dalih\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "ni-iwasereba",
+      "pattern": "〜に言わせれば",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Syarat / Pengandaian",
+      "nuance": "Digunakan untuk menyatakan \"kalau menurut (seseorang); jika bertanya pada (seseorang)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "ni-kamakete",
+      "pattern": "〜にかまけて",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Sebab / Alasan",
+      "nuance": "Digunakan untuk menyatakan \"karena terlalu sibuk/asyik dengan (sehingga mengabaikan hal lain)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "kai-mo-naku",
+      "pattern": "〜かいもなく",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Kontras / Walau",
+      "nuance": "Digunakan untuk menyatakan \"tanpa hasil; sia-sia meskipun sudah (berusaha)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "kitte-no",
+      "pattern": "〜きっての",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Yang paling ... di",
+      "nuance": "Digunakan untuk menyatakan \"yang paling ... di (kalangan/tempat); yang terbaik di\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "zu-tomo",
+      "pattern": "〜ずとも",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Bahkan tanpa",
+      "nuance": "Digunakan untuk menyatakan \"bahkan tanpa; tanpa perlu\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "to-wa-ie",
+      "pattern": "〜とはいえ",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Kontras / Walau",
+      "nuance": "Digunakan untuk menyatakan \"meskipun demikian; walaupun; biarpun begitu\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "beku-shite",
+      "pattern": "〜べくして",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Harapan / Seharusnya",
+      "nuance": "Digunakan untuk menyatakan \"memang sudah seharusnya terjadi; tak terelakkan lagi\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "jimiru-jimita",
+      "pattern": "〜じみる / 〜じみた",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Tampak seperti",
+      "nuance": "Digunakan untuk menyatakan \"tampak seperti; berkesan seperti (bernada negatif)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "gurumi",
+      "pattern": "〜ぐるみ",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Se- / seluruh",
+      "nuance": "Digunakan untuk menyatakan \"se- / seluruh (kelompok/keluarga/perusahaan) bersama-sama\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "ni-mo-hodo-ga-aru",
+      "pattern": "〜にもほどがある",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Ada batasnya",
+      "nuance": "Digunakan untuk menyatakan \"ada batasnya; keterlaluan\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "o-ii-koto-ni",
+      "pattern": "〜をいいことに",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Selagi Sempat",
+      "nuance": "Digunakan untuk menyatakan \"memanfaatkan (situasi secara tidak adil); aji mumpung\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "ni-nottotte",
+      "pattern": "〜に則って",
+      "level": "N1",
+      "tone": "Tegas",
+      "kesan": "Berdasarkan",
+      "nuance": "Digunakan untuk menyatakan \"berdasarkan; sesuai dengan (aturan, hukum, tradisi)\" dengan nada tegas pada level JLPT N1."
+    },
+    {
+      "id": "kare-kare",
+      "pattern": "〜かれ〜かれ",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Baik a maupun b",
+      "nuance": "Digunakan untuk menyatakan \"baik A maupun B; cepat atau lambat / sedikit atau banyak (pasangan tetap)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "koto-kono-ue-nai",
+      "pattern": "〜ことこの上ない",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Perbandingan",
+      "nuance": "Digunakan untuk menyatakan \"sangat; tiada tara (tidak ada yang lebih ... lagi)\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "to-mieru-to-miete",
+      "pattern": "〜とみえる / 〜とみえて",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Dugaan / Tampak",
+      "nuance": "Digunakan untuk menyatakan \"tampaknya (berdasarkan bukti yang terlihat); rupanya\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "o-fumaete",
+      "pattern": "〜を踏まえて",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Berdasarkan",
+      "nuance": "Digunakan untuk menyatakan \"berdasarkan; dengan mempertimbangkan\" dengan nada formal / tulisan pada level JLPT N1."
+    },
+    {
+      "id": "nai-to-mo-kagiranai",
+      "pattern": "〜ないとも限らない",
+      "level": "N1",
+      "tone": "Formal / Tulisan",
+      "kesan": "Dugaan / Tampak",
+      "nuance": "Digunakan untuk menyatakan \"tidak menutup kemungkinan; bisa saja terjadi\" dengan nada formal / tulisan pada level JLPT N1."
+    }
+  ]
+}

@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#667eea">
-<title>日本語 Nihonggo no Vin v5.3</title>
+<title>日本語 Nihonggo no Vin v6.0</title>
 <style>
     :root {
         --primary: #667eea;
@@ -1102,7 +1102,7 @@ html[data-size=s]{font-size:14px}html[data-size=m]{font-size:16px}html[data-size
 <div class="container">
     <div class="header">
         <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
-        <h1>📚 Nihonggo no Vin <small class="v5-ver-badge">v5.3</small></h1>
+        <h1>📚 Nihonggo no Vin <small class="v5-ver-badge">v5.4</small></h1>
         <p>Kanji · Bunpou · Kosakata</p>
         <button class="hdr-act" id="hdrBack" onclick="hdrBack()" aria-label="Kembali">←</button>
         <button class="hdr-act" id="hdrSearch" onclick="hdrSearch()" aria-label="Cari">🔍</button>
@@ -1217,6 +1217,7 @@ html[data-size=s]{font-size:14px}html[data-size=m]{font-size:16px}html[data-size
         <div class="g-sec" id="bushuSection"></div>
         <div class="g-sec" id="kanjiDetailSection" style="display:none"></div>
         <div class="g-sec" id="ankiSection"></div>
+        <div class="g-sec" id="ankiModeSection" style="display:none"></div>
         <div class="g-sec" id="exploreSection"></div>
         <div class="g-sec" id="tvSection"></div>
         <!-- ===== DECK SELECTION ===== -->
@@ -1778,6 +1779,10 @@ html[data-size=s]{font-size:14px}html[data-size=m]{font-size:16px}html[data-size
             <div class="side-menu-item-icon">🃏</div>
             <div class="side-menu-item-text">Flashcards</div>
         </div>
+        <div class="side-menu-item" onclick="window.openAnkiMode && window.openAnkiMode(); toggleMenu(false)">
+            <div class="side-menu-item-icon">⚡</div>
+            <div class="side-menu-item-text">Mode Anki</div>
+        </div>
         <div class="side-menu-item" onclick="openBunpou(); toggleMenu()">
             <div class="side-menu-item-icon">📖</div>
             <div class="side-menu-item-text">Bunpou 文法</div>
@@ -1803,6 +1808,11 @@ html[data-size=s]{font-size:14px}html[data-size=m]{font-size:16px}html[data-size
         </div>
         <div class="side-menu-item" onclick="showSection('accountSection'); toggleMenu()">
             <div class="side-menu-item-icon">☁️</div><div class="side-menu-item-text">Akun & Cloud</div>
+        </div>
+        <div class="side-menu-item" id="sideUpdateBtn" onclick="window.directGithubUpdate && window.directGithubUpdate()">
+            <div class="side-menu-item-icon">⬇️</div>
+            <div class="side-menu-item-text">Update Data</div>
+            <span class="side-update-badge" id="sideUpdateBadge">Direct</span>
         </div>
         <div class="side-menu-item" onclick="showSection('settingsSection'); toggleMenu()">
             <div class="side-menu-item-icon">⚙️</div>
@@ -3804,25 +3814,130 @@ async function handleAnkiImport(event) {
                 meaning = meaningIndex >= 0 ? (values[meaningIndex] || '') :
                     (wordIndex >= 0 && values[wordIndex + 1] ? values[wordIndex + 1] : (values[1] || ''));
             }
-            const wordText = stripAnkiHtml(decodeAnkiMediaText(expression));
-            const meaningText = stripAnkiHtml(decodeAnkiMediaText(meaning));
+            const extractSounds = s => {
+                const out = [], rx = /\[sound:([^\]]+)\]/gi;
+                let m;
+                while ((m = rx.exec(String(s || ''))) !== null) {
+                    const fn = m[1].trim();
+                    if (fn && !out.includes(fn)) out.push(fn);
+                }
+                return out;
+            };
+            const rawVocabAud = get('VocabAudio', 'WordAudio', 'Audio', 'word-audio', 'vocab_audio');
+            const rawSentAud = get('SentAudio', 'SentenceAudio', 'sentence-audio', 'sent_audio');
+            const vocabSounds = extractSounds(rawVocabAud);
+            const sentSounds = extractSounds(rawSentAud);
+            const allSounds = extractSounds(values.join(' '));
+            const primaryAudio = vocabSounds[0] || sentSounds[0] || allSounds[0] || '';
+            const cleanBr = s => String(s || '').replace(/\[sound:[^\]]+\]/gi, '').replace(/\[([^\]]+)\]/g, '').trim();
+            const extractBrRead = s => {
+                const srcStr = String(s || '').replace(/\[sound:[^\]]+\]/gi, '');
+                if (!/\[[^\]]+\]/.test(srcStr)) return '';
+                return srcStr.replace(/([\u4e00-\u9faf々]+)\[×?([^\]]+)\]/g, '$2').replace(/\[×?([^\]]+)\]/g, '$1').trim();
+            };
+            const rawExpr = String(expression || '');
+            const rawRead = String(reading || '');
+            const wordRaw = stripAnkiHtml(decodeAnkiMediaText(rawExpr));
+            const readRaw = stripAnkiHtml(decodeAnkiMediaText(rawRead));
+            const wordText = cleanBr(wordRaw);
+            const readingText = cleanBr(readRaw) || extractBrRead(readRaw) || extractBrRead(wordRaw);
+            const meaningText = cleanBr(stripAnkiHtml(decodeAnkiMediaText(meaning)));
             if (!wordText || !meaningText) continue;
             const deckId = firstCard?.deckId;
             const deckName = decks[String(deckId)]?.name || file.name.replace(/\.apkg$/i, '');
-            imported.push({word: wordText, reading: stripAnkiHtml(decodeAnkiMediaText(reading)), romaji: '', meaning: meaningText, deck: deckName, category: 'Anki', jlpt: ''});
+            const ankiFields = {};
+            defs.forEach((f, i) => {
+                const fn = String(f.name || '').trim();
+                if (fn) ankiFields[fn] = String(values[i] || '');
+            });
+            imported.push({
+                word: wordText,
+                reading: readingText,
+                romaji: '',
+                meaning: meaningText,
+                deck: deckName,
+                category: 'Anki',
+                jlpt: '',
+                audio: primaryAudio,
+                vocabAudio: vocabSounds,
+                sentAudio: sentSounds,
+                ankiModelId: String(mid),
+                ankiFields: ankiFields
+            });
         }
         if (!imported.length) {
             const modelNames = Object.values(models).map(m => `${m.name || 'model'}: ${(m.flds || []).map(f => f.name).join(', ')}`).join('; ');
             throw new Error('Kartu ditemukan, tetapi field kosakata dan arti tidak cocok. Field deck: ' + modelNames);
         }
+        // Simpan CSS & template HTML asli dari .apkg ke localStorage ('nihongoAnkiTemplates')
+        try {
+            const tplStore = JSON.parse(localStorage.getItem('nihongoAnkiTemplates') || '{}') || {};
+            Object.keys(models || {}).forEach(midKey => {
+                const m = models[midKey] || {};
+                const tmpls = Array.isArray(m.tmpls) ? m.tmpls : [];
+                const t0 = tmpls[0] || {};
+                if (t0.qfmt || t0.afmt || m.css) {
+                    tplStore[String(midKey)] = {
+                        name: String(m.name || ''),
+                        css: String(m.css || ''),
+                        qfmt: String(t0.qfmt || ''),
+                        afmt: String(t0.afmt || ''),
+                        flds: (m.flds || []).map(f => String(f.name || ''))
+                    };
+                }
+            });
+            localStorage.setItem('nihongoAnkiTemplates', JSON.stringify(tplStore));
+        } catch (te) {
+            console.warn('Simpan template APKG gagal:', te);
+        }
         const merge = confirm(`Ditemukan ${imported.length} kartu yang bisa dibaca.\nOK = gabungkan dengan vocabulary sekarang.\nCancel = batalkan import.`);
         if (!merge) { setStatus('Import dibatalkan'); return; }
-        const seen = new Set(allQuestions.map(q => `${q.word}\u0000${q.meaning}`));
-        const unique = imported.filter(q => { const k = `${q.word}\u0000${q.meaning}`; if (seen.has(k)) return false; seen.add(k); return true; });
-        allQuestions = allQuestions.concat(unique);
+        // Ekstrak & simpan audio asli dari arsip .apkg ke IndexedDB (nihonggoAnkiMedia)
+        const neededAudio = Array.from(new Set(imported.reduce((acc, x) => {
+            if (x.audio) acc.push(x.audio);
+            if (Array.isArray(x.vocabAudio)) acc.push(...x.vocabAudio);
+            if (Array.isArray(x.sentAudio)) acc.push(...x.sentAudio);
+            return acc;
+        }, [])));
+        let __savedAudioCount = 0;
+        if (neededAudio.length && typeof window.__saveAnkiAudioFromZip === 'function') {
+            setStatus(`Menyimpan ${neededAudio.length} audio ke memori lokal...`);
+            try {
+                __savedAudioCount = await window.__saveAnkiAudioFromZip(zip, neededAudio, (done, total) => {
+                    if (done === total || done % 50 === 0) setStatus(`Menyimpan audio ${done}/${total}...`);
+                });
+                setStatus(`Audio tersimpan: ${__savedAudioCount}/${neededAudio.length}`);
+            } catch (ae) {
+                console.warn('Simpan audio APKG gagal:', ae);
+            }
+        }
+        const existingByKey = new Map();
+        allQuestions.forEach(q => {
+            const k = `${q.word}\u0000${q.meaning}`;
+            if (!existingByKey.has(k)) existingByKey.set(k, q);
+        });
+        const added = [];
+        let updatedCount = 0;
+        imported.forEach(q => {
+            const k = `${q.word}\u0000${q.meaning}`;
+            const old = existingByKey.get(k);
+            if (old) {
+                if (q.audio) old.audio = q.audio;
+                if (q.vocabAudio && q.vocabAudio.length) old.vocabAudio = q.vocabAudio;
+                if (q.sentAudio && q.sentAudio.length) old.sentAudio = q.sentAudio;
+                if (q.ankiModelId) old.ankiModelId = q.ankiModelId;
+                if (q.ankiFields) old.ankiFields = q.ankiFields;
+                if (q.reading && !old.reading) old.reading = q.reading;
+                updatedCount++;
+            } else {
+                existingByKey.set(k, q);
+                added.push(q);
+            }
+        });
+        allQuestions = allQuestions.concat(added);
         saveAllDataToStorage(); updateCounts();
-        setStatus(`${unique.length} kartu diimpor`);
-        alert(`Import Anki selesai. ${unique.length} kartu baru ditambahkan${imported.length - unique.length ? `, ${imported.length - unique.length} duplikat dilewati` : ''}.`);
+        setStatus(`${added.length} baru, ${updatedCount} diperbarui, audio ${__savedAudioCount}/${neededAudio.length}`);
+        alert(`Import Anki selesai!\n• Kartu baru: ${added.length}\n• Kartu diperbarui: ${updatedCount}\n• Audio tersimpan: ${__savedAudioCount}/${neededAudio.length}`);
     } catch (err) {
         console.error(err); setStatus('Import gagal'); alert('Gagal import Anki: ' + (err.message || err));
     } finally {
@@ -4344,7 +4459,1002 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now(
 })();
 </script>
 <!-- ===== PATCH FOTO: foto besar di atas deskripsi + klik untuk memperbesar =====
-     Tempel BLOK INI persis sebelum </body> di HTML kamu (setelah semua tag script lain).
+     Tempel BLOK INI persis sebelum 
+<style id="v55-update-css">
+.side-update-badge {
+    margin-left: auto;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--primary, #6366f1);
+    color: #fff;
+    white-space: nowrap;
+}
+#sideUpdateBtn {
+    border-top: 1px solid var(--border, rgba(148,163,184,0.2));
+    border-bottom: 1px solid var(--border, rgba(148,163,184,0.2));
+}
+#sideUpdateBtn.is-updating {
+    opacity: 0.7;
+    pointer-events: none;
+}
+</style>
+<script id="v56-direct-update">
+(function(){
+    var GH_RAW = 'https://raw.githubusercontent.com/Alice-Vb/--update/main/';
+
+    function refreshUpdateBadge(label){
+        var el = document.getElementById('sideUpdateBadge');
+        if (!el) return;
+        if (label) { el.textContent = label; return; }
+        var ver = localStorage.getItem('nihongoDataVer');
+        el.textContent = ver ? ('v' + ver) : 'Direct';
+    }
+
+    async function fetchCompanionCaches(){
+        var ok = 0, fail = 0;
+        var pairs = [
+            ['bunpou_nuance.json', 'nihongoNuanceCache'],
+            ['kanji_similar.json', 'nihongoSimCache']
+        ];
+        for (var i = 0; i < pairs.length; i++){
+            var file = pairs[i][0];
+            var key = pairs[i][1];
+            try {
+                var r = await fetch(GH_RAW + file + '?t=' + Date.now(), { cache: 'no-store' });
+                if (r.ok){
+                    var txt = await r.text();
+                    JSON.parse(txt);
+                    localStorage.setItem(key, txt);
+                    ok++;
+                } else {
+                    fail++;
+                }
+            } catch (e) {
+                fail++;
+            }
+        }
+        return { ok: ok, fail: fail };
+    }
+
+    async function fetchLatestVerTag(){
+        try {
+            var r = await fetch(GH_RAW + 'version.json?t=' + Date.now(), { cache: 'no-store' });
+            if (r.ok){
+                var v = await r.json();
+                if (v && v.version != null){
+                    localStorage.setItem('nihongoDataVer', String(v.version));
+                    localStorage.setItem('nihongoAutoAt', String(Date.now()));
+                }
+            }
+        } catch (e) {}
+    }
+
+    window.directGithubUpdate = async function(){
+        var btn = document.getElementById('sideUpdateBtn');
+        if (typeof window.toggleMenu === 'function') {
+            window.toggleMenu(false);
+        }
+        if (!navigator.onLine) {
+            if (typeof window.toast === 'function') window.toast('📴 Tidak ada koneksi internet.');
+            else alert('Tidak ada koneksi internet.');
+            return;
+        }
+        if (btn) btn.classList.add('is-updating');
+        refreshUpdateBadge('Unduh...');
+        if (typeof window.toast === 'function') {
+            window.toast('⬇️ Mengunduh langsung semua data dari GitHub…');
+        }
+        try {
+            var tasks = [];
+            if (typeof window.githubDownload === 'function') {
+                tasks.push(window.githubDownload('all', true));
+            }
+            if (typeof window.exDownload === 'function') {
+                tasks.push(window.exDownload('all'));
+            }
+            tasks.push(fetchCompanionCaches());
+            tasks.push(fetchLatestVerTag());
+
+            var results = await Promise.allSettled(tasks);
+            var anyFail = results.some(function(res){
+                return res.status === 'rejected' || res.value === false;
+            });
+
+            if (typeof window.toast === 'function') {
+                if (anyFail) {
+                    window.toast('⚠️ Sebagian file gagal diunduh. Coba ulangi.');
+                } else {
+                    var v = localStorage.getItem('nihongoDataVer');
+                    window.toast('✅ Semua data berhasil diperbarui' + (v ? ' (v' + v + ')' : '') + '!');
+                }
+            }
+        } catch (err) {
+            if (typeof window.toast === 'function') {
+                window.toast('❌ Gagal mengunduh dari GitHub.');
+            }
+        } finally {
+            if (btn) btn.classList.remove('is-updating');
+            refreshUpdateBadge();
+        }
+    };
+
+    window.manualCheckUpdate = window.directGithubUpdate;
+    document.addEventListener('DOMContentLoaded', function(){ refreshUpdateBadge(); });
+    setTimeout(function(){ refreshUpdateBadge(); }, 600);
+})();
+</script>
+
+
+<style id="v57-anki-css">
+#ankiModeSection {
+    padding: 8px 0 84px 0;
+}
+.am-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.am-back {
+    border: 1px solid var(--border, #334155);
+    background: var(--card, #1e293b);
+    color: var(--text, #f8fafc);
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+.am-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--text, #f8fafc);
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.am-deck-bar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.am-select {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--border, #334155);
+    background: var(--card, #1e293b);
+    color: var(--text, #f8fafc);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.am-chip-btn {
+    border: 1px solid var(--border, #334155);
+    background: var(--card, #1e293b);
+    color: var(--text, #f8fafc);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.am-chip-btn.active {
+    background: var(--primary, #6366f1);
+    color: #fff;
+    border-color: var(--primary, #6366f1);
+}
+.am-stats {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+.am-pill {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--bg-soft, rgba(148,163,184,0.16));
+    color: var(--text, #f8fafc);
+}
+.am-pill.new { color: #0284c7; }
+.am-pill.learn { color: #dc2626; }
+.am-pill.done { color: #16a34a; }
+.am-prog-wrap {
+    height: 6px;
+    width: 100%;
+    border-radius: 999px;
+    background: var(--border, rgba(148,163,184,0.25));
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+.am-prog-fill {
+    height: 100%;
+    background: var(--primary, #6366f1);
+}
+.am-card {
+    background: var(--card, #1e293b);
+    border: 1px solid var(--border, rgba(148,163,184,0.25));
+    border-radius: 16px;
+    padding: 20px 16px;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+}
+.am-meta {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+.am-jlpt {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #fff;
+    padding: 2px 9px;
+    border-radius: 999px;
+}
+.am-cat {
+    font-size: 0.76rem;
+    color: var(--muted, #94a3b8);
+    font-weight: 600;
+}
+.am-word {
+    font-size: 2.35rem;
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--text, #f8fafc);
+    margin: 4px 0 8px 0;
+    word-break: break-word;
+}
+.am-reading {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary, #6366f1);
+    margin-bottom: 8px;
+}
+.am-tts {
+    border: 1px solid var(--border, rgba(148,163,184,0.3));
+    background: var(--bg-soft, rgba(148,163,184,0.14));
+    color: var(--text, #f8fafc);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+}
+.am-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border, rgba(148,163,184,0.25));
+    margin: 14px 0 12px 0;
+}
+.am-meaning {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--text, #f8fafc);
+    line-height: 1.45;
+}
+.am-hint {
+    font-size: 0.82rem;
+    color: var(--muted, #94a3b8);
+    margin-top: 10px;
+}
+.am-kanji-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 12px;
+}
+.am-kchip {
+    border: 1px solid var(--border, rgba(148,163,184,0.3));
+    background: var(--bg-soft, rgba(148,163,184,0.12));
+    color: var(--text, #f8fafc);
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.am-actions {
+    margin-top: 12px;
+}
+.am-show-btn {
+    width: 100%;
+    border: none;
+    background: var(--primary, #6366f1);
+    color: #fff;
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+.am-rate-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+}
+.am-rate {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 4px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.84rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+.am-rate small {
+    font-size: 0.68rem;
+    font-weight: 600;
+    opacity: 0.92;
+}
+.am-rate.again { background: #dc2626; }
+.am-rate.hard  { background: #d97706; }
+.am-rate.good  { background: #16a34a; }
+.am-rate.easy  { background: #0284c7; }
+.am-empty {
+    background: var(--card, #1e293b);
+    border: 1px solid var(--border, rgba(148,163,184,0.25));
+    border-radius: 16px;
+    padding: 24px 16px;
+    text-align: center;
+}
+.am-empty h3 { margin: 0 0 6px 0; font-size: 1.05rem; }
+.am-empty p { margin: 0 0 12px 0; font-size: 0.88rem; color: var(--muted, #94a3b8); }
+</style>
+<script id="v57-anki-ui">
+(function(){
+    var SRS_KEY = 'nihongoAnkiSrs';
+    var JLPT_COLORS = {
+        N5: '#16a34a',
+        N4: '#0284c7',
+        N3: '#7c3aed',
+        N2: '#d97706',
+        N1: '#dc2626',
+        OTHER: '#64748b'
+    };
+    var state = {
+        deck: '__ALL__',
+        revealed: false,
+        showFuriFront: false,
+        currentKey: null,
+        lastUndo: null,
+        sessionDone: 0
+    };
+
+    function getSrs(){
+        try { return JSON.parse(localStorage.getItem(SRS_KEY) || '{}') || {}; }
+        catch (_) { return {}; }
+    }
+    function saveSrs(map){
+        try { localStorage.setItem(SRS_KEY, JSON.stringify(map)); } catch (_) {}
+    }
+    function getAllWords(){
+        if (Array.isArray(window.allQuestions) && window.allQuestions.length) return window.allQuestions;
+        try {
+            var raw = localStorage.getItem('vocabQuizDecks');
+            if (raw) {
+                var arr = JSON.parse(raw);
+                if (Array.isArray(arr)) return arr;
+            }
+        } catch (_) {}
+        return [];
+    }
+    function getWordText(q){
+        return String(q.word || q.kanji || q.japanese || q.term || q.front || q.vocab || '').trim();
+    }
+    function getReadingText(q){
+        return String(q.reading || q.furigana || q.kana || q.hiragana || '').trim();
+    }
+    function getMeaningText(q){
+        return String(q.meaning || q.arti || q.translation || q.back || '').trim();
+    }
+    function getDeckName(q){
+        return String(q.deck || q.deckName || q.source || 'Tanpa Deck').trim() || 'Tanpa Deck';
+    }
+    function cardKey(q){
+        return getDeckName(q) + '::' + getWordText(q) + '::' + getReadingText(q);
+    }
+    function detectJlpt(q){
+        if (typeof window.__detectKotobaJlpt === 'function') {
+            var r = window.__detectKotobaJlpt(q);
+            if (r && r !== 'OTHER') return r;
+        }
+        var raw = String(q.jlpt || q.level || q.deck || q.category || '').toUpperCase();
+        var m = raw.match(/\bN([1-5])\b/);
+        if (m) return 'N' + m[1];
+        if (String(q.deck || '').toLowerCase().indexOf('nihonggo no mori') !== -1) return 'N3';
+        return 'OTHER';
+    }
+    function extractKanjiChars(word){
+        var out = [], seen = {};
+        var matches = String(word || '').match(/[\u4e00-\u9faf]/g) || [];
+        for (var i = 0; i < matches.length; i++){
+            var ch = matches[i];
+            if (!seen[ch]) { seen[ch] = 1; out.push(ch); }
+        }
+        return out;
+    }
+    function esc(s){
+        return String(s == null ? '' : s)
+            .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+            .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function speak(text){
+        if (!text) return;
+        try {
+            if (window.speechSynthesis) {
+                window.speechSynthesis.cancel();
+                var u = new SpeechSynthesisUtterance(text);
+                u.lang = 'ja-JP';
+                u.rate = 0.92;
+                window.speechSynthesis.speak(u);
+            }
+        } catch (_) {}
+    }
+
+    function getDeckList(words){
+        var map = {};
+        words.forEach(function(q){
+            var d = getDeckName(q);
+            map[d] = (map[d] || 0) + 1;
+        });
+        return Object.keys(map).sort().map(function(name){
+            return { name: name, count: map[name] };
+        });
+    }
+
+    function pickQueue(words){
+        var filtered = state.deck === '__ALL__'
+            ? words
+            : words.filter(function(q){ return getDeckName(q) === state.deck; });
+        var srs = getSrs();
+        var now = Date.now();
+        var due = [], fresh = [], done = [];
+        filtered.forEach(function(q){
+            var w = getWordText(q);
+            if (!w) return;
+            var k = cardKey(q);
+            var rec = srs[k];
+            if (!rec) fresh.push({ q: q, k: k, rec: null });
+            else if ((rec.due || 0) <= now) due.push({ q: q, k: k, rec: rec });
+            else done.push({ q: q, k: k, rec: rec });
+        });
+        due.sort(function(a, b){ return (a.rec.due || 0) - (b.rec.due || 0); });
+        return { total: filtered.length, due: due, fresh: fresh, done: done };
+    }
+
+    function formatInterval(mins){
+        if (mins < 60) return mins + 'm';
+        if (mins < 1440) return Math.round(mins / 60) + 'j';
+        return Math.round(mins / 1440) + 'h';
+    }
+
+    function computeNext(rec, rating){
+        var now = Date.now();
+        var prev = rec && rec.ivl ? rec.ivl : 0; // in minutes
+        var ivl = 1;
+        if (rating === 'again') ivl = 1;
+        else if (rating === 'hard') ivl = prev ? Math.max(10, Math.round(prev * 1.2)) : 10;
+        else if (rating === 'good') ivl = prev ? Math.max(60, Math.round(prev * 2.2)) : 60;
+        else if (rating === 'easy') ivl = prev ? Math.max(240, Math.round(prev * 3.5)) : 1440;
+        return { ivl: ivl, due: now + ivl * 60000, reps: (rec && rec.reps ? rec.reps : 0) + 1, last: now, rating: rating };
+    }
+
+    function render(){
+        var root = document.getElementById('ankiModeSection');
+        if (!root) return;
+        var words = getAllWords();
+        if (!words.length) {
+            root.innerHTML =
+                '<div class="am-top">' +
+                '<button class="am-back" type="button" onclick="showSection(\'mainMenu\')">← Menu</button>' +
+                '<div class="am-title">⚡ Mode Anki</div>' +
+                '</div>' +
+                '<div class="am-empty">' +
+                '<h3>Belum ada deck tersimpan</h3>' +
+                '<p>Impor file Anki (.apkg / .txt) atau JSON kotoba dulu supaya Mode Anki bisa langsung dipakai.</p>' +
+                '<button class="am-show-btn" type="button" onclick="showSection(\'ankiSection\')">📥 Impor Deck Anki</button>' +
+                '</div>';
+            return;
+        }
+
+        var decks = getDeckList(words);
+        if (state.deck !== '__ALL__' && !decks.some(function(d){ return d.name === state.deck; })) {
+            state.deck = '__ALL__';
+        }
+        var qInfo = pickQueue(words);
+        var active = qInfo.due[0] || qInfo.fresh[0] || null;
+        if (active) state.currentKey = active.k;
+        else state.currentKey = null;
+
+        var donePct = qInfo.total ? Math.round((qInfo.done.length / qInfo.total) * 100) : 0;
+        var opts = '<option value="__ALL__"' + (state.deck === '__ALL__' ? ' selected' : '') + '>Semua Deck (' + words.length + ')</option>' +
+            decks.map(function(d){
+                return '<option value="' + esc(d.name) + '"' + (state.deck === d.name ? ' selected' : '') + '>' + esc(d.name) + ' (' + d.count + ')</option>';
+            }).join('');
+
+        var html =
+            '<div class="am-top">' +
+            '<button class="am-back" type="button" onclick="showSection(\'mainMenu\')">←</button>' +
+            '<div class="am-title">⚡ Mode Anki</div>' +
+            (state.lastUndo ? '<button class="am-chip-btn" type="button" onclick="window.__ankiUndo()">↩️</button>' : '') +
+            '</div>' +
+            '<div class="am-deck-bar">' +
+            '<select class="am-select" id="amDeckSelect">' + opts + '</select>' +
+            '<button class="am-chip-btn' + (window.__ankiUseNativeUI ? ' active' : '') + '" type="button" onclick="window.__toggleAnkiNativeUI()">' + (window.__ankiUseNativeUI ? 'UI Asli' : 'UI Vin') + '</button>' +
+            '<button class="am-chip-btn' + (state.showFuriFront ? ' active' : '') + '" type="button" onclick="window.__ankiToggleFuri()">かな</button>' +
+            '</div>' +
+            '<div class="am-stats">' +
+            '<span class="am-pill new">Baru: ' + qInfo.fresh.length + '</span>' +
+            '<span class="am-pill learn">Ulang: ' + qInfo.due.length + '</span>' +
+            '<span class="am-pill done">Selesai: ' + qInfo.done.length + ' / ' + qInfo.total + '</span>' +
+            '</div>' +
+            '<div class="am-prog-wrap"><div class="am-prog-fill" style="width:' + donePct + '%"></div></div>';
+
+        if (!active) {
+            html +=
+                '<div class="am-empty">' +
+                '<h3>🎉 Semua kartu selesai untuk sekarang!</h3>' +
+                '<p>Kamu sudah meninjau ' + qInfo.total + ' kartu di deck ini. Bisa reset progres review kalau mau ulang dari awal.</p>' +
+                '<button class="am-show-btn" type="button" onclick="window.__ankiResetDeck()">🔄 Reset Progres Deck</button>' +
+                '</div>';
+        } else {
+            var item = active.q;
+            var word = (window.__cleanAnkiText ? window.__cleanAnkiText(getWordText(item)) : getWordText(item));
+            var reading = (window.__cleanAnkiText ? window.__cleanAnkiText(getReadingText(item)) : getReadingText(item));
+            var meaning = getMeaningText(item) || '(Tidak ada arti)';
+            var jlpt = detectJlpt(item);
+            var badgeBg = JLPT_COLORS[jlpt] || JLPT_COLORS.OTHER;
+            var cat = String(item.category || getDeckName(item));
+            var kanjis = extractKanjiChars(word);
+            var prevIvl = active.rec && active.rec.ivl ? active.rec.ivl : 0;
+
+            var useNative = !!(window.__ankiUseNativeUI && window.__hasNativeApkgTemplate && window.__hasNativeApkgTemplate(item));
+            var vAud = Array.isArray(item.vocabAudio) && item.vocabAudio.length ? item.vocabAudio : (item.audio ? [item.audio] : []);
+            var sAud = Array.isArray(item.sentAudio) && item.sentAudio.length ? item.sentAudio : [];
+            var audRow = '';
+            if (vAud.length || sAud.length) {
+                audRow = '<div class="am-audio-row">' +
+                    (vAud.length ? '<button class="am-tts" type="button" data-aud="' + esc(vAud[0]) + '" onclick="event.stopPropagation();window.__playApkgAudioList([this.getAttribute(\'data-aud\')])">🔊 Audio Kata</button>' : '') +
+                    (sAud.length ? '<button class="am-tts" type="button" data-aud="' + esc(sAud[0]) + '" onclick="event.stopPropagation();window.__playApkgAudioList([this.getAttribute(\'data-aud\')])">🔊 Audio Kalimat</button>' : '') +
+                    '</div>';
+            }
+            if (useNative) {
+                var srcdoc = window.__buildNativeApkgSrcdoc(item, state.revealed);
+                html += '<div class="am-native-wrap"><iframe class="am-native-frame" id="amNativeFrame" sandbox="allow-same-origin" onload="try{this.style.height=(Math.max(240,this.contentDocument.body.scrollHeight+20))+\'px\'}catch(e){}" srcdoc="' + esc(srcdoc) + '"></iframe></div>' + audRow;
+            } else {
+            html +=
+                '<div class="am-card" onclick="window.__ankiReveal()">' +
+                '<div class="am-meta">' +
+                '<span class="am-jlpt" style="background:' + badgeBg + '">' + (jlpt === 'OTHER' ? 'DECK' : jlpt) + '</span>' +
+                '<span class="am-cat">' + esc(cat) + '</span>' +
+                '</div>' +
+                '<div class="am-word">' + esc(word) + '</div>' +
+                ((state.showFuriFront || state.revealed) && reading ? '<div class="am-reading">【' + esc(reading) + '】</div>' : '') +
+                '<button class="am-tts" type="button" data-say="' + esc(reading || word) + '" data-audio="' + esc(item.audio || '') + '" onclick="event.stopPropagation();window.__ankiSpeakBtn(this)">🔊 Putar Audio</button>';
+
+            if (state.revealed) {
+                html +=
+                    '<div class="am-divider"></div>' +
+                    '<div class="am-meaning">' + esc(meaning) + '</div>';
+                if (kanjis.length) {
+                    html += '<div class="am-kanji-row">' +
+                        kanjis.map(function(ch){
+                            return '<button class="am-kchip" type="button" data-k="' + esc(ch) + '" onclick="event.stopPropagation();window.__ankiOpenKanji(this)">' + esc(ch) + '</button>';
+                        }).join('') +
+                        '</div>';
+                }
+            } else {
+                html += '<div class="am-hint">Ketuk kartu untuk lihat jawaban</div>';
+            }
+            html += '</div>';
+            }
+
+            if (!state.revealed) {
+                html += '<div class="am-actions"><button class="am-show-btn" type="button" onclick="window.__ankiReveal()">Lihat Jawaban</button></div>';
+            } else {
+                html +=
+                    '<div class="am-actions"><div class="am-rate-grid">' +
+                    '<button class="am-rate again" type="button" onclick="window.__ankiRate(\'again\')">Ulang<small>1m</small></button>' +
+                    '<button class="am-rate hard" type="button" onclick="window.__ankiRate(\'hard\')">Sulit<small>' + formatInterval(prevIvl ? Math.max(10, Math.round(prevIvl * 1.2)) : 10) + '</small></button>' +
+                    '<button class="am-rate good" type="button" onclick="window.__ankiRate(\'good\')">Baik<small>' + formatInterval(prevIvl ? Math.max(60, Math.round(prevIvl * 2.2)) : 60) + '</small></button>' +
+                    '<button class="am-rate easy" type="button" onclick="window.__ankiRate(\'easy\')">Mudah<small>' + formatInterval(prevIvl ? Math.max(240, Math.round(prevIvl * 3.5)) : 1440) + '</small></button>' +
+                    '</div></div>';
+            }
+        }
+
+        root.innerHTML = html;
+        var sel = document.getElementById('amDeckSelect');
+        if (sel) {
+            sel.onchange = function(){
+                state.deck = sel.value;
+                state.revealed = false;
+                render();
+            };
+        }
+    }
+
+    window.__ankiReveal = function(){
+        if (!state.revealed) { state.revealed = true; render(); }
+    };
+    window.__ankiToggleFuri = function(){
+        state.showFuriFront = !state.showFuriFront;
+        render();
+    };
+    window.__ankiSpeakBtn = function(btn){
+        speak(btn.getAttribute('data-say') || '');
+    };
+    window.__ankiOpenKanji = function(btn){
+        var ch = btn.getAttribute('data-k');
+        if (!ch) return;
+        if (typeof window.openKanjiDetail === 'function') window.openKanjiDetail(ch);
+        else if (typeof window.showKanjiModal === 'function') window.showKanjiModal(ch);
+    };
+    window.__ankiRate = function(rating){
+        if (!state.currentKey) return;
+        var srs = getSrs();
+        var prevRec = srs[state.currentKey] || null;
+        state.lastUndo = { key: state.currentKey, prevRec: prevRec };
+        srs[state.currentKey] = computeNext(prevRec, rating);
+        saveSrs(srs);
+        state.revealed = false;
+        state.sessionDone++;
+        render();
+    };
+    window.__ankiUndo = function(){
+        if (!state.lastUndo) return;
+        var srs = getSrs();
+        if (state.lastUndo.prevRec === null) delete srs[state.lastUndo.key];
+        else srs[state.lastUndo.key] = state.lastUndo.prevRec;
+        saveSrs(srs);
+        state.lastUndo = null;
+        state.revealed = false;
+        render();
+    };
+    window.__ankiResetDeck = function(){
+        var words = getAllWords();
+        var srs = getSrs();
+        var filtered = state.deck === '__ALL__'
+            ? words
+            : words.filter(function(q){ return getDeckName(q) === state.deck; });
+        filtered.forEach(function(q){ delete srs[cardKey(q)]; });
+        saveSrs(srs);
+        state.revealed = false;
+        state.lastUndo = null;
+        render();
+    };
+
+    window.openAnkiMode = function(deckName){
+        if (deckName) state.deck = deckName;
+        state.revealed = false;
+        if (typeof window.showSection === 'function') {
+            window.showSection('ankiModeSection');
+        }
+        var el = document.getElementById('ankiModeSection');
+        if (el) el.style.display = 'block';
+        render();
+    };
+
+    var origShowSection = window.showSection;
+    if (typeof origShowSection === 'function') {
+        window.showSection = function(id, h){
+            var el = document.getElementById('ankiModeSection');
+            if (el && id !== 'ankiModeSection') el.style.display = 'none';
+            var r = origShowSection.call(this, id, h);
+            if (id === 'ankiModeSection') {
+                if (el) el.style.display = 'block';
+                render();
+            }
+            return r;
+        };
+    }
+})();
+</script>
+
+
+<script id="v58-anki-audio">
+(function(){
+    var DB_NAME = 'nihonggoAnkiMedia';
+    var STORE = 'audio';
+    var dbPromise = null;
+    var activeAudio = null;
+    var activeUrl = null;
+
+    function openMediaDB(){
+        if (dbPromise) return dbPromise;
+        dbPromise = new Promise(function(resolve, reject){
+            try {
+                var req = indexedDB.open(DB_NAME, 1);
+                req.onupgradeneeded = function(e){
+                    var db = e.target.result;
+                    if (!db.objectStoreNames.contains(STORE)) {
+                        db.createObjectStore(STORE);
+                    }
+                };
+                req.onsuccess = function(e){ resolve(e.target.result); };
+                req.onerror = function(e){ reject(e.target.error || new Error('IndexedDB error')); };
+            } catch (err) {
+                reject(err);
+            }
+        });
+        return dbPromise;
+    }
+
+    function guessMime(name){
+        var n = String(name || '').toLowerCase();
+        if (n.endsWith('.ogg') || n.endsWith('.opus')) return 'audio/ogg';
+        if (n.endsWith('.wav')) return 'audio/wav';
+        if (n.endsWith('.m4a') || n.endsWith('.aac')) return 'audio/mp4';
+        if (n.endsWith('.webm')) return 'audio/webm';
+        return 'audio/mpeg';
+    }
+
+    window.__saveAnkiAudioFromZip = async function(zip, filenames, onProgress){
+        var mediaEntry = zip.file('media');
+        if (!mediaEntry) return 0;
+        var mapText = '';
+        try { mapText = await mediaEntry.async('text'); } catch (_) { return 0; }
+        var mediaMap = null;
+        try { mediaMap = JSON.parse(mapText); } catch (_) { return 0; }
+        var reverse = {};
+        Object.keys(mediaMap || {}).forEach(function(key){
+            reverse[String(mediaMap[key])] = key;
+        });
+
+        var db = await openMediaDB();
+        var saved = 0;
+        var total = filenames.length;
+        for (var i = 0; i < total; i++) {
+            var fname = filenames[i];
+            var zipKey = reverse[fname];
+            if (!zipKey) continue;
+            var entry = zip.file(zipKey);
+            if (!entry) continue;
+            try {
+                var buf = await entry.async('arraybuffer');
+                var blob = new Blob([buf], { type: guessMime(fname) });
+                await new Promise(function(res, rej){
+                    var tx = db.transaction(STORE, 'readwrite');
+                    tx.objectStore(STORE).put(blob, fname);
+                    tx.oncomplete = function(){ res(); };
+                    tx.onerror = function(){ rej(tx.error); };
+                });
+                saved++;
+            } catch (_) {}
+            if (typeof onProgress === 'function' && (i + 1 === total || (i + 1) % 25 === 0)) {
+                onProgress(i + 1, total);
+            }
+        }
+        return saved;
+    };
+
+    window.__playAnkiAudioFile = async function(filename){
+        if (!filename) return false;
+        try {
+            var db = await openMediaDB();
+            var blob = await new Promise(function(res){
+                var tx = db.transaction(STORE, 'readonly');
+                var r = tx.objectStore(STORE).get(filename);
+                r.onsuccess = function(){ res(r.result || null); };
+                r.onerror = function(){ res(null); };
+            });
+            if (!blob) return false;
+            if (activeAudio) { try { activeAudio.pause(); } catch (_) {} activeAudio = null; }
+            if (activeUrl) { try { URL.revokeObjectURL(activeUrl); } catch (_) {} activeUrl = null; }
+            activeUrl = URL.createObjectURL(blob);
+            activeAudio = new Audio(activeUrl);
+            await activeAudio.play();
+            return true;
+        } catch (_) {
+            return false;
+        }
+    };
+
+    function cleanDisplay(s){
+        return String(s || '')
+            .replace(/\[sound:[^\]]+\]/gi, '')
+            .replace(/\[×?[^\]]+\]/g, '')
+            .trim();
+    }
+
+    function findAudioForText(text){
+        var raw = String(text || '').trim();
+        var clean = cleanDisplay(raw);
+        var list = (Array.isArray(window.allQuestions) && window.allQuestions.length) ? window.allQuestions : [];
+        for (var i = 0; i < list.length; i++){
+            var q = list[i];
+            if (!q || !q.audio) continue;
+            var w = cleanDisplay(q.word || '');
+            var r = cleanDisplay(q.reading || '');
+            if (raw === q.word || raw === q.reading || clean === w || clean === r) {
+                return q.audio;
+            }
+        }
+        return '';
+    }
+
+    // Override v5Speak: prioritas audio asli .apkg dari IndexedDB -> fallback TTS
+    var origSpeak = window.v5Speak;
+    window.v5Speak = async function(text, audioFile){
+        var file = audioFile || findAudioForText(text);
+        if (file) {
+            var played = await window.__playAnkiAudioFile(file);
+            if (played) return true;
+        }
+        var cleanText = cleanDisplay(text);
+        if (!cleanText) return false;
+        try {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                var u = new SpeechSynthesisUtterance(cleanText);
+                u.lang = 'ja-JP';
+                u.rate = 0.92;
+                window.speechSynthesis.speak(u);
+                return true;
+            }
+        } catch (_) {}
+        if (typeof window.showAppToast === 'function') {
+            window.showAppToast(file
+                ? 'Audio kartu belum tersimpan. Impor ulang file .apkg di Settings untuk ekstrak audio.'
+                : 'Suara TTS tidak tersedia di WebView ini.');
+        } else if (typeof window.toast === 'function') {
+            window.toast(file
+                ? 'Audio belum tersimpan — impor ulang .apkg untuk ekstrak audio.'
+                : 'Suara TTS tidak tersedia di WebView ini.');
+        }
+        return false;
+    };
+
+    // Sambungkan tombol audio di Mode Anki supaya ikut prioritas file .apkg
+    var origAnkiSpeak = window.__ankiSpeakBtn;
+    window.__ankiSpeakBtn = function(btn){
+        if (!btn) return;
+        var say = btn.getAttribute('data-say') || '';
+        var aud = btn.getAttribute('data-audio') || '';
+        window.v5Speak(say, aud);
+    };
+
+    // Bersihkan tampilan bracket furigana [×じゅう] di kartu lama tanpa perlu impor ulang
+    window.__cleanAnkiText = cleanDisplay;
+})();
+</script>
+
+
+<style id="v59-native-anki-css">
+.am-native-wrap {
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border, rgba(148,163,184,0.28));
+    background: var(--card, #1e293b);
+}
+.am-native-frame {
+    width: 100%;
+    border: 0;
+    display: block;
+    min-height: 240px;
+    background: transparent;
+}
+.am-audio-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 10px 0 2px 0;
+}
+.am-audio-row .am-tts {
+    margin-top: 0;
+}
+</style>
+<script id="v59-native-anki-renderer">
+(function(){
+    var TPL_KEY = 'nihongoAnkiTemplates';
+    window.__ankiUseNativeUI = localStorage.getItem('nihongoAnkiNativeUI') !== '0';
+
+    function getTemplates(){
+        try { return JSON.parse(localStorage.getItem(TPL_KEY) || '{}') || {}; }
+        catch (_) { return {}; }
+    }
+
+    function convertFuriganaRuby(str){
+        // Ubah format Anki "漢字[かんじ]" menjadi HTML <ruby>漢字<rt>かんじ</rt></ruby>
+        return String(str || '').replace(/([\u4e00-\u9faf々]+)\[×?([^\]]+)\]/g, '<ruby>$1<rt>$2</rt></ruby>');
+    }
+
+    function renderMustache(tpl, fields, frontHtml){
+        var out = String(tpl || '');
+        // Hapus <script> dari template asli agar aman & ringan di WebView
+        out = out.replace(/<script[\s\S]*?<\/script>/gi, '');
+        if (frontHtml !== undefined) {
+            out = out.replace(/\{\{FrontSide\}\}/g, frontHtml);
+        }
+        // Conditional sections {{#Field}}...{{/Field}}
+        out = out.replace(/\{\{#([^}]+)\}\}([\s\S]*?)\{\{\/\1\}\}/g, function(_, name, body){
+            var k = name.trim();
+            var val = fields[k];
+            if (k === 'Tags') val = fields['Tags'] || '';
+            return String(val || '').trim() ? body : '';
+        });
+        // Inverted sections {{^Field}}...{{/Field}}
+        out = out.replace(/\{\{\^([^}]+)\}\}([\s\S]*?)\{\{\/\1\}\}/g, function(_, name, body){
+            var val = fields[name.trim()];
+            return String(val || '').trim() ? '' : body;
+        });
+        // Field replacement {{Field}}
+        out = out.replace(/\{\{([^#\/^}]+)\}\}/g, function(_, name){
+            var k = name.trim().replace(/^furigana:/i, '').replace(/^hint:/i, '').replace(/^text:/i, '').replace(/^type:/i, '');
+            var val = fields[k];
+            if (val == null) return '';
+            val = String(val).replace(/\[sound:[^\]]+\]/gi, '');
+            return convertFuriganaRuby(val);
+        });
+        return out;
+    }
+
+    window.__hasNativeApkgTemplate = function(item){
+        if (!item || !item.ankiModelId || !item.ankiFields) return false;
+        var tpls = getTemplates();
+        return !!tpls[String(item.ankiModelId)];
+    };
+
+    window.__buildNativeApkgSrcdoc = function(item, revealed){
+        var tpls = getTemplates();
+        var tpl = tpls[String(item.ankiModelId)];
+        if (!tpl) return '';
+        var fields = item.ankiFields || {};
+        var front = renderMustache(tpl.qfmt, fields);
+        var body = revealed ? renderMustache(tpl.afmt, fields, front) : front;
+        var isDark = document.body.classList.contains('dark') || document.body.classList.contains('oled') || document.documentElement.getAttribute('data-theme') === 'dark';
+        var cls = isDark ? 'card nightMode night_mode' : 'card';
+        var baseStyle = 'html,body{margin:0;padding:12px;font-family:system-ui,-apple-system,sans-serif;overflow-x:hidden;}img{max-width:100%;height:auto;}ruby rt{font-size:0.65em;opacity:0.85;}';
+        return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+            '<style>' + baseStyle + '\n' + (tpl.css || '') + '</style></head>' +
+            '<body class="' + cls + '">' + body + '</body></html>';
+    };
+
+    window.__toggleAnkiNativeUI = function(){
+        window.__ankiUseNativeUI = !window.__ankiUseNativeUI;
+        try { localStorage.setItem('nihongoAnkiNativeUI', window.__ankiUseNativeUI ? '1' : '0'); } catch (_) {}
+        if (typeof window.openAnkiMode === 'function') window.openAnkiMode();
+    };
+
+    window.__playApkgAudioList = async function(list){
+        if (!list || !list.length) return;
+        for (var i = 0; i < list.length; i++){
+            if (typeof window.__playAnkiAudioFile === 'function') {
+                var ok = await window.__playAnkiAudioFile(list[i]);
+                if (ok) return;
+            }
+        }
+        if (typeof window.toast === 'function') {
+            window.toast('Audio belum tersimpan di memori lokal. Impor ulang file .apkg.');
+        }
+    };
+})();
+</script>
+
+</body> di HTML kamu (setelah semua tag script lain).
      Tidak mengubah kode lain; bekerja lewat class: .ex-card, .ex-img, .ex-body -->
 <style>
 .ex-hero{display:block;width:calc(100% + 28px);max-width:none;margin:0 -14px 10px;aspect-ratio:16/9;object-fit:cover;background:var(--g-soft,#eee);cursor:zoom-in}
@@ -5327,7 +6437,7 @@ nav.querySelector('[data-n=home]').classList.add('on');
 </script>
 
 <style id="v5-ui-overhaul">
-/* ===== Nihonggo no Vin v5.0: Semantic Design Tokens (WebView Fast, Zero Blur/Anim) ===== */
+/* ===== Nihonggo no Vin v6.0: Semantic Design Tokens (WebView Fast, Zero Blur/Anim) ===== */
 :root{
   --v5-accent:#5b6ef5;
   --v5-accent-2:#7c5bf5;
@@ -5608,7 +6718,7 @@ input:focus,select:focus,textarea:focus{
 
 
 <script id="v5-upgrade-pack">
-/* ===== Nihonggo no Vin v5.0 Upgrade Pack ===== */
+/* ===== Nihonggo no Vin v6.0 Upgrade Pack ===== */
 (function(){
   const $ = id => document.getElementById(id);
   const esc = s => String(s==null?'':s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -6268,7 +7378,7 @@ input:focus,select:focus,textarea:focus{
       } else if(id === 'mainMenu'){
         updateHomeHero();
         const t = document.querySelector('.header h1');
-        if(t) t.innerHTML = '📚 Nihonggo no Vin <small class="v5-ver-badge">v5.3</small>';
+        if(t) t.innerHTML = '📚 Nihonggo no Vin <small class="v5-ver-badge">v5.4</small>';
       } else if(id === 'settingsSection'){
         injectAccentSettings();
       } else if(id === 'kanjiSection'){
@@ -7256,6 +8366,173 @@ input:focus,select:focus,textarea:focus{
       if(moreBtn){
         moreBtn.onclick = ()=>{ showLim += 100; drawList(); };
       }
+    }
+
+    drawList();
+  };
+})();
+</script>
+
+
+<script id="v54-smart-jlpt">
+/* ===== v5.4: Smart JLPT Level Auto-Detection from kanjiData (no more gray "Lain"!) ===== */
+(function(){
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s==null?'':s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const LV_ORDER = ['N5','N4','N3','N2','N1','OTHER'];
+  const LV_RANK = {N5:1, N4:2, N3:3, N2:4, N1:5};
+  const KANJI_RE = /[\u4E00-\u9FFF\u3400-\u4DBF]/g;
+
+  let KJ_LV_MAP = null;
+  function getKanjiLvMap(){
+    if(KJ_LV_MAP && Object.keys(KJ_LV_MAP).length) return KJ_LV_MAP;
+    KJ_LV_MAP = Object.create(null);
+    if(typeof kanjiData !== 'undefined' && Array.isArray(kanjiData)){
+      for(let i=0;i<kanjiData.length;i++){
+        const k = kanjiData[i];
+        if(!k || !k.kanji) continue;
+        const lv = String(k.jlpt||'').toUpperCase();
+        if(LV_RANK[lv]) KJ_LV_MAP[k.kanji] = lv;
+      }
+    }
+    return KJ_LV_MAP;
+  }
+
+  function smartDetectLv(obj, wordStr, fallback){
+    // 1. Explicit jlpt / level / deck / category containing N1-N5
+    const raw = [obj.jlpt, obj.level, obj.deck, obj.category, fallback].filter(Boolean).join(' ');
+    const m = raw.match(/\b(N[1-5])\b/i) || raw.match(/N([1-5])/i);
+    if(m) return m[0].length===2 ? m[0].toUpperCase() : ('N'+m[1]);
+
+    // 2. Infer from hardest kanji inside the word using kanjiData!
+    const w = String(wordStr||'');
+    const hits = w.match(KANJI_RE);
+    if(hits && hits.length){
+      const map = getKanjiLvMap();
+      let bestLv = null, bestR = 0;
+      for(const c of hits){
+        const lv = map[c];
+        if(lv && LV_RANK[lv] > bestR){
+          bestR = LV_RANK[lv];
+          bestLv = lv;
+        }
+      }
+      if(bestLv) return bestLv;
+    }
+
+    // 3. Fallback for Nihonggo no Mori deck
+    if(/nihong?go\s*no\s*mori/i.test(raw)) return 'N3';
+    return 'OTHER';
+  }
+
+  function getAllKotobaPool(){
+    if(typeof allQuestions !== 'undefined' && Array.isArray(allQuestions) && allQuestions.length) return allQuestions;
+    try{
+      const parsed = JSON.parse(localStorage.getItem('vocabQuizDecks')||'[]');
+      if(Array.isArray(parsed)) return parsed;
+    }catch(e){}
+    return [];
+  }
+
+  const _prev53 = window.openKanjiDetail;
+  window.openKanjiDetail = function(k, fromSec){
+    if(typeof _prev53 === 'function') _prev53(k, fromSec);
+    const sec = $('kanjiDetailSection');
+    if(!sec || !k) return;
+    const ch = String(k.kanji||'').trim();
+    const pool = getAllKotobaPool();
+
+    const matches = [];
+    const seen = new Set();
+    const pushM = (word, reading, meaning, lv, src) => {
+      const w = String(word||'').trim();
+      if(!w || w.indexOf(ch)===-1) return;
+      const key = w + '|' + String(reading||'').trim();
+      if(seen.has(key)) return;
+      seen.add(key);
+      matches.push({word:w, reading:String(reading||'').trim(), meaning:String(meaning||'').trim(), lv:lv||'OTHER', src:src||''});
+    };
+
+    for(let i=0;i<pool.length;i++){
+      const q = pool[i];
+      if(!q) continue;
+      const w = String(q.word || q.kanji || q.japanese || q.term || q.front || q.vocab || q.expression || '').trim();
+      if(!w || w.indexOf(ch)===-1) continue;
+      const r = String(q.reading || q.hiragana || q.kana || q.furigana || '').trim();
+      const mn = String(q.meaning || q.translation || q.indonesian || q.en || q.back || '').trim();
+      const lv = smartDetectLv(q, w, '');
+      const src = [q.deck, q.category].filter(Boolean).join(' · ');
+      pushM(w, r, mn, lv, src);
+    }
+    if(Array.isArray(k.examples)){
+      const kLv = smartDetectLv(k, ch, '');
+      k.examples.forEach(ex => {
+        const w = ex.word || ex.kanji || '';
+        pushM(w, ex.reading||'', ex.meaning||'', smartDetectLv(ex, w, kLv), 'Contoh Kanji');
+      });
+    }
+
+    matches.sort((a,b)=>{
+      const la = LV_ORDER.indexOf(a.lv), lb = LV_ORDER.indexOf(b.lv);
+      if(la !== lb) return la - lb;
+      return a.word.length - b.word.length;
+    });
+
+    const head = sec.querySelector('.kd-kotoba-head');
+    if(!head) return;
+    const parent = head.parentNode;
+    let activeLv = 'ALL';
+    let showLim = 60;
+
+    function drawList(){
+      ['.kd-lv-bar','.kd-word-list','.kd-more-btn','.kd-diag'].forEach(sel=>{
+        sec.querySelectorAll(sel).forEach(el=>el.remove());
+      });
+      const counts = {ALL:matches.length, N5:0, N4:0, N3:0, N2:0, N1:0, OTHER:0};
+      matches.forEach(x=>{ counts[x.lv] = (counts[x.lv]||0)+1; });
+      const filtered = activeLv==='ALL' ? matches : matches.filter(x=>x.lv===activeLv);
+      const vis = filtered.slice(0, showLim);
+      const rem = filtered.length - vis.length;
+
+      const pill = head.querySelector('.kd-pill');
+      if(pill) pill.textContent = filtered.length + ' kata';
+
+      const wrap = document.createElement('div');
+      let h = '<div class="kd-lv-bar">'
+        + '<button type="button" class="kd-lv-chip'+(activeLv==='ALL'?' on':'')+'" data-v54lv="ALL">Semua ('+counts.ALL+')</button>'
+        + LV_ORDER.filter(lv=>counts[lv]>0).map(lv=>
+            '<button type="button" class="kd-lv-chip'+(activeLv===lv?' on':'')+'" data-v54lv="'+lv+'">'+(lv==='OTHER'?'Lain':lv)+' ('+counts[lv]+')</button>'
+          ).join('')
+        + '</div>';
+
+      if(vis.length){
+        h += '<div class="kd-word-list">'
+          + vis.map(it=>{
+              const label = it.lv==='OTHER' ? 'Lain' : it.lv;
+              return '<div class="kd-word" data-lv="'+it.lv+'">'
+                + '<div class="kd-word-top"><div><span class="kd-word-jp">'+esc(it.word)+'</span>'
+                + (it.reading && it.reading!==it.word ? ' <span class="kd-word-read">【'+esc(it.reading)+'】</span>' : '')
+                + '</div><div class="kd-word-right">'
+                + '<span class="jlpt-badge jlpt-'+it.lv+'">'+label+'</span>'
+                + '<button type="button" class="kd-tts" data-say="'+esc(it.word)+'" onclick="v5Speak(this.dataset.say)">🔊</button>'
+                + '</div></div>'
+                + '<div class="kd-word-mean">'+esc(it.meaning||'-')+'</div>'
+                + (it.src ? '<div class="kd-word-deck">'+esc(it.src)+'</div>' : '')
+                + '</div>';
+            }).join('')
+          + '</div>';
+        if(rem > 0){
+          h += '<button type="button" class="g-btn alt kd-more-btn" data-v54more="1">Tampilkan '+Math.min(rem,100)+' kata lagi ('+rem+' tersisa)</button>';
+        }
+      }
+      wrap.innerHTML = h;
+      Array.from(wrap.children).forEach(el => parent.appendChild(el));
+
+      sec.querySelectorAll('[data-v54lv]').forEach(btn=>{
+        btn.onclick = ()=>{ activeLv = btn.dataset.v54lv; showLim = 60; drawList(); };
+      });
+      const moreBtn = sec.querySelector('[data-v54more]');
+      if(moreBtn) moreBtn.onclick = ()=>{ showLim += 100; drawList(); };
     }
 
     drawList();

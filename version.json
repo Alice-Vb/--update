@@ -1,7 +1,5 @@
 {
   "version": 8,
-  "versionName": "5.9",
- 
-  "notes": " Update beberapa fitur dan tampilan",
-  "url": "https://raw.githubusercontent.com/Alice-Vb/--update/main/index.html"
+  "versionName": "6.0",
+  "notes": "v6.0: UI Asli APKG (CSS & template HTML), audio .webm/.mp3/.ogg tersimpan di IndexedDB, Mode Anki SRS 4 tombol, direct update GitHub, dan auto-detect JLPT."
 }

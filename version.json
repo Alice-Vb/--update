@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "versionName": "6.0",
   "notes": "v6.0: UI Asli APKG (CSS & template HTML), audio .webm/.mp3/.ogg tersimpan di IndexedDB, Mode Anki SRS 4 tombol, direct update GitHub, dan auto-detect JLPT."
 }

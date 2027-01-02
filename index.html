@@ -2,7 +2,6 @@
 <html lang="id">
 
 <head>
-<meta name="app-version" content="6.0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#667eea">
@@ -4490,7 +4489,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now(
         if (!el) return;
         if (label) { el.textContent = label; return; }
         var ver = localStorage.getItem('nihongoDataVer');
-        el.textContent = ver ? ('v' + ver) : 'v6.0';
+        el.textContent = ver ? ('v' + ver) : 'Direct';
     }
 
     async function fetchCompanionCaches(){
@@ -6438,7 +6437,7 @@ nav.querySelector('[data-n=home]').classList.add('on');
 </script>
 
 <style id="v5-ui-overhaul">
-/* ===== Nihonggo no Vin v5.0: Semantic Design Tokens (WebView Fast, Zero Blur/Anim) ===== */
+/* ===== Nihonggo no Vin v6.0: Semantic Design Tokens (WebView Fast, Zero Blur/Anim) ===== */
 :root{
   --v5-accent:#5b6ef5;
   --v5-accent-2:#7c5bf5;
@@ -6719,7 +6718,7 @@ input:focus,select:focus,textarea:focus{
 
 
 <script id="v5-upgrade-pack">
-/* ===== Nihonggo no Vin v5.0 Upgrade Pack ===== */
+/* ===== Nihonggo no Vin v6.0 Upgrade Pack ===== */
 (function(){
   const $ = id => document.getElementById(id);
   const esc = s => String(s==null?'':s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
